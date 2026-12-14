@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAATTVIQ Classic Thekua</title>
+<meta name="claude:search" content="An immersive one-page website for a handmade sweets brand selling Classic Thekua. Ivory, bottle green and antique gold, with a spinning mandala loader, an animated hero, parallax photo bands, scroll reveals, pack sizes, ingredients, the snack's everyday story, gift boxes, an about note and a Bhagavad Gita verse, with WhatsApp ordering throughout. A minimal artisan food storefront.">
+<meta name="description" content="Classic Thekua, a timeless Indian cookie, handmade in small batches with whole-wheat atta, organic jaggery, cow ghee and almonds. Order on WhatsApp.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f2e6,#122419);--bg2:light-dark(#efe7d4,#18301f);--ink:light-dark(#1c3a2b,#efe7d3);--soft:light-dark(#566258,#c2bca7);
+--green:#1d4d36;--deep:#10261a;--ivory:#f7f2e6;--gold:#b08d3c;--gold2:light-dark(#94731f,#d6b867);--line:color-mix(in srgb,var(--gold) 42%,transparent);
+--ease:cubic-bezier(.22,.7,.18,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:400;line-height:1.04;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(38px,5.2vw,64px);font-weight:300}
+a{color:inherit}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.sec{padding-block:clamp(72px,11vw,160px)}
+.center{text-align:center}
+.eyebrow{font:500 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:0 0 22px}
+.lead{color:var(--soft);font-size:clamp(20px,1.8vw,23px);max-width:44ch;margin:22px auto 0}
+.caps{font:500 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.note{font:500 12px/1.4 Montserrat,system-ui,sans-serif;background:var(--gold);color:#1a1405;text-align:center;padding:8px 16px;position:relative;z-index:6}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto 30px;color:var(--gold)}
+.rule::before,.rule::after{content:"";width:56px;height:1px;background:var(--line)}
+.rule i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+
+/* frames: every photo keeps its own shape */
+.frame{position:relative;overflow:hidden;border-radius:6px;background:var(--bg2)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:30;background:var(--ivory);display:grid;place-items:center;transition:clip-path 1s var(--ease) .15s,visibility 0s 1.2s}
+.loaded #loader{clip-path:inset(0 0 100% 0);visibility:hidden}
+.mark{position:relative;width:132px;aspect-ratio:1;transition:transform .9s var(--ease),opacity .6s}
+.loaded .mark{transform:scale(.7);opacity:0}
+.mark img{position:absolute;inset:0;width:100%;height:100%}
+.mark .ring{-webkit-mask:radial-gradient(circle,transparent 39%,#000 40%);mask:radial-gradient(circle,transparent 39%,#000 40%)}
+.mark .flower{clip-path:circle(39%);animation:spin 2.8s linear infinite}
+.word{position:absolute;top:calc(50% + 92px);left:0;right:0;text-align:center;font:500 14px/1 Montserrat,system-ui,sans-serif;letter-spacing:.5em;color:#1c3a2b;padding-left:.5em}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* header */
+header{position:sticky;top:0;z-index:10;transition:background .4s,box-shadow .4s}
+header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:16px max(3vw,18px)}
+header nav{display:flex;gap:clamp(18px,2.6vw,38px);align-items:center}
+header nav a{text-decoration:none;position:relative;padding:6px 0}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+header nav a:hover::after{transform:scaleX(1)}
+header nav.r{justify-content:flex-end}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand b{font-weight:500;font-size:22px;letter-spacing:.18em}
+.waicon{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 28px;border-radius:2px;background:var(--green);color:var(--ivory);text-decoration:none;position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}.btn:hover{color:#1a1405}
+.btn svg{width:18px;height:18px}
+.link{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;position:relative}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform-origin:right;transition:transform .45s var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* hero */
+.hero{min-height:calc(100svh - 70px);display:grid;align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,80px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
+.hero h1{font-size:clamp(50px,6.8vw,96px);font-weight:300}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.hero h1 .w span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.hero .tag{font-style:italic;font-size:clamp(22px,2.1vw,27px);color:var(--soft);margin:24px 0 34px;max-width:28ch}
+.hero .from{font:400 13px/1.6 Montserrat,system-ui,sans-serif;letter-spacing:.04em;color:var(--soft);margin-top:20px}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.plate{box-shadow:0 40px 80px -30px rgba(40,30,10,.45);transform:translateX(-62%) scale(1.04);transition:transform 1.5s var(--ease) .1s}
+.plate img{transform:scale(1.14);transition:transform 6s var(--ease) .1s}
+.loaded .plate{transform:none}.loaded .plate img{transform:scale(1.02)}
+.loaded .hero h1 .w span{transform:none}.loaded .fade{opacity:1;transform:none}
+.cue{position:absolute;left:50%;bottom:22px;width:1px;height:48px;background:var(--line);overflow:hidden}
+.cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* quick links */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quick a{text-decoration:none;text-align:center;padding:clamp(24px,3vw,40px) 12px;position:relative}
+.quick a+a{border-left:1px solid var(--line)}
+.quick b{display:block;font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.1;transition:color .3s,transform .5s var(--ease)}
+.quick span{font-style:italic;color:var(--soft);font-size:17px}
+.quick a:hover b{color:var(--gold2);transform:translateY(-3px)}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rvimg{clip-path:inset(12% 12% 12% 12% round 6px);transition:clip-path 1.4s var(--ease)}
+.js .rvimg.in{clip-path:inset(0 0 0 0 round 6px)}
+
+/* packs */
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);max-width:1000px;margin:clamp(40px,6vw,72px) auto 0}
+.pack .frame img{transition:transform 1.2s var(--ease)}
+.pack:hover .frame img{transform:scale(1.05)}
+.pack .info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pack h3{font-size:clamp(28px,2.6vw,34px)}
+.pack .w{display:block;font-style:italic;color:var(--soft);font-size:18px;margin-top:4px}
+.pack .p{font-size:clamp(28px,2.6vw,34px);color:var(--gold2)}
+.pack .link{margin-top:10px}
+
+/* parallax band */
+.band{position:relative;height:clamp(380px,72vh,720px);overflow:hidden;background:var(--deep)}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,26,.05) 30%,rgba(16,38,26,.72))}
+.band .cap{position:absolute;left:0;right:0;bottom:clamp(28px,6vw,72px);z-index:1;text-align:center;color:var(--ivory)}
+.band .cap p{margin:0;font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1}
+.band .cap span{display:block;margin-top:14px;font-style:italic;font-size:clamp(19px,1.8vw,23px);color:#eadfbf}
+
+/* ingredients */
+.ing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(40px,6vw,72px)}
+.ing div{text-align:center;padding:28px 12px;border-top:1px solid var(--line)}
+.ing svg{width:66px;height:66px;margin:0 auto 18px;overflow:visible}
+.ing svg *{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.js .ing svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) calc(var(--d,0)*160ms + .2s)}
+.js .ing .in svg *{stroke-dashoffset:0}
+.ing h3{font-size:27px}
+.ing p{margin:6px 0 0;font-style:italic;color:var(--soft);font-size:18px}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(56px,8vw,112px)}
+.split .frame{max-width:887px}
+.split p{color:var(--soft);font-size:clamp(20px,1.8vw,23px);margin:18px 0 0}
+.split h3{font-size:clamp(32px,3.4vw,44px);font-weight:300}
+
+cite{font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--soft)}
+
+/* story */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px);align-items:end}
+.two p{margin:0;color:var(--soft);font-size:clamp(20px,1.8vw,23px)}
+.two .big{font-size:clamp(28px,2.8vw,36px);color:var(--ink);line-height:1.25;font-weight:300}
+.wide{max-width:1026px;margin:clamp(48px,7vw,96px) auto 0}
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,7vw,88px)}
+.uses div{border-top:1px solid var(--line);padding-top:22px}
+.uses b{display:block;font-weight:400;font-size:29px;line-height:1.1;margin-bottom:10px}
+.uses p{margin:0;font-style:italic;color:var(--soft);font-size:18px}
+.uses .n{font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;color:var(--gold2);display:block;margin-bottom:14px}
+
+/* gifts */
+.gifts{background:var(--deep);color:var(--ivory)}
+.gifts h2{color:var(--ivory)}.gifts .lead{color:#d9d1b9}.gifts .eyebrow{color:#d6b867}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(40px,6vw,72px);background:rgba(214,184,103,.35);border:1px solid rgba(214,184,103,.35)}
+.ggrid div{background:var(--deep);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:6px;transition:background .5s}
+.ggrid div:hover{background:#163322}
+.ggrid h3{font-size:clamp(28px,2.6vw,34px);font-weight:300}
+.ggrid p{margin:6px 0 24px;font-style:italic;color:#cfc8b1;font-size:18px;flex:1}
+.ggrid .soon{color:#d6b867}
+
+/* about */
+.about{max-width:760px;text-align:center}
+.about p{color:var(--soft);font-size:clamp(20px,1.8vw,23px);margin:20px auto 0;max-width:52ch}
+.about .sign{font-style:italic;color:var(--ink);font-size:26px}
+
+/* verse */
+.verse{position:relative;overflow:hidden;background:var(--green);color:var(--ivory);text-align:center}
+.verse .bgmark{position:absolute;width:min(80vw,520px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;opacity:.08;animation:spin 120s linear infinite}
+.verse .wrap{position:relative}
+.skt{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(21px,2.6vw,31px);line-height:1.85;margin:0 auto;color:#f1dfa6}
+.verse .en{font-style:italic;font-size:clamp(21px,2vw,25px);color:#e6dfcc;max-width:46ch;margin:28px auto 16px}
+.verse cite{color:#c9c3ae}
+
+/* close + footer */
+.close .btn{margin-top:36px}
+footer{background:var(--deep);color:#c6c0aa;padding:clamp(48px,6vw,80px) 0 40px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font:400 14px/1.8 Montserrat,system-ui,sans-serif}
+footer b{display:block;margin-bottom:8px;color:var(--ivory);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+footer a{text-decoration:none}footer a:hover{color:#d6b867}
+footer .c{text-align:center}footer .c img{width:44px;height:44px;margin:0 auto 12px}
+footer .end{text-align:end}
+.float{position:fixed;right:18px;bottom:18px;z-index:12;width:58px;height:58px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);transform:scale(0);transition:transform .6s var(--ease) 1.8s}
+.loaded .float{transform:none}
+.float svg{width:28px;height:28px}
+
+@media(max-width:980px){header nav.l,header nav.r a{display:none}header nav.r a.waicon{display:grid;place-items:center;width:44px;height:44px}.waicon svg{width:22px;height:22px}
+.uses,.ing{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.quick a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:760px){
+.hero{min-height:0}
+.hero .wrap,.two,.packs,.ggrid,.split,footer .cols{grid-template-columns:minmax(0,1fr)}
+.hero .wrap{text-align:center}.hero .tag{margin-inline:auto}
+.plate{order:-1;transform:scale(.9);opacity:0;transition:transform 1.2s var(--ease),opacity 1s}.loaded .plate{opacity:1}
+.cue{display:none}
+header .bar{grid-template-columns:minmax(0,1fr) auto}
+.wide{aspect-ratio:3/2!important}.split .frame{aspect-ratio:4/3!important}
+
+footer .c,footer .end,footer .cols{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+.js .rv,.js .rvimg{opacity:1;transform:none;clip-path:none}.js .ing svg *{stroke-dashoffset:0}.plate,.plate img,.hero h1 .w span{transform:none!important}.fade{opacity:1;transform:none}.band img{transform:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</defs></svg>
+
+<div id="loader" aria-hidden="true"><div class="mark"><img class="ring" src="img/logo.png" alt=""><img class="flower" src="img/logo.png" alt=""></div><div class="word">SAATTVIQ</div></div>
+
+<header id="hdr">
+ <div class="bar">
+  <nav class="l caps" aria-label="Sections"><a href="#packs">Packs</a><a href="#ingredients">Ingredients</a><a href="#story">Story</a></nav>
+  <a class="brand" href="#top" aria-label="SAATTVIQ home"><img src="img/logo.png" alt="" width="36" height="36"><b>SAATTVIQ</b></a>
+  <nav class="r caps" aria-label="More"><a href="#gifts">Gift boxes</a><a href="#about">About</a><a class="wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#">Order</a><a class="waicon wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a></nav>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" style="position:relative">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow fade" style="transition-delay:1.1s">Handmade · Small batch · Bangalore</p>
+   <h1 id="h1">Thekua, a timeless Indian cookie</h1>
+   <p class="tag fade" style="transition-delay:1.75s">The Taste of Tradition, The Joy of Wholesome Living.</p>
+   <div class="fade" style="transition-delay:1.95s"><a class="btn caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
+   <p class="from">From ₹349 for 250 g · Freshly made, delivered to your door</p></div>
+  </div>
+  <div class="frame r43 plate"><img src="img/plate-side.jpg" alt="Freshly made Classic Thekua on a gold-rimmed plate" width="1400" height="1050"></div>
+ </div>
+ <span class="cue" aria-hidden="true"></span>
+</section>
+
+<nav class="quick" aria-label="Quick links">
+ <a class="wa rv" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><b>order</b><span>on WhatsApp</span></a>
+ <a class="rv" style="--d:1" href="#packs"><b>packs</b><span>250 g and 500 g</span></a>
+ <a class="rv" style="--d:2" href="#gifts"><b>gift boxes</b><span>for Sankranti</span></a>
+ <a class="rv" style="--d:3" href="#story"><b>our story</b><span>ghar jaisa swaad</span></a>
+</nav>
+
+<section class="sec" id="packs">
+ <div class="wrap center">
+  <div class="rule rv"><i></i></div>
+  <p class="eyebrow rv">The packs</p>
+  <h2 class="rv">Pick your pack</h2>
+  <p class="lead rv">Handmade with fresh pure ingredients in small batches.</p>
+  <div class="packs" style="text-align:start">
+   <div class="pack rv">
+    <div class="frame r45 rvimg"><img src="img/pack.jpg" alt="SAATTVIQ Classic Thekua pack" width="1000" height="1250" loading="lazy"></div>
+    <div class="info"><div><h3>Classic Thekua</h3><span class="w">250 g</span></div><span class="p">₹349</span></div>
+    <a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua 250 g (₹349)." href="#">Order 250 g on WhatsApp</a>
+   </div>
+   <div class="pack rv" style="--d:2">
+    <div class="frame r45 rvimg"><img src="img/pack-hand.jpg" alt="SAATTVIQ Classic Thekua pack held in hand" width="1000" height="1250" loading="lazy"></div>
+    <div class="info"><div><h3>Classic Thekua</h3><span class="w">500 g</span></div><span class="p">₹599</span></div>
+    <a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua 500 g (₹599)." href="#">Order 500 g on WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="Fresh Thekua">
+ <img data-par="0.12" src="img/band-top.jpg" alt="A row of fresh Thekua on a plate, seen from above" width="2000" height="875" loading="lazy">
+ <div class="cap"><p class="rv">Ghar jaisa swaad</p><span class="rv" style="--d:2">The taste of home, in every bite</span></div>
+</section>
+
+<section class="sec" id="ingredients">
+ <div class="wrap center">
+  <div class="rule rv"><i></i></div>
+  <p class="eyebrow rv">What goes in</p>
+  <h2 class="rv">Four ingredients, in balance</h2>
+  <p class="lead rv">Whole wheat, cow ghee, jaggery and almonds: an old way of bringing carbs, protein and good fats together.</p>
+  <div class="ing">
+   <div class="rv"><svg viewBox="0 0 64 64"><path pathLength="1" d="M32 8v50"/><path pathLength="1" d="M32 20c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Zm0 12c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Zm0 12c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Z"/></svg><h3>Whole-wheat atta</h3><p>whole-grain goodness</p></div>
+   <div class="rv" style="--d:1"><svg viewBox="0 0 64 64"><path pathLength="1" d="M12 28l20-10 20 10-20 10z"/><path pathLength="1" d="M12 28v16l20 10 20-10V28"/><path pathLength="1" d="M32 38v16"/></svg><h3>Organic jaggery</h3><p>unrefined sweetness</p></div>
+   <div class="rv" style="--d:2"><svg viewBox="0 0 64 64"><path pathLength="1" d="M20 22h24l-2 30a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path pathLength="1" d="M17 15h30v7H17z"/><path pathLength="1" d="M23 34h18"/></svg><h3>Pure cow ghee</h3><p>cow ghee only</p></div>
+   <div class="rv" style="--d:3"><svg viewBox="0 0 64 64"><path pathLength="1" d="M32 10c10 8 13 18 10 30-2 9-8 14-10 14s-8-5-10-14c-3-12 0-22 10-30Z"/><path pathLength="1" d="M32 18v32"/></svg><h3>Almonds and dry fruits</h3><p>a rich, nutty crunch</p></div>
+  </div>
+  <div class="split" style="text-align:start">
+   <div class="frame rvimg" style="aspect-ratio:887/410"><img src="img/ghee.jpg" alt="Thekua with cow ghee and jaggery" width="887" height="410" loading="lazy"></div>
+   <div class="rv"><h3>Made the slow way</h3><p>Atta, ghee and jaggery are kneaded by hand, shaped one by one and fried in pure cow ghee, in small batches.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="story">
+ <div class="wrap">
+  <div class="center"><div class="rule rv"><i></i></div><p class="eyebrow rv">The story</p></div>
+  <h2 class="rv center">An age-old Indian snack</h2>
+  <div class="two">
+   <p class="rv">For generations, Thekua has been how Indian homes kept the goodness of wheat, ghee and jaggery close at hand: made in a big batch, stored in the kitchen tin, and shared with whoever walked in.</p>
+   <p class="big rv" style="--d:1">Today it has found its place among fine traditional delicacies, and it still tastes like home.</p>
+  </div>
+  <div class="frame wide rvimg" style="aspect-ratio:1026/256"><img src="img/chai.jpg" alt="Thekua with a cup of evening chai" width="1026" height="256" loading="lazy"></div>
+  <div class="uses">
+   <div class="rv"><span class="n">01</span><b>Ghar ka nashta</b><p>the everyday snack, perfect with evening chai</p></div>
+   <div class="rv" style="--d:1"><span class="n">02</span><b>Safar ka saathi</b><p>dry and sturdy, it travels with no risk of spills</p></div>
+   <div class="rv" style="--d:2"><span class="n">03</span><b>Hostel ka dabba</b><p>the parcel from home every student waits for</p></div>
+   <div class="rv" style="--d:3"><span class="n">04</span><b>Wholesome energy</b><p>wheat, ghee, jaggery and almonds in one honest bite</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec gifts" id="gifts">
+ <div class="wrap center">
+  <p class="eyebrow rv">Festive gifting</p>
+  <h2 class="rv">Gift boxes for Sankranti and every celebration</h2>
+  <p class="lead rv">A thoughtful gift of tradition for family, friends and teams.</p>
+  <div class="ggrid" style="text-align:start">
+   <div class="rv"><h3>Classic Thekua Tube</h3><p>250 g in a kraft tube with a gold lid</p><a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to know more about the Classic Thekua Tube gift." href="#">Ask on WhatsApp</a></div>
+   <div class="rv" style="--d:1"><h3>Heritage Box</h3><p>500 g of Classic Thekua in a keepsake box</p><a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to know more about the Heritage Box gift." href="#">Ask on WhatsApp</a></div>
+   <div class="rv" style="--d:2"><span class="soon caps">Coming soon</span><h3>Sankranti Box</h3><p>Thekua with our new namkeen and laddoo</p><a class="link caps wa" data-msg="Hi SAATTVIQ, please tell me when the Sankranti Box is ready." href="#">Tell me when it's ready</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap about">
+  <div class="rv">
+   <p class="eyebrow">About us</p>
+   <h2>From our kitchen to yours</h2>
+   <p>SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat. We make traditional Indian snacks the way they were always meant to be made, with honest ingredients, by hand, in small batches.</p>
+   <p class="sign">Manisha, founder</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec verse">
+ <img class="bgmark" src="img/logo.png" alt="" aria-hidden="true">
+ <div class="wrap">
+  <p class="eyebrow rv" style="color:#d6b867">Sattvic food</p>
+  <p class="skt rv" lang="sa">आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः ।<br>रस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥</p>
+  <p class="en rv" style="--d:2">Foods that increase life, purity, strength, health, happiness and contentment, that are rich, nourishing, lasting and pleasing to the heart, are dear to the sattvic.</p>
+  <cite class="rv" style="--d:3">Shrimad Bhagavad Gita, 17.8</cite>
+ </div>
+</section>
+
+<section class="sec close">
+ <div class="wrap center">
+  <div class="rule rv"><i></i></div>
+  <h2 class="rv">Some flavours feel like home</h2>
+  <p class="lead rv">A familiar bite. A slower chai moment. A little joy, made to share.</p>
+  <div class="rv"><a class="btn caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><svg><use href="#wa"/></svg>Bring home Classic Thekua</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap cols">
+  <div><b>Order</b>WhatsApp +91 93549 76473<br>Delivered within about 5 km of Belathur, Whitefield, Bangalore</div>
+  <div class="c"><img src="img/logo.png" alt="SAATTVIQ mandala" width="44" height="44">The Taste of Tradition,<br>The Joy of Wholesome Living.</div>
+  <div class="end"><b>Explore</b><a href="#packs">Packs</a> · <a href="#ingredients">Ingredients</a> · <a href="#story">Story</a><br><a href="#gifts">Gift boxes</a> · <a href="#about">About</a></div>
+ </div>
+</footer>
+
+<a class="float wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+  const num = '919354976473';
+  for (const a of document.querySelectorAll('a.wa')) {
+    a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(a.dataset.msg || '');
+    a.target = '_blank'; a.rel = 'noopener';
+  }
+
+  const h1 = document.getElementById('h1');
+  const words = h1.textContent.trim().split(/\s+/);
+  h1.textContent = '';
+  words.forEach((w, i) => {
+    const o = document.createElement('span'); o.className = 'w';
+    const s = document.createElement('span'); s.textContent = w;
+    s.style.transitionDelay = (1.15 + i * 0.09) + 's';
+    o.appendChild(s); h1.appendChild(o); h1.appendChild(document.createTextNode(' '));
+  });
+
+  const root = document.documentElement;
+  let done = false;
+  const reveal = () => { if (done) return; done = true; root.classList.add('loaded'); };
+  const t0 = Date.now();
+  const onLoad = () => setTimeout(reveal, Math.max(0, 1100 - (Date.now() - t0)));
+  if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
+  setTimeout(reveal, 5000);
+
+  const els = document.querySelectorAll('.rv,.rvimg');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(el => io.observe(el));
+  } else els.forEach(el => el.classList.add('in'));
+
+  const hdr = document.getElementById('hdr');
+  const par = [...document.querySelectorAll('[data-par]')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    hdr.classList.toggle('solid', scrollY > 30);
+    if (still) return;
+    const vh = innerHeight;
+    for (const img of par) {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      const p = (r.top + r.height / 2 - vh / 2) / vh;
+      img.style.transform = 'translate3d(0,' + (p * -100 * parseFloat(img.dataset.par)).toFixed(2) + '%,0)';
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+}
+</script>
+</body>
+</html>
