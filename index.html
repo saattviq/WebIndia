@@ -4,409 +4,870 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAATTVIQ Classic Thekua</title>
-<meta name="claude:search" content="An immersive one-page website for a handmade sweets brand selling Classic Thekua. Ivory, bottle green and antique gold, with a spinning mandala loader, an animated hero, parallax photo bands, scroll reveals, pack sizes, ingredients, the snack's everyday story, gift boxes, an about note and a Bhagavad Gita verse, with WhatsApp ordering throughout. A minimal artisan food storefront.">
-<meta name="description" content="Classic Thekua, a timeless Indian cookie, handmade in small batches with whole-wheat atta, organic jaggery, cow ghee and almonds. Order on WhatsApp.">
+<meta name="claude:search" content="An immersive one-page brand website for a handmade Indian sweets brand whose flagship is Classic Thekua, a traditional whole-wheat and jaggery cookie. Warm ivory, bottle green and antique gold, with a rotating mandala intro, a cinematic product hero, floating pack cutouts with prices, an upcoming range, ingredient and process stories, gift boxes, a founder note and a Bhagavad Gita verse. Every order button opens WhatsApp with a prefilled message. A luxury artisanal food landing page.">
+<meta name="description" content="Classic Thekua, a timeless Indian cookie, handmade in small batches with whole-wheat atta, organic jaggery, pure cow ghee and dry fruits. Order on WhatsApp.">
+<meta name="theme-color" content="#f6f0e2">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="img/hero-thekua.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@400;500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f7f2e6,#122419);--bg2:light-dark(#efe7d4,#18301f);--ink:light-dark(#1c3a2b,#efe7d3);--soft:light-dark(#566258,#c2bca7);
---green:#1d4d36;--deep:#10261a;--ivory:#f7f2e6;--gold:#b08d3c;--gold2:light-dark(#94731f,#d6b867);--line:color-mix(in srgb,var(--gold) 42%,transparent);
---ease:cubic-bezier(.22,.7,.18,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--ivory:#f6f0e2;--cream:#eee4cf;--paper:#fbf7ee;--ink:#1d3327;--soft:#596459;
+--green:#1d4d36;--bottle:#173f2c;--deep:#0f281c;--gold:#b0893a;--gold2:#8f6c22;--goldl:#dcbc6e;
+--line:rgba(176,137,58,.38);
+--serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+--sans:Manrope,"Helvetica Neue",Arial,system-ui,sans-serif;
+--e:cubic-bezier(.22,.8,.16,1);--e2:cubic-bezier(.65,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 20px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-h1,h2,h3{font-weight:400;line-height:1.04;margin:0;letter-spacing:-.005em}
-h2{font-size:clamp(38px,5.2vw,64px);font-weight:300}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(5vw,18px)}
-.sec{padding-block:clamp(72px,11vw,160px)}
-.center{text-align:center}
-.eyebrow{font:500 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:0 0 22px}
-.lead{color:var(--soft);font-size:clamp(20px,1.8vw,23px);max-width:44ch;margin:22px auto 0}
-.caps{font:500 12px/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.note{font:500 12px/1.4 Montserrat,system-ui,sans-serif;background:var(--gold);color:#1a1405;text-align:center;padding:8px 16px;position:relative;z-index:6}
-.rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 auto 30px;color:var(--gold)}
-.rule::before,.rule::after{content:"";width:56px;height:1px;background:var(--line)}
-.rule i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
-
-/* frames: every photo keeps its own shape */
-.frame{position:relative;overflow:hidden;border-radius:6px;background:var(--bg2)}
-.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}
-
-/* loader */
-#loader{position:fixed;inset:0;z-index:30;background:var(--ivory);display:grid;place-items:center;transition:clip-path 1s var(--ease) .15s,visibility 0s 1.2s}
-.loaded #loader{clip-path:inset(0 0 100% 0);visibility:hidden}
-.mark{position:relative;width:132px;aspect-ratio:1;transition:transform .9s var(--ease),opacity .6s}
-.loaded .mark{transform:scale(.7);opacity:0}
-.mark img{position:absolute;inset:0;width:100%;height:100%}
-.mark .ring{-webkit-mask:radial-gradient(circle,transparent 39%,#000 40%);mask:radial-gradient(circle,transparent 39%,#000 40%)}
-.mark .flower{clip-path:circle(39%);animation:spin 2.8s linear infinite}
-.word{position:absolute;top:calc(50% + 92px);left:0;right:0;text-align:center;font:500 14px/1 Montserrat,system-ui,sans-serif;letter-spacing:.5em;color:#1c3a2b;padding-left:.5em}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-/* header */
-header{position:sticky;top:0;z-index:10;transition:background .4s,box-shadow .4s}
-header.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-header .bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:16px max(3vw,18px)}
-header nav{display:flex;gap:clamp(18px,2.6vw,38px);align-items:center}
-header nav a{text-decoration:none;position:relative;padding:6px 0}
-header nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-header nav a:hover::after{transform:scaleX(1)}
-header nav.r{justify-content:flex-end}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{width:36px;height:36px}
-.brand b{font-weight:500;font-size:22px;letter-spacing:.18em}
-.waicon{display:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.6vw,76px);font-weight:300}
+h2 em,h1 em{font-style:italic;font-weight:300}
+p{margin:0}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.sec{position:relative;padding-block:clamp(88px,12vw,180px)}
+.c{text-align:center}
+.kick{font:italic 400 clamp(19px,1.6vw,22px)/1.3 var(--serif);color:var(--gold2);display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.c .kick{justify-content:center}
+.kick::before,.c .kick::after{content:"";width:34px;height:1px;background:var(--gold)}
+.lead{font:italic 400 clamp(21px,2vw,26px)/1.45 var(--serif);color:var(--soft);max-width:40ch;margin-top:24px}
+.c .lead{margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.skip{position:fixed;left:12px;top:-60px;z-index:80;background:var(--green);color:var(--ivory);padding:10px 16px;text-decoration:none}
+.skip:focus{top:12px}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 28px;border-radius:2px;background:var(--green);color:var(--ivory);text-decoration:none;position:relative;overflow:hidden;isolation:isolate}
-.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
-.btn:hover::before{transform:none}.btn:hover{color:#1a1405}
-.btn svg{width:18px;height:18px}
-.link{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;position:relative}
-.link::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:currentColor;transform-origin:right;transition:transform .45s var(--ease)}
-.link:hover::after{transform:scaleX(0)}
-a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 30px;background:var(--green);color:var(--ivory);text-decoration:none;font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;border-radius:1px;transition:color .5s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--e);z-index:-1}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn:hover{color:#1d1607}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.gold{background:var(--goldl);color:var(--deep)}
+.btn.gold::before{background:var(--ivory)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn.line::before{background:currentColor}
+.btn.line:hover{color:var(--ivory)}
+.dark .btn.line:hover{color:var(--deep)}
+.tl{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:600 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;position:relative}
+.tl::after{content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;background:currentColor;transform-origin:right;transition:transform .5s var(--e)}
+.tl:hover::after{transform:scaleX(0)}
+
+/* loader */
+#ld{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--ivory);pointer-events:none}
+#ld .bg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,#fbf6ea,var(--ivory) 70%)}
+#ld .stack{position:relative;display:grid;justify-items:center;gap:30px}
+.mm{position:relative;width:clamp(130px,18vw,190px);aspect-ratio:141/132}
+.mm img{position:absolute;inset:0;width:100%;height:100%}
+.mm .r{animation:spin 16s linear infinite}
+.mm .f{animation:spin 9s linear infinite reverse}
+.mm .halo{position:absolute;inset:-34%;border:1px solid var(--line);border-radius:50%;animation:breathe 3.4s ease-in-out infinite}
+.mm .halo+.halo{inset:-58%;opacity:.5;animation-delay:-1.7s}
+#ld .wm{width:clamp(170px,22vw,240px);aspect-ratio:456/82;background:var(--green)}
+#ld .tg{font:italic 400 17px/1 var(--serif);color:var(--soft);opacity:.85}
+.wm{-webkit-mask:url(img/wordmark.svg) no-repeat center/contain;mask:url(img/wordmark.svg) no-repeat center/contain;background:currentColor}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.06);opacity:.35}}
+.done #ld{display:none}
+
+/* header */
+#hd{position:fixed;inset:0 0 auto;z-index:40;transition:background .6s var(--e),box-shadow .6s,backdrop-filter .6s,transform .6s var(--e)}
+#hd .bar{display:flex;align-items:center;gap:24px;padding:18px max(3.4vw,18px);transition:padding .5s var(--e)}
+#hd.solid{background:rgba(246,240,226,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+#hd.solid .bar{padding-block:11px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--green);margin-right:auto}
+.brand .mm{width:42px;transition:transform .8s var(--e)}
+.brand .mm img{animation:none}
+.brand:hover .mm .f{animation:spin 6s linear infinite reverse}
+.brand .wm{width:132px;aspect-ratio:456/82}
+#hd nav{display:flex;gap:clamp(18px,2.4vw,40px)}
+#hd nav a{font:500 13px/1 var(--sans);letter-spacing:.08em;text-decoration:none;padding:10px 0;position:relative;color:var(--ink)}
+#hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
+#hd nav a:hover::after,#hd nav a.on::after{transform:none}
+#hd .btn{min-height:44px;padding:0 22px;font-size:12px}
+.menu{display:none;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.menu i{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .4s var(--e)}
+.ico{display:none}
+.js #hd{opacity:0;transform:translateY(-14px)}
+.js.open-site #hd{opacity:1;transform:none;transition:opacity 1s var(--e) .2s,transform 1s var(--e) .2s,background .6s,box-shadow .6s}
+.js .brand .mm{opacity:0}
+.js.open-site .brand .mm{opacity:1}
+
+/* mobile menu */
+#mn{position:fixed;inset:0;z-index:50;background:var(--deep);color:var(--ivory);display:grid;align-content:center;padding:90px max(8vw,24px) 40px;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .9s var(--e2),visibility 0s .9s;visibility:hidden}
+#mn.on{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .9s var(--e2)}
+#mn a{display:block;font:300 clamp(36px,9vw,54px)/1.25 var(--serif);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s var(--e)}
+#mn.on a{opacity:1;transform:none}
+#mn.on a:nth-child(2){transition-delay:.06s}#mn.on a:nth-child(3){transition-delay:.12s}#mn.on a:nth-child(4){transition-delay:.18s}#mn.on a:nth-child(5){transition-delay:.24s}
+#mn .btn{margin-top:36px;justify-self:start;font-size:13px;line-height:1;opacity:1;transform:none}
+#mn .x{position:absolute;right:max(3.4vw,18px);top:16px;width:44px;height:44px;border:0;background:none;color:var(--ivory);font:300 34px/1 var(--serif);cursor:pointer}
 
 /* hero */
-.hero{min-height:calc(100svh - 70px);display:grid;align-items:center;padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,80px);overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
-.hero h1{font-size:clamp(44px,5.2vw,74px);font-weight:300}
-.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
-.hero h1 .w span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
-.hero .tag{font-style:italic;font-size:clamp(22px,2.1vw,27px);color:var(--soft);margin:24px 0 34px;max-width:28ch}
-.hero .from{font:400 13px/1.6 Montserrat,system-ui,sans-serif;letter-spacing:.04em;color:var(--soft);margin-top:20px}
-.fade{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.plate{box-shadow:0 40px 80px -30px rgba(40,30,10,.45);transform:translateX(-62%) scale(1.04);transition:transform 1.5s var(--ease) .1s}
-.plate img{transform:scale(1.14);transition:transform 6s var(--ease) .1s}
-.loaded .plate{transform:none}.loaded .plate img{transform:scale(1.02)}
-.loaded .hero h1 .w span{transform:none}.loaded .fade{opacity:1;transform:none}
-.cue{position:absolute;left:50%;bottom:22px;width:1px;height:48px;background:var(--line);overflow:hidden}
-.cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:clamp(110px,14vh,150px) 0 clamp(96px,13vh,140px);overflow:hidden;background:radial-gradient(70% 60% at 72% 52%,#fbf5e6 0,transparent 70%),var(--ivory)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);width:100%}
+.hero .copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(50px,7vw,112px);font-weight:300;line-height:.95;transform-origin:50% 50%}
+.hero h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 .ln:first-child{font-weight:400}
+.hero .sub{font:italic 400 clamp(22px,2.1vw,29px)/1.35 var(--serif);color:var(--soft);margin:28px 0 38px;max-width:26ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font:500 13.5px/1.4 var(--sans);color:var(--soft)}
+.hero .meta b{font-weight:600;color:var(--gold2)}
+.hero .kick{margin-bottom:30px}
+.prod{position:relative;z-index:1;justify-self:end;width:118%;margin-right:-12%}
+.prod .fl{animation:float 7s ease-in-out infinite}
+.prod img{width:100%;filter:drop-shadow(0 50px 40px rgba(70,42,12,.28))}
+.prod .glow{position:absolute;inset:-14% 6% -6%;background:radial-gradient(closest-side,rgba(220,188,110,.38),transparent);z-index:-1}
+.hmark{position:absolute;right:-8vw;top:50%;width:min(64vw,860px);aspect-ratio:141/132;translate:0 -50%;opacity:.1;pointer-events:none}
+.hmark img{position:absolute;inset:0;width:100%;height:100%}
+.hmark .r{animation:spin 140s linear infinite}.hmark .f{animation:spin 90s linear infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(-1.2deg)}}
+.cue{text-decoration:none;position:absolute;left:50%;bottom:26px;display:grid;justify-items:center;gap:10px;font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);translate:-50% 0}
+.cue i{width:1px;height:46px;background:var(--line);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:cue 2.4s var(--e) infinite}
 @keyframes cue{to{top:100%}}
+.js .hero .h-in{opacity:0}
 
-/* quick links */
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.quick a{text-decoration:none;text-align:center;padding:clamp(24px,3vw,40px) 12px;position:relative}
-.quick a+a{border-left:1px solid var(--line)}
-.quick b{display:block;font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.1;transition:color .3s,transform .5s var(--ease)}
-.quick span{font-style:italic;color:var(--soft);font-size:17px}
-.quick a:hover b{color:var(--gold2);transform:translateY(-3px)}
+/* ticker */
+.tick{border-block:1px solid var(--line);overflow:hidden;background:var(--paper);padding:20px 0}
+.tick .t{display:flex;width:max-content;animation:mq 44s linear infinite}
+.tick span{font:italic 300 clamp(24px,2.4vw,32px)/1 var(--serif);color:var(--green);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+.tick span::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* reveal on scroll */
-.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*110ms)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--e),transform 1.2s var(--e);transition-delay:calc(var(--d,0)*120ms)}
 .js .rv.in{opacity:1;transform:none}
-.js .rvimg{clip-path:inset(12% 12% 12% 12% round 6px);transition:clip-path 1.4s var(--ease)}
-.js .rvimg.in{clip-path:inset(0 0 0 0 round 6px)}
+.js .mask{clip-path:inset(14% 10% 14% 10%);transition:clip-path 1.6s var(--e);transition-delay:calc(var(--d,0)*120ms)}
+.js .mask.in{clip-path:inset(0)}
+.js .mask img{transform:scale(1.18);transition:transform 2.2s var(--e)}
+.js .mask.in img{transform:scale(1)}
 
 /* packs */
-.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);max-width:1000px;margin:clamp(40px,6vw,72px) auto 0}
-.pack .frame img{transition:transform 1.2s var(--ease)}
-.pack:hover .frame img{transform:scale(1.05)}
-.pack .info{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.pack h3{font-size:clamp(28px,2.6vw,34px)}
-.pack .w{display:block;font-style:italic;color:var(--soft);font-size:18px;margin-top:4px}
-.pack .p{font-size:clamp(28px,2.6vw,34px);color:var(--gold2)}
-.pack .link{margin-top:10px}
+.packs-sec{background:linear-gradient(var(--ivory),var(--paper) 40%,var(--ivory))}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,6vw,110px);max-width:1120px;margin:clamp(60px,8vw,110px) auto 0}
+.pk{display:grid;justify-items:center;text-align:center;text-decoration:none;color:inherit}
+.pk .st{position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.pk .st::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff8e6,#efe2c3 62%,transparent 63%);transition:transform 1s var(--e)}
+.pk .st::after{content:"";position:absolute;inset:3%;border-radius:50%;border:1px solid var(--line)}
+.pk .im{position:relative;z-index:1;width:78%;transition:transform 1s var(--e)}
+.pk .im img{animation:float 8s ease-in-out infinite;filter:drop-shadow(0 34px 28px rgba(60,40,14,.25))}
+.pk:nth-child(2) .im img{animation-delay:-4s}
+.pk .sh{position:absolute;z-index:0;bottom:12%;width:52%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,14,.28),transparent);transition:transform 1s var(--e),opacity 1s}
+.pk:hover .im,.pk:focus-within .im{transform:translateY(-16px) scale(1.06)}
+.pk:hover .sh{transform:scale(.8);opacity:.6}
+.pk:hover .st::before{transform:scale(1.04)}
+.pk h3{font-size:clamp(30px,3vw,42px);margin-top:10px}
+.pk .wt{font:500 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:12px}
+.pk .pr{font:300 clamp(46px,5vw,68px)/1 var(--serif);color:var(--gold2);margin:16px 0 24px}
+.pk .pr small{font-size:.6em;margin-right:4px;vertical-align:.12em}
+.note-s{font:500 13.5px/1.5 var(--sans);color:var(--soft);margin-top:clamp(44px,6vw,72px)}
 
-/* parallax band */
-.band{position:relative;height:clamp(380px,72vh,720px);overflow:hidden;background:var(--deep)}
-.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;will-change:transform}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,38,26,.05) 30%,rgba(16,38,26,.72))}
-.band .cap{position:absolute;left:0;right:0;bottom:clamp(28px,6vw,72px);z-index:1;text-align:center;color:var(--ivory)}
-.band .cap p{margin:0;font-weight:300;font-size:clamp(40px,6vw,84px);line-height:1}
-.band .cap span{display:block;margin-top:14px;font-style:italic;font-size:clamp(19px,1.8vw,23px);color:#eadfbf}
+/* band */
+.band{position:relative;height:clamp(440px,92vh,860px);overflow:hidden;background:var(--deep);color:var(--ivory)}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,28,.0) 35%,rgba(15,40,28,.78))}
+.band .cap{position:absolute;inset:auto 0 clamp(40px,8vw,100px);z-index:1;text-align:center;padding-inline:20px}
+.band .cap p{font:300 clamp(48px,8vw,120px)/.95 var(--serif)}
+.band .cap span{display:block;margin-top:18px;font:italic 400 clamp(20px,2vw,26px)/1.3 var(--serif);color:#eadfbf}
+
+/* upcoming */
+.soon-sec{background:var(--paper)}
+.soon-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.soon-hd .lead{margin:0}
+.soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(56px,7vw,96px)}
+.sn{position:relative;display:grid;align-content:start}
+.sn .art{position:relative;aspect-ratio:3/4;background:var(--c,#e9dcc0);overflow:hidden;display:grid;place-items:center}
+.sn .art svg{width:82%;transition:transform 1.4s var(--e)}
+.sn:hover .art svg{transform:scale(1.06) rotate(-3deg)}
+.sn .badge{position:absolute;left:16px;top:16px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:rgba(15,40,28,.86);color:var(--goldl)}
+.sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:22px}
+.sn p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
+.sn .tl{color:var(--green);justify-self:start}
+.sn:nth-child(even){margin-top:clamp(0px,5vw,72px)}
 
 /* ingredients */
-.ing{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(40px,6vw,72px)}
-.ing div{text-align:center;padding:28px 12px;border-top:1px solid var(--line)}
-.ing svg{width:66px;height:66px;margin:0 auto 18px;overflow:visible}
-.ing svg *{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.js .ing svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease) calc(var(--d,0)*160ms + .2s)}
-.js .ing .in svg *{stroke-dashoffset:0}
-.ing h3{font-size:27px}
-.ing p{margin:6px 0 0;font-style:italic;color:var(--soft);font-size:18px}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center;margin-top:clamp(56px,8vw,112px)}
-.split .frame{max-width:887px}
-.split p{color:var(--soft);font-size:clamp(20px,1.8vw,23px);margin:18px 0 0}
-.split h3{font-size:clamp(32px,3.4vw,44px);font-weight:300}
+.ing-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
+.ing-intro .ph-img{aspect-ratio:887/410;overflow:hidden;position:relative}
+.ing-intro .ph-img img{width:100%;height:100%;object-fit:cover}
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(60px,8vw,110px)}
+.ig{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--c);color:var(--t,var(--ivory));overflow:hidden}
+.ig .art{aspect-ratio:4/5;display:grid;place-items:center;position:relative}
+.ig .art::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,200,.22),transparent)}
+.ig svg{width:62%;overflow:visible;position:relative}
+.ig svg *{fill:none;stroke:var(--s,var(--goldl));stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.js .ig svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s var(--e) calc(var(--d,0)*180ms + .3s)}
+.js .ig.in svg *{stroke-dashoffset:0}
+.ig .tx{padding:26px 26px 32px}
+.ig h3{font-size:clamp(26px,2.3vw,32px)}
+.ig p{font-size:15.5px;margin-top:10px;opacity:.86}
+.ph{position:absolute;right:12px;top:12px;font:600 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 9px;border:1px dashed currentColor;opacity:.7;z-index:2}
 
-cite{font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:var(--soft)}
+/* making */
+.mk{background:var(--deep);color:var(--ivory);overflow:hidden}
+.mk .kick{color:var(--goldl)}.mk .kick::before{background:var(--goldl)}
+.mk .lead{color:#d8d0b8}
+.mk-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.mk-hd .lead{margin:0}
+.track{display:flex;gap:clamp(16px,2vw,28px);margin-top:clamp(50px,6vw,80px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.pinned .track{overflow:visible;scroll-snap-type:none}
+.stp{flex:none;width:min(78vw,460px);scroll-snap-align:start;display:grid;gap:22px}
+.stp .art{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#1b3d2b,#12301f);display:grid;place-items:center;overflow:hidden;color:var(--goldl)}
+.stp .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stp .art svg{width:52%;overflow:visible}
+.stp .art svg *{fill:none;stroke:var(--goldl);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.stp .n{font:italic 300 22px/1 var(--serif);color:var(--goldl)}
+.stp h3{font-size:clamp(28px,2.4vw,34px);margin-top:6px}
+.stp p{font-size:15.5px;color:#cfc8b2;max-width:36ch;margin-top:8px}
+.mk .bar{height:1px;background:rgba(220,188,110,.25);margin-top:28px;position:relative}
+.mk .bar i{position:absolute;inset:0;background:var(--goldl);transform:scaleX(0);transform-origin:left}
+.nav2{display:flex;gap:10px;margin-top:24px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(220,188,110,.5);background:none;color:var(--goldl);font-size:20px;cursor:pointer}
+.pinned .nav2{display:none}
 
-/* story */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(36px,5vw,64px);align-items:end}
-.two p{margin:0;color:var(--soft);font-size:clamp(20px,1.8vw,23px)}
-.two .big{font-size:clamp(28px,2.8vw,36px);color:var(--ink);line-height:1.25;font-weight:300}
-.wide{max-width:1026px;margin:clamp(48px,7vw,96px) auto 0}
-.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(48px,7vw,88px)}
-.uses div{border-top:1px solid var(--line);padding-top:22px}
-.uses b{display:block;font-weight:400;font-size:29px;line-height:1.1;margin-bottom:10px}
-.uses p{margin:0;font-style:italic;color:var(--soft);font-size:18px}
-.uses .n{font:500 11px/1 Montserrat,system-ui,sans-serif;letter-spacing:.2em;color:var(--gold2);display:block;margin-bottom:14px}
+/* testimonials */
+.love{background:var(--cream);overflow:hidden}
+.mq{display:flex;width:max-content;gap:24px;animation:mq 70s linear infinite;padding-block:6px}
+.mqw{margin-top:clamp(50px,6vw,80px);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqw:hover .mq,.mqw:focus-within .mq,.mqw.paused .mq{animation-play-state:paused}
+.q{width:min(80vw,420px);flex:none;background:var(--paper);padding:38px 36px 32px;position:relative;box-shadow:0 1px 0 var(--line)}
+.q::before{content:"\201C";position:absolute;left:30px;top:6px;font:400 90px/1 var(--serif);color:var(--goldl)}
+.q blockquote{margin:30px 0 22px;font:italic 400 clamp(21px,1.8vw,24px)/1.45 var(--serif)}
+.q cite{font:600 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--soft)}
+.q.todo blockquote{color:var(--soft)}
+.q .ph{color:var(--gold2)}
+.mqctl{display:flex;justify-content:center;margin-top:28px}
+.mqctl button{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;background:none;border:1px solid var(--line);padding:0 18px;min-height:44px;cursor:pointer;color:var(--ink)}
 
-/* gifts */
-.gifts{background:var(--deep);color:var(--ivory)}
-.gifts h2{color:var(--ivory)}.gifts .lead{color:#d9d1b9}.gifts .eyebrow{color:#d6b867}
-.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:clamp(40px,6vw,72px);background:rgba(214,184,103,.35);border:1px solid rgba(214,184,103,.35)}
-.ggrid div{background:var(--deep);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:6px;transition:background .5s}
-.ggrid div:hover{background:#163322}
-.ggrid h3{font-size:clamp(28px,2.6vw,34px);font-weight:300}
-.ggrid p{margin:6px 0 24px;font-style:italic;color:#cfc8b1;font-size:18px;flex:1}
-.ggrid .soon{color:#d6b867}
+/* story / comic */
+.story{background:var(--ivory)}
+.st-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:end;margin-top:clamp(36px,5vw,60px)}
+.st-intro p{color:var(--soft)}
+.st-intro .big{font:300 clamp(28px,2.8vw,38px)/1.25 var(--serif);color:var(--ink)}
+.chai{margin-top:clamp(50px,7vw,90px);aspect-ratio:1026/256;overflow:hidden}
+.chai img{width:100%;height:100%;object-fit:cover}
+.book{margin-top:clamp(70px,9vw,130px)}
+.book .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.book .hd h3{font:italic 300 clamp(28px,3vw,40px)/1.1 var(--serif)}
+.book .ct{font:500 13px/1 var(--sans);letter-spacing:.2em;color:var(--soft)}
+.stage{display:grid;gap:clamp(22px,3vw,40px)}
+.pnl{position:relative;background:var(--paper);border:1px solid var(--line);padding:clamp(12px,1.6vw,20px);box-shadow:0 30px 60px -40px rgba(40,30,10,.45)}
+.pnl img{width:100%;height:auto;max-height:78vh;object-fit:contain;margin-inline:auto}
+.pnl .blank{aspect-ratio:3/2;display:grid;place-items:center;text-align:center;padding:30px;background-color:#f4ecd9;background-image:radial-gradient(rgba(176,137,58,.28) 1.2px,transparent 1.4px);background-size:11px 11px;border:2px solid var(--ink)}
+.pnl .blank b{display:block;font:400 clamp(30px,3.4vw,46px)/1.1 var(--serif)}
+.pnl .blank span{font:500 14px/1.5 var(--sans);color:var(--soft);display:block;margin-top:10px}
+.pnl figcaption{font:italic 400 19px/1.4 var(--serif);color:var(--soft);margin-top:14px;text-align:center}
+.pinned .stage{position:relative;height:min(78vh,760px)}
+.pinned .pnl{position:absolute;inset:0;margin:auto;width:fit-content;max-width:100%;height:fit-content;max-height:100%}
+.pinned .pnl img{max-height:calc(min(78vh,760px) - 90px)}
+.pinned .pnl .blank{height:calc(min(78vh,760px) - 90px);width:auto;max-width:100%}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.dots i{width:28px;height:2px;background:var(--line)}
+.dots i.on{background:var(--gold)}
 
-/* about */
-.about{max-width:760px;text-align:center}
-.about p{color:var(--soft);font-size:clamp(20px,1.8vw,23px);margin:20px auto 0;max-width:52ch}
-.about .sign{font-style:italic;color:var(--ink);font-size:26px}
+/* gifting */
+.dark{background:var(--deep);color:var(--ivory)}
+.gift{background:radial-gradient(80% 60% at 50% 0,#1c4a33,var(--deep) 70%)}
+.gift .kick{color:var(--goldl)}.gift .kick::before,.gift .kick::after{background:var(--goldl)}
+.gift .lead{color:#d8d0b8}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(60px,8vw,110px)}
+.gf{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid rgba(220,188,110,.28);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:border-color .6s,background .6s}
+.gf:hover{border-color:rgba(220,188,110,.7);background:linear-gradient(180deg,rgba(220,188,110,.08),transparent)}
+.gf .art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.gf .art::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(closest-side,rgba(220,188,110,.28),transparent)}
+.gf .art img{position:relative;width:84%;filter:drop-shadow(0 34px 30px rgba(0,0,0,.45));transition:transform 1.2s var(--e)}
+.gf:hover .art img{transform:translateY(-12px) scale(1.05) rotate(-1deg)}
+.gf .art svg{width:60%;position:relative}
+.gf .art svg *{fill:none;stroke:var(--goldl);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.gf .tx{padding:6px 32px 34px;display:grid;align-content:start;gap:10px}
+.gf h3{font-size:clamp(30px,2.8vw,40px);font-weight:300}
+.gf p{color:#cfc8b2;font-size:15.5px;margin-bottom:12px}
+.gf .tl{color:var(--goldl);justify-self:start}
+.gf .badge{position:absolute;left:18px;top:18px;z-index:2;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:var(--goldl);color:var(--deep)}
+.gf .ph{color:var(--goldl)}
+
+/* founder */
+.fd{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px);align-items:center}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--cream)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.archw{position:relative;padding:14px}
+.archw::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px 999px 0 0}
+.fd .tx p{color:var(--soft);margin-top:20px;max-width:52ch;font-size:17.5px}
+.fd .tx p.big{font:300 clamp(26px,2.5vw,34px)/1.3 var(--serif);color:var(--ink);margin-top:30px}
+.fd .todo{border-left:1px dashed var(--gold);padding-left:18px;font-style:italic}
+.sign{font:italic 400 30px/1 var(--serif);color:var(--green);margin-top:34px;display:block}
+.sign small{display:block;font:600 12px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:12px}
 
 /* verse */
-.verse{position:relative;overflow:hidden;background:var(--green);color:var(--ivory);text-align:center}
-.verse .bgmark{position:absolute;width:min(80vw,520px);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;opacity:.08;animation:spin 120s linear infinite}
-.verse .wrap{position:relative}
-.skt{font-family:"Tiro Devanagari Sanskrit",serif;font-size:clamp(21px,2.6vw,31px);line-height:1.85;margin:0 auto;color:#f1dfa6}
-.verse .en{font-style:italic;font-size:clamp(21px,2vw,25px);color:#e6dfcc;max-width:46ch;margin:28px auto 16px}
-.verse cite{color:#c9c3ae}
+.verse{background:var(--bottle);color:var(--ivory);text-align:center;overflow:hidden}
+.verse .wm-bg{position:absolute;left:50%;top:50%;width:min(120vw,1100px);aspect-ratio:141/132;translate:-50% -50%;opacity:.07;pointer-events:none}
+.verse .wm-bg img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(1.6)}
+.verse .wm-bg .r{animation:spin 200s linear infinite}.verse .wm-bg .f{animation:spin 140s linear infinite reverse}
+.verse .wrap{position:relative;max-width:980px}
+.verse .kick{color:var(--goldl)}.verse .kick::before,.verse .kick::after{background:var(--goldl)}
+.verse h2{color:var(--ivory)}
+.skt{font-family:"Tiro Devanagari Sanskrit","Noto Serif Devanagari",serif;font-size:clamp(22px,2.9vw,36px);line-height:1.9;color:#f0dca0;margin-top:clamp(44px,6vw,70px)}
+.skt span{display:block}
+.verse .en{font:italic 400 clamp(22px,2.1vw,28px)/1.5 var(--serif);color:#e6dfcc;max-width:44ch;margin:36px auto 22px}
+.verse cite{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:#c9c3ae}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:34px;color:var(--goldl)}
+.orn::before,.orn::after{content:"";width:70px;height:1px;background:currentColor;opacity:.5}
+.orn i{width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
 
-/* close + footer */
-.close .btn{margin-top:36px}
-footer{background:var(--deep);color:#c6c0aa;padding:clamp(48px,6vw,80px) 0 40px}
-footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;font:400 14px/1.8 Montserrat,system-ui,sans-serif}
-footer b{display:block;margin-bottom:8px;color:var(--ivory);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:11px}
-footer a{text-decoration:none}footer a:hover{color:#d6b867}
-footer .c{text-align:center}footer .c img{width:44px;height:44px;margin:0 auto 12px}
-footer .end{text-align:end}
-.float{position:fixed;right:18px;bottom:18px;z-index:12;width:58px;height:58px;border-radius:50%;background:#1f7a4d;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);transform:scale(0);transition:transform .6s var(--ease) 1.8s}
-.loaded .float{transform:none}
-.float svg{width:28px;height:28px}
+/* close */
+.close{background:radial-gradient(70% 60% at 50% 60%,#fbf5e6,var(--ivory) 70%);overflow:hidden;text-align:center}
+.close .cm{position:absolute;left:50%;top:56%;width:min(110vw,980px);aspect-ratio:141/132;translate:-50% -50%;opacity:.1;pointer-events:none}
+.close .cm img{position:absolute;inset:0;width:100%;height:100%}
+.close .cm .r{animation:spin 160s linear infinite}.close .cm .f{animation:spin 110s linear infinite reverse}
+.close .wrap{position:relative}
+.close h2{font-size:clamp(46px,7vw,104px)}
+.close .lead{margin-inline:auto}
+.close .bk{width:min(92%,760px);margin:clamp(30px,5vw,60px) auto 0}
+.close .bk img{filter:drop-shadow(0 50px 40px rgba(70,42,12,.25));animation:float 8s ease-in-out infinite}
+.campaign{font:italic 400 clamp(26px,3vw,40px)/1.3 var(--serif);color:var(--green);margin-top:clamp(20px,3vw,40px)}
+.campaign b{font-weight:500;color:var(--gold2)}
+.close .btn{margin-top:34px}
+.close .fresh{font:500 13.5px/1.5 var(--sans);color:var(--soft);margin-top:18px}
+.endmark{display:grid;justify-items:center;gap:18px;margin-top:clamp(70px,9vw,120px);color:var(--green)}
+.endmark .mm{width:70px}.endmark .mm .r{animation-duration:40s}.endmark .mm .f{animation-duration:26s}
+.endmark .wm{width:200px;aspect-ratio:456/82}
 
-@media(max-width:980px){header nav.l,header nav.r a{display:none}header nav.r a.waicon{display:grid;place-items:center;width:44px;height:44px}.waicon svg{width:22px;height:22px}
-.uses,.ing{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a:nth-child(3){border-left:0}.quick a:nth-child(n+3){border-top:1px solid var(--line)}}
-@media(max-width:760px){
-.hero{min-height:0}
-.hero .wrap,.two,.packs,.ggrid,.split,footer .cols{grid-template-columns:minmax(0,1fr)}
-.hero .wrap{text-align:center}.hero .tag{margin-inline:auto}
-.plate{order:-1;transform:scale(.9);opacity:0;transition:transform 1.2s var(--ease),opacity 1s}.loaded .plate{opacity:1}
-.cue{display:none}
-header .bar{grid-template-columns:minmax(0,1fr) auto}
-.wide{aspect-ratio:3/2!important}.split .frame{aspect-ratio:4/3!important}
+/* footer */
+footer{background:var(--deep);color:#cbc4ad;padding:clamp(64px,8vw,100px) 0 36px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px}
+footer .br{color:var(--ivory);display:grid;gap:18px;justify-items:start}
+footer .br .row{display:flex;align-items:center;gap:14px;color:var(--goldl)}
+footer .br .mm{width:46px}footer .br .mm img{animation:none}
+footer .br .wm{width:150px;aspect-ratio:456/82;color:var(--ivory)}
+footer .br p{font:italic 400 21px/1.4 var(--serif);color:#e6dfcc;max-width:26ch}
+footer h4{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldl);margin:6px 0 18px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a{text-decoration:none;display:inline-flex;min-height:32px;align-items:center}
+footer a:hover{color:var(--goldl)}
+footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#9f9a86}
 
-footer .c,footer .end,footer .cols{text-align:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
-.js .rv,.js .rvimg{opacity:1;transform:none;clip-path:none}.js .ing svg *{stroke-dashoffset:0}.plate,.plate img,.hero h1 .w span{transform:none!important}.fade{opacity:1;transform:none}.band img{transform:none!important}}
+/* floating whatsapp */
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:0;height:58px;padding:0 17px;border-radius:30px;background:var(--green);color:var(--ivory);text-decoration:none;box-shadow:0 14px 30px -8px rgba(15,40,28,.5);transform:translateY(120px);transition:transform .8s var(--e),background .4s}
+.fab svg{width:24px;height:24px;flex:none}
+.fab span{max-width:0;overflow:hidden;white-space:nowrap;font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:max-width .6s var(--e),margin .6s var(--e)}
+.fab:hover span,.fab:focus-visible span{max-width:180px;margin-left:12px}
+.fab:hover{background:var(--bottle)}
+.fab.on{transform:none}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(220,188,110,.6);animation:ping 3.2s ease-out infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 14px rgba(220,188,110,0)}}
+
+/* responsive */
+@media (max-width:1080px){
+ #hd nav,#hd .btn.desk{display:none}
+ .menu,.ico{display:grid;place-items:center}
+ .ico{width:44px;height:44px;color:var(--green)}.ico svg{width:24px;height:24px}
+ .soon{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sn:nth-child(even){margin-top:0}
+ .ings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:780px){
+ body{font-size:16px}
+ .hero{padding-top:100px;min-height:auto}
+ .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+ .hero .kick{justify-content:center}.hero .kick::after{content:"";width:34px;height:1px;background:var(--gold)}
+ .hero .sub{margin-inline:auto}
+ .hero .meta{justify-content:center}
+ .prod{width:112%;margin:0 -6%;justify-self:center;order:2}
+ .hero .cta{order:3}
+ .hmark{right:-40vw;width:120vw;top:62%}
+ .cue{display:none}
+ .packs,.soon-hd,.ing-intro,.mk-hd,.st-intro,.gifts,.fd{grid-template-columns:minmax(0,1fr)}
+ .packs{gap:70px}
+ .soon{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .sn .badge{left:10px;top:10px;font-size:10px;padding:7px 9px}
+ .sn h3{font-size:23px}
+ .ings{grid-template-columns:minmax(0,1fr)}
+ .ig{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto}
+ .ig .art{aspect-ratio:auto;min-height:220px}
+ .ig .tx{align-self:center;padding:22px 20px}
+ .chai{aspect-ratio:2/1}
+ .archw{max-width:400px;margin-inline:auto;width:100%}
+ .fd .tx{text-align:center}.fd .tx p{margin-inline:auto}.fd .kick{justify-content:center}
+ footer .cols{grid-template-columns:minmax(0,1fr)}
+ .fab{height:56px}
+}
+@media (max-width:420px){.soon{grid-template-columns:minmax(0,1fr)}.ig{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+ .js .rv,.js .mask,.js .hero .h-in{opacity:1!important;transform:none!important;clip-path:none!important}
+ .js .mask img{transform:none!important}
+ .js .ig svg *{stroke-dashoffset:0}
+ .js #hd,.js .brand .mm{opacity:1;transform:none}
+ .mq{width:auto;flex-wrap:nowrap;overflow-x:auto;padding-inline:max(5vw,18px)}
+ .mqw{mask:none;-webkit-mask:none;overflow-x:auto}
+ .mqctl{display:none}
+ .fab{transform:none}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
 </defs></svg>
 
-<div id="loader" aria-hidden="true"><div class="mark"><img class="ring" src="img/logo.png" alt=""><img class="flower" src="img/logo.png" alt=""></div><div class="word">SAATTVIQ</div></div>
+<!-- Loader: the mandala turns until the page is ready, then flies into the header logo -->
+<div id="ld" aria-hidden="true">
+ <div class="bg"></div>
+ <div class="stack">
+  <div class="mm" id="ldm"><span class="halo"></span><span class="halo"></span><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+  <div class="wm" id="ldw"></div>
+  <p class="tg" id="ldt">The Taste of Tradition, The Joy of Wholesome Living.</p>
+ </div>
+</div>
 
-<header id="hdr">
+<header id="hd">
  <div class="bar">
-  <nav class="l caps" aria-label="Sections"><a href="#packs">Packs</a><a href="#ingredients">Ingredients</a><a href="#story">Story</a></nav>
-  <a class="brand" href="#top" aria-label="SAATTVIQ home"><img src="img/logo.png" alt="" width="36" height="36"><b>SAATTVIQ</b></a>
-  <nav class="r caps" aria-label="More"><a href="#gifts">Gift boxes</a><a href="#about">About</a><a class="wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#">Order</a><a class="waicon wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a></nav>
+  <a class="brand" href="#top" aria-label="SAATTVIQ, back to top"><span class="mm" id="hdm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></span><span class="wm"></span></a>
+  <nav aria-label="Main">
+   <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#story">Our Story</a><a href="#gifting">Gifting</a><a href="#about">About Us</a>
+  </nav>
+  <a class="btn desk wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order</a>
+  <a class="ico wa" data-k="order" href="https://wa.me/919354976473" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a>
+  <button class="menu" id="mbtn" aria-label="Open menu" aria-expanded="false" aria-controls="mn"><i></i><i></i></button>
  </div>
 </header>
 
-<main id="top">
-<section class="hero" style="position:relative">
+<div id="mn" role="dialog" aria-modal="true" aria-label="Menu">
+ <button class="x" id="mx" aria-label="Close menu">×</button>
+ <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#story">Our Story</a><a href="#gifting">Gifting</a><a href="#about">About Us</a>
+ <a class="btn gold wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+ <div class="hmark" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
  <div class="wrap">
-  <div>
-   <p class="eyebrow fade" style="transition-delay:1.1s">Handmade · Small batch · Bangalore</p>
-   <h1 id="h1">Thekua, a timeless Indian cookie</h1>
-   <p class="tag fade" style="transition-delay:1.75s">The Taste of Tradition, The Joy of Wholesome Living.</p>
-   <div class="fade" style="transition-delay:1.95s"><a class="btn caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
-   <p class="from">From ₹349 for 250 g · Freshly made, delivered to your door</p></div>
+  <div class="copy">
+   <p class="kick h-in">Handmade in small batches</p>
+   <h1 id="h1"><span class="ln"><span>Thekua,</span></span><span class="ln"><em><span>a timeless</span></em></span><span class="ln"><span>Indian cookie.</span></span></h1>
+   <p class="sub h-in">The Taste of Tradition, The Joy of Wholesome Living.</p>
+   <div class="cta h-in"><a class="btn wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
+    <p class="meta"><span>From <b>₹349</b> for 250 g</span><span>Freshly made, delivered to your door</span></p></div>
   </div>
-  <div class="frame r43 plate"><img src="img/plate-side.jpg" alt="Freshly made Classic Thekua on a gold-rimmed plate" width="1400" height="1050"></div>
+  <div class="prod" id="prod"><div class="glow"></div><div class="fl"><img src="img/hero-thekua.webp" alt="Four golden Classic Thekua, handmade with whole-wheat atta and jaggery" width="1800" height="687" fetchpriority="high"></div></div>
  </div>
- <span class="cue" aria-hidden="true"></span>
+ <a class="cue h-in" href="#thekua" aria-label="Scroll to the packs">Scroll<i></i></a>
 </section>
 
-<nav class="quick" aria-label="Quick links">
- <a class="wa rv" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><b>order</b><span>on WhatsApp</span></a>
- <a class="rv" style="--d:1" href="#packs"><b>packs</b><span>250 g and 500 g</span></a>
- <a class="rv" style="--d:2" href="#gifts"><b>gift boxes</b><span>for Sankranti</span></a>
- <a class="rv" style="--d:3" href="#story"><b>our story</b><span>ghar jaisa swaad</span></a>
-</nav>
+<div class="tick" aria-hidden="true"><div class="t">
+ <span>Whole-wheat atta</span><span>Organic jaggery</span><span>Pure cow ghee</span><span>Dry fruits</span><span>Freshly handmade</span><span>Small batches</span>
+ <span>Whole-wheat atta</span><span>Organic jaggery</span><span>Pure cow ghee</span><span>Dry fruits</span><span>Freshly handmade</span><span>Small batches</span>
+</div></div>
 
-<section class="sec" id="packs">
- <div class="wrap center">
-  <div class="rule rv"><i></i></div>
-  <p class="eyebrow rv">The packs</p>
-  <h2 class="rv">Pick your pack</h2>
-  <p class="lead rv">Handmade with fresh pure ingredients in small batches.</p>
-  <div class="packs" style="text-align:start">
-   <div class="pack rv">
-    <div class="frame r45 rvimg"><img src="img/pack.jpg" alt="SAATTVIQ Classic Thekua pack" width="1000" height="1250" loading="lazy"></div>
-    <div class="info"><div><h3>Classic Thekua</h3><span class="w">250 g</span></div><span class="p">₹349</span></div>
-    <a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua 250 g (₹349)." href="#">Order 250 g on WhatsApp</a>
+<!-- PACKS -->
+<section class="sec packs-sec" id="thekua">
+ <div class="wrap c">
+  <p class="kick rv">Classic Thekua</p>
+  <h2 class="rv">A little tradition.<br><em>A lot of joy.</em></h2>
+  <p class="lead rv" style="--d:1">Handmade with fresh, pure ingredients in small batches.</p>
+  <div class="packs">
+   <div class="pk rv">
+    <div class="st"><div class="sh"></div><div class="im"><img src="img/pack-250.webp" alt="SAATTVIQ Classic Thekua 250 g pack, opened by hand" width="1100" height="1135" loading="lazy"></div></div>
+    <h3>Classic Thekua</h3><p class="wt">250 g</p><p class="pr"><small>₹</small>349</p>
+    <a class="btn wa" data-k="p250" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order 250 g</a>
    </div>
-   <div class="pack rv" style="--d:2">
-    <div class="frame r45 rvimg"><img src="img/pack-hand.jpg" alt="SAATTVIQ Classic Thekua pack held in hand" width="1000" height="1250" loading="lazy"></div>
-    <div class="info"><div><h3>Classic Thekua</h3><span class="w">500 g</span></div><span class="p">₹599</span></div>
-    <a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua 500 g (₹599)." href="#">Order 500 g on WhatsApp</a>
+   <div class="pk rv" style="--d:2">
+    <div class="st"><div class="sh"></div><div class="im"><img src="img/pack-500.webp" alt="SAATTVIQ Classic Thekua 500 g pack" width="1100" height="1124" loading="lazy"></div></div>
+    <h3>Classic Thekua</h3><p class="wt">500 g</p><p class="pr"><small>₹</small>599</p>
+    <a class="btn wa" data-k="p500" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order 500 g</a>
    </div>
   </div>
+  <p class="note-s rv">Whole-wheat atta, organic jaggery, dry fruits and cow ghee only. Freshly made to order.</p>
  </div>
 </section>
 
-<section class="band" aria-label="Fresh Thekua">
- <img data-par="0.12" src="img/band-top.jpg" alt="A row of fresh Thekua on a plate, seen from above" width="2000" height="875" loading="lazy">
+<section class="band" aria-label="Thekua at home">
+ <img data-par src="img/drawer.webp" alt="Packs of SAATTVIQ Thekua stacked in a kitchen drawer" width="1800" height="1440" loading="lazy">
  <div class="cap"><p class="rv">Ghar jaisa swaad</p><span class="rv" style="--d:2">The taste of home, in every bite</span></div>
 </section>
 
+<!-- UPCOMING -->
+<section class="sec soon-sec" id="upcoming">
+ <div class="wrap">
+  <div class="soon-hd">
+   <div><p class="kick rv">The collection</p><h2 class="rv">A tradition that <em>keeps evolving.</em></h2></div>
+   <p class="lead rv" style="--d:1">More wholesome favourites, inspired by tradition and made for today's families.</p>
+  </div>
+  <!-- Illustrations stand in until product photos exist. Replace each <svg> with an <img> when ready. -->
+  <div class="soon">
+   <article class="sn rv" style="--c:#d9c3a5">
+    <div class="art"><span class="badge">Coming soon</span>
+     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1" cx=".4" cy=".35"><stop offset="0" stop-color="#8a4f3a"/><stop offset="1" stop-color="#4e2a1f"/></radialGradient></defs>
+      <ellipse cx="100" cy="128" rx="88" ry="30" fill="#f3e9d6"/><ellipse cx="100" cy="128" rx="88" ry="30" fill="none" stroke="#b0893a" stroke-width="2"/><ellipse cx="100" cy="128" rx="70" ry="22" fill="none" stroke="#b0893a" stroke-opacity=".4"/>
+      <g><ellipse cx="72" cy="112" rx="40" ry="17" fill="url(#rg1)"/><ellipse cx="128" cy="106" rx="40" ry="17" fill="url(#rg1)"/><ellipse cx="100" cy="94" rx="42" ry="18" fill="url(#rg1)"/>
+      <path d="M72 88q28-10 56 0M70 96q30-9 60 0M76 103q24-6 48 0" stroke="#2f1810" stroke-opacity=".55" fill="none" stroke-width="1.6"/></g>
+     </svg></div>
+    <h3>Ragi Thekua</h3><p>Finger millet, folded into the classic recipe.</p>
+    <a class="tl wa" data-k="s-ragi" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   </article>
+   <article class="sn rv" style="--c:#e6d3a8;--d:1">
+    <div class="art"><span class="badge">Coming soon</span>
+     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg2" cx=".4" cy=".35"><stop offset="0" stop-color="#c98d4e"/><stop offset="1" stop-color="#8a5326"/></radialGradient></defs>
+      <ellipse cx="100" cy="128" rx="88" ry="30" fill="#f3e9d6"/><ellipse cx="100" cy="128" rx="88" ry="30" fill="none" stroke="#b0893a" stroke-width="2"/>
+      <ellipse cx="74" cy="112" rx="40" ry="17" fill="url(#rg2)"/><ellipse cx="126" cy="108" rx="40" ry="17" fill="url(#rg2)"/><ellipse cx="100" cy="95" rx="42" ry="18" fill="url(#rg2)"/>
+      <g fill="#f4e3bf"><circle cx="84" cy="92" r="1.8"/><circle cx="96" cy="88" r="1.6"/><circle cx="110" cy="91" r="1.8"/><circle cx="120" cy="96" r="1.5"/><circle cx="90" cy="99" r="1.5"/><circle cx="104" cy="100" r="1.8"/><circle cx="66" cy="112" r="1.6"/><circle cx="80" cy="116" r="1.5"/><circle cx="134" cy="106" r="1.6"/><circle cx="120" cy="112" r="1.5"/></g>
+      <g fill="#3b2412"><circle cx="90" cy="92" r="1.3"/><circle cx="114" cy="98" r="1.3"/><circle cx="74" cy="108" r="1.3"/><circle cx="128" cy="112" r="1.3"/><circle cx="100" cy="104" r="1.2"/></g>
+     </svg></div>
+    <h3>Multigrain Thekua</h3><p>A blend of grains for a heartier bite.</p>
+    <a class="tl wa" data-k="s-multi" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   </article>
+   <article class="sn rv" style="--c:#cfd5bd;--d:2">
+    <div class="art"><span class="badge">Coming soon</span>
+     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a40"/><stop offset="1" stop-color="#143524"/></linearGradient></defs>
+      <path d="M22 104h156c-6 40-38 62-78 62s-72-22-78-62Z" fill="url(#bw)"/><ellipse cx="100" cy="104" rx="78" ry="16" fill="#1d4d36" stroke="#b0893a" stroke-width="2"/>
+      <g fill="#d19a52" stroke="#9a6526" stroke-width=".8"><rect x="50" y="88" width="34" height="6" rx="3" transform="rotate(-14 67 91)"/><rect x="80" y="82" width="38" height="6" rx="3" transform="rotate(8 99 85)"/><rect x="112" y="86" width="34" height="6" rx="3" transform="rotate(-20 129 89)"/><rect x="66" y="96" width="30" height="6" rx="3" transform="rotate(18 81 99)"/><rect x="100" y="96" width="36" height="6" rx="3" transform="rotate(-6 118 99)"/><path d="M90 74l8-6 8 6-8 6Z"/><path d="M124 76l7-5 7 5-7 5Z"/><path d="M58 80l7-5 7 5-7 5Z"/></g>
+      <path d="M40 120q60 22 120 0" stroke="#b0893a" stroke-opacity=".6" fill="none"/>
+     </svg></div>
+    <h3>Whole Wheat Namkeen</h3><p>A savoury, spiced whole-wheat crunch.</p>
+    <a class="tl wa" data-k="s-namkeen" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   </article>
+   <article class="sn rv" style="--c:#e2cfb6;--d:3">
+    <div class="art"><span class="badge">Coming soon</span>
+     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg4" cx=".35" cy=".3"><stop offset="0" stop-color="#b9804c"/><stop offset=".7" stop-color="#7c4a26"/><stop offset="1" stop-color="#5a3319"/></radialGradient></defs>
+      <ellipse cx="100" cy="140" rx="86" ry="26" fill="#f3e9d6" stroke="#b0893a" stroke-width="2"/>
+      <ellipse cx="70" cy="140" rx="24" ry="6" fill="#000" opacity=".12"/><ellipse cx="128" cy="140" rx="24" ry="6" fill="#000" opacity=".12"/>
+      <circle cx="70" cy="116" r="26" fill="url(#rg4)"/><circle cx="128" cy="116" r="26" fill="url(#rg4)"/><circle cx="99" cy="84" r="27" fill="url(#rg4)"/>
+      <g fill="#3a200e"><ellipse cx="92" cy="76" rx="1.6" ry="1"/><ellipse cx="104" cy="82" rx="1.6" ry="1"/><ellipse cx="96" cy="92" rx="1.6" ry="1"/><ellipse cx="64" cy="110" rx="1.6" ry="1"/><ellipse cx="76" cy="120" rx="1.6" ry="1"/><ellipse cx="122" cy="110" rx="1.6" ry="1"/><ellipse cx="134" cy="122" rx="1.6" ry="1"/></g>
+     </svg></div>
+    <h3>Alsi Laddoo</h3><p>Flaxseed laddoo, made with kids in mind.</p>
+    <a class="tl wa" data-k="s-laddoo" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- INGREDIENTS -->
 <section class="sec" id="ingredients">
- <div class="wrap center">
-  <div class="rule rv"><i></i></div>
-  <p class="eyebrow rv">What goes in</p>
-  <h2 class="rv">Four ingredients, in balance</h2>
-  <p class="lead rv">Whole wheat, cow ghee, jaggery and almonds: an old way of bringing carbs, protein and good fats together.</p>
-  <div class="ing">
-   <div class="rv"><svg viewBox="0 0 64 64"><path pathLength="1" d="M32 8v50"/><path pathLength="1" d="M32 20c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Zm0 12c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Zm0 12c-7-1-10-6-10-10 6 0 10 4 10 10Zm0 0c7-1 10-6 10-10-6 0-10 4-10 10Z"/></svg><h3>Whole-wheat atta</h3><p>whole-grain goodness</p></div>
-   <div class="rv" style="--d:1"><svg viewBox="0 0 64 64"><path pathLength="1" d="M12 28l20-10 20 10-20 10z"/><path pathLength="1" d="M12 28v16l20 10 20-10V28"/><path pathLength="1" d="M32 38v16"/></svg><h3>Organic jaggery</h3><p>unrefined sweetness</p></div>
-   <div class="rv" style="--d:2"><svg viewBox="0 0 64 64"><path pathLength="1" d="M20 22h24l-2 30a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path pathLength="1" d="M17 15h30v7H17z"/><path pathLength="1" d="M23 34h18"/></svg><h3>Pure cow ghee</h3><p>cow ghee only</p></div>
-   <div class="rv" style="--d:3"><svg viewBox="0 0 64 64"><path pathLength="1" d="M32 10c10 8 13 18 10 30-2 9-8 14-10 14s-8-5-10-14c-3-12 0-22 10-30Z"/><path pathLength="1" d="M32 18v32"/></svg><h3>Almonds and dry fruits</h3><p>a rich, nutty crunch</p></div>
+ <div class="wrap">
+  <div class="ing-intro">
+   <div><p class="kick rv">Our ingredients</p><h2 class="rv">Goodness begins with <em>what goes in.</em></h2><p class="lead rv" style="--d:1">Four thoughtfully chosen ingredients. One timeless recipe.</p></div>
+   <div class="ph-img mask"><img src="img/ghee.webp" alt="Classic Thekua on a plate, with jaggery and ghee behind" width="887" height="410" loading="lazy"></div>
   </div>
-  <div class="split" style="text-align:start">
-   <div class="frame rvimg" style="aspect-ratio:887/410"><img src="img/ghee.jpg" alt="Thekua with cow ghee and jaggery" width="887" height="410" loading="lazy"></div>
-   <div class="rv"><h3>Made the slow way</h3><p>Atta, ghee and jaggery are kneaded by hand, shaped one by one and fried in pure cow ghee, in small batches.</p></div>
+  <div class="ings">
+   <article class="ig rv" style="--c:#e8dcc0;--t:#1d3327;--s:#8f6c22">
+    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 14v66"/><path pathLength="1" d="M60 26c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Zm0 14c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Zm0 14c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Z"/><path pathLength="1" d="M18 104c8-16 24-24 42-24s34 8 42 24Z"/><path pathLength="1" d="M34 96c6-4 14-6 22-6M70 92c6 0 12 2 16 5"/></svg></div>
+    <div class="tx"><h3>Whole-wheat atta</h3><p>Stone-ground whole wheat, the honest base of every Thekua. Nothing refined, nothing hidden.</p></div>
+   </article>
+   <article class="ig rv" style="--c:#6e4222;--d:1">
+    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M22 56l30-14 30 14-30 14Z"/><path pathLength="1" d="M22 56v24l30 14V70"/><path pathLength="1" d="M82 56v24L52 94"/><path pathLength="1" d="M66 40l22-10 22 10-22 10Z"/><path pathLength="1" d="M66 40v18M110 40v18l-22 10"/><path pathLength="1" d="M34 60l4 2M44 62l5 3M60 64l4-2"/></svg></div>
+    <div class="tx"><h3>Organic jaggery</h3><p>Unrefined, deep-amber sweetness, melted slowly so its caramel warmth runs through each bite.</p></div>
+   </article>
+   <article class="ig rv" style="--c:#c99a3a;--t:#1d3327;--s:#3f2a0c;--d:2">
+    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M40 30h40l-4 8c10 6 16 17 16 30 0 20-14 34-32 34S28 88 28 68c0-13 6-24 16-30Z"/><path pathLength="1" d="M36 66c8 4 16 5 24 4s16-3 24-4"/><path pathLength="1" d="M44 30c0-6 7-10 16-10s16 4 16 10"/><path pathLength="1" d="M60 6c-3 5-4 8-4 10a4 4 0 0 0 8 0c0-2-1-5-4-10Z"/></svg></div>
+    <div class="tx"><h3>Pure cow ghee</h3><p>Cow ghee only. Every piece is fried in it, which gives Thekua its golden crust and aroma.</p></div>
+   </article>
+   <article class="ig rv" style="--c:#1d4d36;--d:3">
+    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M42 22c14 10 18 24 14 38-3 11-10 17-14 17s-11-6-14-17c-4-14 0-28 14-38Z"/><path pathLength="1" d="M42 30v40"/><path pathLength="1" d="M80 40c13 9 16 21 13 33-3 9-9 14-13 14s-10-5-13-14c-3-12 0-24 13-33Z"/><path pathLength="1" d="M80 48v32"/><path pathLength="1" d="M56 92c4-6 10-8 16-6 2 6-1 12-8 14-5 1-8-3-8-8Z"/><path pathLength="1" d="M24 90c5-3 11-2 14 2-2 5-8 7-12 5-2-1-3-4-2-7Z"/></svg></div>
+    <div class="tx"><h3>Almonds and dry fruits</h3><p>A generous scatter of almonds and dry fruits for a rich, nutty crunch.</p></div>
+   </article>
   </div>
  </div>
 </section>
 
-<section class="sec" id="story">
+<!-- MAKING -->
+<section class="sec mk" id="making">
  <div class="wrap">
-  <div class="center"><div class="rule rv"><i></i></div><p class="eyebrow rv">The story</p></div>
-  <h2 class="rv center">An age-old Indian snack</h2>
-  <div class="two">
+  <div class="mk-hd">
+   <div><p class="kick rv">The making</p><h2 class="rv">Made the slow way. <em>Just the way it should be.</em></h2></div>
+   <p class="lead rv" style="--d:1">From preparing the ingredients to shaping and frying every piece, our Thekua is handmade with care in small batches.</p>
+  </div>
+ </div>
+ <div class="pinw" id="pinw">
+  <div class="wrap">
+   <div class="track" id="track"></div>
+   <div class="bar"><i id="mkbar"></i></div>
+   <div class="nav2"><button type="button" id="mkp" aria-label="Previous step">←</button><button type="button" id="mkn" aria-label="Next step">→</button></div>
+  </div>
+ </div>
+</section>
+
+
+<!-- STORY -->
+<section class="sec story" id="story">
+ <div class="wrap">
+  <div class="c"><p class="kick rv">Our story</p><h2 class="rv">Every tradition has a story.<br><em>Ours begins at home.</em></h2></div>
+  <div class="st-intro">
    <p class="rv">For generations, Thekua has been how Indian homes kept the goodness of wheat, ghee and jaggery close at hand: made in a big batch, stored in the kitchen tin, and shared with whoever walked in.</p>
-   <p class="big rv" style="--d:1">Today it has found its place among fine traditional delicacies, and it still tastes like home.</p>
+   <p class="big rv" style="--d:1">SAATTVIQ is not simply selling Thekua. It is bringing a familiar part of Indian food culture back into today's homes.</p>
   </div>
-  <div class="frame wide rvimg" style="aspect-ratio:1026/256"><img src="img/chai.jpg" alt="Thekua with a cup of evening chai" width="1026" height="256" loading="lazy"></div>
-  <div class="uses">
-   <div class="rv"><span class="n">01</span><b>Ghar ka nashta</b><p>the everyday snack, perfect with evening chai</p></div>
-   <div class="rv" style="--d:1"><span class="n">02</span><b>Safar ka saathi</b><p>dry and sturdy, it travels with no risk of spills</p></div>
-   <div class="rv" style="--d:2"><span class="n">03</span><b>Hostel ka dabba</b><p>the parcel from home every student waits for</p></div>
-   <div class="rv" style="--d:3"><span class="n">04</span><b>Wholesome energy</b><p>wheat, ghee, jaggery and almonds in one honest bite</p></div>
+  <div class="chai mask"><img data-par src="img/chai.webp" alt="Thekua beside a cup of evening chai" width="1026" height="256" loading="lazy"></div>
+ </div>
+</section>
+
+<!-- GIFTING -->
+<section class="sec dark gift" id="gifting">
+ <div class="wrap c">
+  <p class="kick rv">Gifting</p>
+  <h2 class="rv">Some traditions are even better <em>when shared.</em></h2>
+  <p class="lead rv" style="--d:1">Thoughtful gifts, filled with the warmth of tradition.</p>
+  <div class="gifts" style="text-align:start">
+   <article class="gf rv">
+    <div class="art"><img src="img/gift-tubes.webp" alt="SAATTVIQ Thekua Tubes in deep green with a gold mandala" width="1300" height="1133" loading="lazy"></div>
+    <div class="tx"><h3>Thekua Tube</h3><p>A beautifully packaged Thekua tube for a thoughtful everyday gift.</p><a class="tl wa" data-k="g-tube" href="https://wa.me/919354976473">Enquire on WhatsApp</a></div>
+   </article>
+   <article class="gf rv" style="--d:1">
+    <div class="art"><img src="img/gift-heritage.webp" alt="SAATTVIQ Heritage Box opened to show rows of Thekua" width="1200" height="1200" loading="lazy"></div>
+    <div class="tx"><h3>Heritage Box</h3><p>A premium keepsake box celebrating traditional flavours.</p><a class="tl wa" data-k="g-heritage" href="https://wa.me/919354976473">Enquire on WhatsApp</a></div>
+   </article>
+   <article class="gf rv" style="--d:2">
+    <div class="art"><span class="badge">Coming soon</span>
+     <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 50h80v54H20Z"/><path d="M14 38h92v12H14Z"/><path d="M60 38v66"/><path d="M60 38c-8-14-26-16-26-6 0 6 14 6 26 6Zm0 0c8-14 26-16 26-6 0 6-14 6-26 6Z"/><circle cx="60" cy="78" r="12"/><path d="M60 66v24M48 78h24M52 70l16 16M68 70 52 86"/></svg></div>
+    <div class="tx"><h3>Sankranti Box</h3><p>A festive collection inspired by the warmth and joy of Sankranti.</p><a class="tl wa" data-k="g-sankranti" href="https://wa.me/919354976473">Tell me when it's ready</a></div>
+   </article>
   </div>
  </div>
 </section>
 
-<section class="sec gifts" id="gifts">
- <div class="wrap center">
-  <p class="eyebrow rv">Festive gifting</p>
-  <h2 class="rv">Gift boxes for Sankranti and every celebration</h2>
-  <p class="lead rv">A thoughtful gift of tradition for family, friends and teams.</p>
-  <div class="ggrid" style="text-align:start">
-   <div class="rv"><h3>Classic Thekua Tube</h3><p>250 g in a kraft tube with a gold lid</p><a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to know more about the Classic Thekua Tube gift." href="#">Ask on WhatsApp</a></div>
-   <div class="rv" style="--d:1"><h3>Heritage Box</h3><p>500 g of Classic Thekua in a keepsake box</p><a class="link caps wa" data-msg="Hi SAATTVIQ, I'd like to know more about the Heritage Box gift." href="#">Ask on WhatsApp</a></div>
-   <div class="rv" style="--d:2"><span class="soon caps">Coming soon</span><h3>Sankranti Box</h3><p>Thekua with our new namkeen and laddoo</p><a class="link caps wa" data-msg="Hi SAATTVIQ, please tell me when the Sankranti Box is ready." href="#">Tell me when it's ready</a></div>
-  </div>
- </div>
-</section>
-
+<!-- FOUNDER -->
 <section class="sec" id="about">
- <div class="wrap about">
-  <div class="rv">
-   <p class="eyebrow">About us</p>
-   <h2>From our kitchen to yours</h2>
-   <p>SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat. We make traditional Indian snacks the way they were always meant to be made, with honest ingredients, by hand, in small batches.</p>
-   <p class="sign">Manisha, founder</p>
+ <div class="wrap fd">
+  <div class="archw rv"><div class="arch mask"><img src="img/founder.webp" alt="Manisha, founder of SAATTVIQ" width="1000" height="1101" loading="lazy"></div></div>
+  <div class="tx">
+   <p class="kick rv">From our kitchen to yours</p>
+   <h2 class="rv">A little love. <em>A lot of tradition.</em></h2>
+   <p class="big rv" style="--d:1">SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat.</p>
+   <p class="rv" style="--d:2">Our idea is simple. Bring back the joy of traditional Indian delicacies, thoughtfully made with familiar ingredients, by hand and in small batches.</p>
+   <span class="sign rv" style="--d:3">Manisha<small>Founder, SAATTVIQ</small></span>
   </div>
  </div>
 </section>
 
-<section class="sec verse">
- <img class="bgmark" src="img/logo.png" alt="" aria-hidden="true">
+<!-- VERSE -->
+<section class="sec verse" id="meaning">
+ <div class="wm-bg" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
  <div class="wrap">
-  <p class="eyebrow rv" style="color:#d6b867">Sattvic food</p>
-  <p class="skt rv" lang="sa">आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः ।<br>रस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥</p>
-  <p class="en rv" style="--d:2">Foods that increase life, purity, strength, health, happiness and contentment, that are rich, nourishing, lasting and pleasing to the heart, are dear to the sattvic.</p>
-  <cite class="rv" style="--d:3">Shrimad Bhagavad Gita, 17.8</cite>
+  <p class="kick rv">The meaning of SAATTVIQ</p>
+  <h2 class="rv">Inspired by the idea of <em>Sattvic living.</em></h2>
+  <p class="skt" lang="sa"><span class="rv" style="--d:1">आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः ।</span><span class="rv" style="--d:3">रस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥</span></p>
+  <div class="orn rv" style="--d:4" aria-hidden="true"><i></i></div>
+  <p class="en rv" style="--d:5">“Foods that increase life, purity, strength, health, happiness and contentment, that are rich, nourishing, lasting and pleasing to the heart, are dear to the sattvic.”</p>
+  <cite class="rv" style="--d:6">Shrimad Bhagavad Gita, 17.8</cite>
  </div>
 </section>
 
-<section class="sec close">
- <div class="wrap center">
-  <div class="rule rv"><i></i></div>
-  <h2 class="rv">Some flavours feel like home</h2>
-  <p class="lead rv">A familiar bite. A slower chai moment. A little joy, made to share.</p>
-  <div class="rv"><a class="btn caps wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#"><svg><use href="#wa"/></svg>Bring home Classic Thekua</a></div>
+<!-- CLOSE -->
+<section class="sec close" id="order">
+ <div class="cm" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+ <div class="wrap">
+  <h2 class="rv">Some flavours <em>feel like home.</em></h2>
+  <p class="lead rv" style="--d:1">A familiar bite. A slower chai moment. A little joy, made to share.</p>
+  <div class="bk rv" style="--d:2"><img src="img/basket.webp" alt="A basket of Classic Thekua tied with a ribbon" width="1600" height="1004" loading="lazy"></div>
+  <p class="campaign rv">Bring home <b>“Sehat ka Swad: Saattviq”</b>.</p>
+  <a class="btn rv wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
+  <p class="fresh rv">Freshly made. Delivered to your door.</p>
+  <div class="endmark rv" aria-hidden="true"><div class="mm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div><div class="wm"></div></div>
  </div>
 </section>
 </main>
 
 <footer>
- <div class="wrap cols">
-  <div><b>Order</b>WhatsApp +91 93549 76473<br>Delivered within about 5 km of Belathur, Whitefield, Bangalore</div>
-  <div class="c"><img src="img/logo.png" alt="SAATTVIQ mandala" width="44" height="44">The Taste of Tradition,<br>The Joy of Wholesome Living.</div>
-  <div class="end"><b>Explore</b><a href="#packs">Packs</a> · <a href="#ingredients">Ingredients</a> · <a href="#story">Story</a><br><a href="#gifts">Gift boxes</a> · <a href="#about">About</a></div>
+ <div class="wrap">
+  <div class="cols">
+   <div class="br"><div class="row"><div class="mm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div><div class="wm" role="img" aria-label="SAATTVIQ"></div></div><p>The Taste of Tradition, The Joy of Wholesome Living.</p></div>
+   <div><h4>Explore</h4><ul><li><a href="#thekua">Thekua</a></li><li><a href="#ingredients">Our Ingredients</a></li><li><a href="#story">Our Story</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#about">About Us</a></li></ul></div>
+   <div><h4>Order</h4><ul><li><a class="wa" data-k="order" href="https://wa.me/919354976473">WhatsApp +91 93549 76473</a></li><li>Classic Thekua 250 g, ₹349</li><li>Classic Thekua 500 g, ₹599</li></ul></div>
+   <div><h4>Find us</h4><ul><li>Home kitchen, Bangalore</li><li>Delivered within about 5 km of Belathur, Whitefield</li><li id="ig"></li></ul></div>
+  </div>
+  <div class="bt"><span>© <span id="yr">2026</span> SAATTVIQ. All rights reserved.</span><span>Handmade in small batches in Bangalore.</span></div>
  </div>
 </footer>
 
-<a class="float wa" data-msg="Hi SAATTVIQ, I'd like to order Classic Thekua." href="#" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="fab wa" id="fab" data-k="order" href="https://wa.me/919354976473" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg><span>Order</span></a>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script>
 {
-  const num = '919354976473';
+/* ============ Content you can edit ============ */
+const WHATSAPP = '919354976473';
+const MSG = {
+  order: "Hello SAATTVIQ, I'd love to order Classic Thekua.",
+  p250: "Hello SAATTVIQ, I'd like to order Classic Thekua, 250 g (₹349).",
+  p500: "Hello SAATTVIQ, I'd like to order Classic Thekua, 500 g (₹599).",
+  'g-tube': "Hello SAATTVIQ, I'd like to enquire about the Thekua Tube gift.",
+  'g-heritage': "Hello SAATTVIQ, I'd like to enquire about the Heritage Box gift.",
+  'g-sankranti': "Hello SAATTVIQ, please let me know when the Sankranti Box is available.",
+  's-ragi': "Hello SAATTVIQ, please let me know when Ragi Thekua is available.",
+  's-multi': "Hello SAATTVIQ, please let me know when Multigrain Thekua is available.",
+  's-namkeen': "Hello SAATTVIQ, please let me know when Whole Wheat Namkeen is available.",
+  's-laddoo': "Hello SAATTVIQ, please let me know when Alsi Laddoo is available."
+};
+/* Process photographs. Set src for each step when photos are ready. */
+const PROCESS = [
+  { name: 'Prepare', title: 'Ingredients, measured by hand', text: 'Atta, jaggery, ghee and dry fruits, gathered and measured for one small batch.', src: '', icon: 'bowl' },
+  { name: 'Melt', title: 'Jaggery syrup', text: 'Jaggery melts slowly into a warm, amber syrup.', src: '', icon: 'pan' },
+  { name: 'Knead', title: 'A soft, rich dough', text: 'The syrup, ghee and atta are kneaded together by hand.', src: '', icon: 'dough' },
+  { name: 'Shape', title: 'Pressed one by one', text: 'Each piece is shaped by hand and pressed with its pattern.', src: '', icon: 'mould' },
+  { name: 'Fry', title: 'Fried in pure cow ghee', text: 'Slowly, until every piece turns deep gold.', src: '', icon: 'kadhai' },
+  { name: 'Serve', title: 'Golden Classic Thekua', text: 'Rested, packed fresh and on its way to your home.', src: 'img/plate-side.webp', icon: '' }
+];
+const INSTAGRAM = ''; /* e.g. 'https://www.instagram.com/saattviq' once confirmed */
+/* ============================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* WhatsApp links */
+const waLinks = () => {
   for (const a of document.querySelectorAll('a.wa')) {
-    a.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(a.dataset.msg || '');
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG[a.dataset.k] || MSG.order);
     a.target = '_blank'; a.rel = 'noopener';
   }
+};
 
-  const h1 = document.getElementById('h1');
-  const words = h1.textContent.trim().split(/\s+/);
-  h1.textContent = '';
-  words.forEach((w, i) => {
-    const o = document.createElement('span'); o.className = 'w';
-    const s = document.createElement('span'); s.textContent = w;
-    s.style.transitionDelay = (1.15 + i * 0.09) + 's';
-    o.appendChild(s); h1.appendChild(o); h1.appendChild(document.createTextNode(' '));
+/* Process steps */
+const ICONS = {
+  bowl: '<path d="M14 54h92c-2 26-22 42-46 42S16 80 14 54Z"/><path d="M30 54c2-10 10-16 18-16M58 54c0-8 6-14 14-14 6 0 12 4 14 14"/><circle cx="44" cy="30" r="5"/><path d="M76 26l8-8M84 26l-8-8"/>',
+  pan: '<path d="M16 58h72v10c0 14-14 24-36 24S16 82 16 68Z"/><path d="M88 62h26"/><path d="M30 58c6-6 14-6 20 0s14 6 20 0"/><path d="M40 42c-4-6 4-10 0-16M56 42c-4-6 4-10 0-16M72 42c-4-6 4-10 0-16"/>',
+  dough: '<path d="M22 92c-8-22 12-40 38-40s46 18 38 40Z"/><path d="M38 70c8 4 18 4 26 0M50 80c8 3 16 2 22-2"/><path d="M30 46c4-10 12-16 22-18M90 46c-4-10-12-16-22-18"/>',
+  mould: '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="22"/><path d="M60 26v68M26 60h68M36 36l48 48M84 36 36 84"/><circle cx="60" cy="60" r="5"/>',
+  kadhai: '<path d="M14 54h92c-4 24-22 38-46 38S18 78 14 54Z"/><path d="M6 54h8M106 54h8"/><ellipse cx="44" cy="62" rx="12" ry="5"/><ellipse cx="74" cy="64" rx="12" ry="5"/><circle cx="34" cy="48" r="2"/><circle cx="60" cy="44" r="2.5"/><circle cx="86" cy="48" r="2"/><path d="M50 30c-3-5 3-8 0-13M70 30c-3-5 3-8 0-13"/>'
+};
+$('#track').innerHTML = PROCESS.map((s, i) => `
+  <figure class="stp" style="margin:0">
+    <div class="art">${s.src ? `<img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${ICONS[s.icon] || ''}</svg>`}</div>
+    <figcaption><span class="n">${esc(s.name)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></figcaption>
+  </figure>`).join('');
+
+
+
+/* Instagram, footer year */
+if (INSTAGRAM) $('#ig').innerHTML = `<a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>`;
+$('#yr').textContent = new Date().getFullYear();
+waLinks();
+
+/* Reveal on scroll */
+const rvIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.rv,.mask,.ig').forEach(el => rvIO.observe(el));
+
+/* Header */
+const hd = $('#hd'), fab = $('#fab');
+const onScroll = () => {
+  const y = scrollY;
+  hd.classList.toggle('solid', y > 40);
+  fab.classList.toggle('on', y > innerHeight * 0.7);
+};
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const secIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { document.querySelectorAll('#hd nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } }, { rootMargin: '-45% 0px -50% 0px' });
+['thekua', 'ingredients', 'story', 'gifting', 'about'].forEach(id => secIO.observe(document.getElementById(id)));
+
+/* Mobile menu */
+const mn = $('#mn'), mbtn = $('#mbtn');
+const menu = open => {
+  mn.classList.toggle('on', open); mbtn.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  (open ? $('#mx') : mbtn).focus({ preventScroll: true });
+};
+mbtn.addEventListener('click', () => menu(true));
+$('#mx').addEventListener('click', () => menu(false));
+mn.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => {
+  if (!mn.classList.contains('on')) return;
+  if (e.key === 'Escape') menu(false);
+  if (e.key === 'Tab') { const f = [...mn.querySelectorAll('a,button')]; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+
+/* Process arrows (when not pinned) */
+const track = $('#track');
+const step = d => { const w = track.querySelector('.stp').offsetWidth + 24; track.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' }); };
+$('#mkp').addEventListener('click', () => step(-1)); $('#mkn').addEventListener('click', () => step(1));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+track.tabIndex = 0; track.setAttribute('aria-label', 'Steps of making Thekua');
+track.addEventListener('scroll', () => { const m = track.scrollWidth - track.clientWidth; $('#mkbar').style.transform = `scaleX(${m > 0 ? track.scrollLeft / m : 1})`; }, { passive: true });
+
+/* ---------- Intro: loader to header, then hero ---------- */
+const E = 'cubic-bezier(.22,.8,.16,1)', E2 = 'cubic-bezier(.65,0,.2,1)';
+const h1 = $('#h1'), prod = $('#prod');
+const lines = [...h1.querySelectorAll('.ln > span, .ln > em > span')];
+const heroIn = () => {
+  root.classList.add('open-site');
+  const ins = document.querySelectorAll('.hero .h-in');
+  if (still) { ins.forEach(el => el.style.opacity = 1); return; }
+  /* headline rises in the centre of the screen, then settles to the left */
+  const hr = $('.hero').getBoundingClientRect(), r = h1.getBoundingClientRect();
+  const dx = hr.left + hr.width / 2 - (r.left + r.width / 2), dy = Math.min(innerHeight, hr.height) / 2 - (r.top - hr.top + r.height / 2);
+  const s = innerWidth > 780 ? 1.12 : 1;
+  const mv = h1.animate([{ transform: `translate(${dx}px,${dy}px) scale(${s})` }, { transform: `translate(${dx}px,${dy}px) scale(${s})`, offset: .42 }, { transform: 'none' }], { duration: 2300, easing: E2, fill: 'both' });
+  lines.forEach((l, i) => l.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 1100, delay: 80 + i * 110, easing: E, fill: 'both' }));
+  prod.animate([{ transform: 'translateX(60vw) rotate(10deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1900, delay: 850, easing: E, fill: 'both' });
+  ins.forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 1650 + i * 150, easing: E, fill: 'both' }));
+  mv.finished.then(() => mv.cancel()).catch(() => {});
+};
+const ld = $('#ld');
+let opened = false;
+const openSite = () => {
+  if (opened) return; opened = true;
+  if (still) { ld.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' }).finished.then(() => root.classList.add('done')); heroIn(); return; }
+  /* mandala shrinks and travels to the header logo */
+  const m = $('#ldm'), t = $('#hdm');
+  const a = m.getBoundingClientRect(), b = t.getBoundingClientRect();
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), sc = b.width / a.width;
+  m.querySelectorAll('.halo').forEach(h => h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'both' }));
+  ['#ldw', '#ldt'].forEach((s, i) => $(s).animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(14px)' }], { duration: 600, delay: i * 60, easing: E, fill: 'both' }));
+  m.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(${sc})` }], { duration: 1300, delay: 250, easing: E2, fill: 'both' });
+  $('#ld .bg').animate([{ clipPath: 'circle(150% at 50% 50%)' }, { clipPath: `circle(0% at ${b.left + b.width / 2}px ${b.top + b.height / 2}px)` }], { duration: 1400, delay: 350, easing: E2, fill: 'both' });
+  setTimeout(heroIn, 700);
+  setTimeout(() => root.classList.add('done'), 1600);
+};
+const t0 = performance.now();
+const ready = () => setTimeout(openSite, Math.max(0, 1500 - (performance.now() - t0)));
+const heroImg = prod.querySelector('img');
+Promise.all([
+  new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })),
+  heroImg.decode ? heroImg.decode().catch(() => {}) : Promise.resolve(),
+  document.fonts ? document.fonts.ready : Promise.resolve()
+]).then(ready);
+setTimeout(openSite, 4500); /* never make anyone wait longer than this */
+
+/* ---------- Scroll motion (GSAP when available) ---------- */
+const motion = () => {
+  const G = window.gsap, ST = window.ScrollTrigger;
+  if (still || !G || !ST) return;
+  G.registerPlugin(ST);
+  /* hero drifts as you leave it */
+  G.to('#prod .fl', { yPercent: -18, rotate: -4, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.hero .copy', { y: 90, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  G.to('.hmark', { rotate: 40, scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  /* parallax photographs */
+  document.querySelectorAll('[data-par]').forEach(img => G.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  /* dark sections open like a frame widening */
+  document.querySelectorAll('.mk,.gift,.verse').forEach(s => G.fromTo(s, { clipPath: 'inset(0 4% 0 4% round 28px)' }, { clipPath: 'inset(0 0% 0 0% round 0px)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 30%', scrub: true } }));
+  /* ingredient cards rise at different speeds */
+  document.querySelectorAll('.ig').forEach((el, i) => G.fromTo(el, { y: 30 + i * 22 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.ings', start: 'top bottom', end: 'center center', scrub: true } }));
+  /* upcoming collection drifts */
+  G.fromTo('.soon', { x: 40 }, { x: -20, ease: 'none', scrollTrigger: { trigger: '.soon', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  const mm = G.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    /* the making: pinned horizontal walk through the process */
+    const sec = $('#making');
+    sec.classList.add('pinned');
+    const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
+    const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#pinw', start: 'center center', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true,
+      onUpdate: s => { $('#mkbar').style.transform = `scaleX(${s.progress})`; } } });
+    return () => { sec.classList.remove('pinned'); G.set(track, { x: 0 }); };
   });
-
-  const root = document.documentElement;
-  let done = false;
-  const reveal = () => { if (done) return; done = true; root.classList.add('loaded'); };
-  const t0 = Date.now();
-  const onLoad = () => setTimeout(reveal, Math.max(0, 1100 - (Date.now() - t0)));
-  if (document.readyState === 'complete') onLoad(); else window.addEventListener('load', onLoad);
-  setTimeout(reveal, 5000);
-
-  const els = document.querySelectorAll('.rv,.rvimg');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(el => io.observe(el));
-  } else els.forEach(el => el.classList.add('in'));
-
-  const hdr = document.getElementById('hdr');
-  const par = [...document.querySelectorAll('[data-par]')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ticking = false;
-  const frame = () => {
-    ticking = false;
-    hdr.classList.toggle('solid', scrollY > 30);
-    if (still) return;
-    const vh = innerHeight;
-    for (const img of par) {
-      const r = img.parentElement.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) continue;
-      const p = (r.top + r.height / 2 - vh / 2) / vh;
-      img.style.transform = 'translate3d(0,' + (p * -100 * parseFloat(img.dataset.par)).toFixed(2) + '%,0)';
-    }
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-  addEventListener('resize', frame);
-  frame();
+  addEventListener('load', () => ST.refresh());
+};
+if (window.gsap) motion(); else addEventListener('DOMContentLoaded', motion);
 }
 </script>
 </body>
