@@ -410,6 +410,41 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  .mqctl{display:none}
  .fab{transform:none}
 }
+
+/* ingredients and the making: four chapters */
+.craft{background:var(--deep);color:var(--ivory);overflow:hidden}
+.craft .kick{color:var(--goldl)}.craft .kick::before,.craft.c .kick::after,.craft .c .kick::after{background:var(--goldl)}
+.craft h2{max-width:16ch;margin-inline:auto}
+.craft .lead{color:#d8d0b8}
+.cr{list-style:none;margin:clamp(70px,9vw,140px) 0 0;padding:0;display:grid;gap:clamp(90px,12vw,190px)}
+.cs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px);align-items:center}
+.cs figure{margin:0;position:relative}
+.cs figure::before{content:"";position:absolute;inset:0;border:1px solid rgba(220,188,110,.55);transform:translate(var(--ox,22px),var(--oy,22px));transition:transform 1.8s var(--e) .4s}
+.js .cs figure:not(.on)::before{transform:translate(0,0);opacity:0}
+.cs .fr{position:relative;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.75)}
+.cs .fr img{width:100%;height:auto;display:block}
+.cs .cap{position:relative}
+.cs .n{display:block;font:italic 300 clamp(72px,9vw,136px)/.78 var(--serif);color:transparent;-webkit-text-stroke:1px var(--goldl);letter-spacing:-.02em}
+.cs h3{font-size:clamp(32px,3.2vw,48px);font-weight:300;margin-top:20px}
+.cs p{font-size:16px;line-height:1.7;color:#cfc8b2;max-width:32ch;margin-top:14px}
+.cs .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.cs .tg li{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--goldl);border:1px solid rgba(220,188,110,.4);padding:9px 12px}
+.s1 figure{grid-column:1/9}.s1 .cap{grid-column:9/13;padding-left:clamp(0px,1vw,16px)}
+.s2 figure{grid-column:7/12;grid-row:1;--ox:-22px}.s2 .cap{grid-column:2/7;grid-row:1;justify-self:end;text-align:right;padding-right:clamp(0px,2vw,30px)}
+.s2 .cap p{margin-left:auto}
+.s3 figure{grid-column:2/9}.s3 .cap{grid-column:9/13;align-self:end;padding-bottom:8%}
+.s4 figure{grid-column:5/13;grid-row:1;--ox:-22px;--oy:-22px}.s4 .cap{grid-column:1/5;grid-row:1;align-self:start;padding-top:6%}
+@media (max-width:899px){
+ .cs{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .cs figure,.cs .cap{grid-column:1/-1!important;grid-row:auto!important}
+ .cs .cap{text-align:left!important;justify-self:start!important;padding:0!important}
+ .cs .cap p{margin-left:0}
+ .s2 figure{width:82%;justify-self:end}
+ .cs figure::before{transform:translate(12px,12px)}
+ .s2 figure::before,.s4 figure::before{transform:translate(-12px,12px)}
+ .cs .n{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){.js .cs figure:not(.on)::before{transform:translate(var(--ox,22px),var(--oy,22px));opacity:1}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -433,7 +468,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  <div class="bar">
   <a class="brand" href="#top" aria-label="SAATTVIQ, back to top"><span class="mm" id="hdm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></span><span class="wm"></span></a>
   <nav aria-label="Main">
-   <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#story">Our Story</a><a href="#gifting">Gifting</a><a href="#about">About Us</a>
+   <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#gifting">Gifting</a><a href="#about">About Saattviq</a>
   </nav>
   <a class="btn desk wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order</a>
   <a class="ico wa" data-k="order" href="https://wa.me/919354976473" aria-label="Order on WhatsApp"><svg><use href="#wa"/></svg></a>
@@ -443,7 +478,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 
 <div id="mn" role="dialog" aria-modal="true" aria-label="Menu">
  <button class="x" id="mx" aria-label="Close menu">×</button>
- <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#story">Our Story</a><a href="#gifting">Gifting</a><a href="#about">About Us</a>
+ <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#gifting">Gifting</a><a href="#about">About Saattviq</a>
  <a class="btn gold wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
 </div>
 
@@ -551,51 +586,35 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  </div>
 </section>
 
-<!-- INGREDIENTS -->
-<section class="sec" id="ingredients">
+<!-- INGREDIENTS AND MAKING -->
+<section class="sec craft" id="ingredients">
  <div class="wrap">
-  <div class="ing-intro">
-   <div><p class="kick rv">Our ingredients</p><h2 class="rv">Goodness begins with <em>what goes in.</em></h2><p class="lead rv" style="--d:1">Four thoughtfully chosen ingredients. One timeless recipe.</p></div>
-   <div class="ph-img mask"><img src="img/ghee.webp" alt="Classic Thekua on a plate, with jaggery and ghee behind" width="887" height="410" loading="lazy"></div>
+  <div class="c">
+   <p class="kick rv">Ingredients and the making</p>
+   <h2 class="rv">Honest ingredients. <em>A slow, handmade craft.</em></h2>
+   <p class="lead rv" style="--d:1">Made by hand in small batches, from a few familiar ingredients.</p>
   </div>
-  <div class="ings">
-   <article class="ig rv" style="--c:#e8dcc0;--t:#1d3327;--s:#8f6c22">
-    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 14v66"/><path pathLength="1" d="M60 26c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Zm0 14c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Zm0 14c-9-1-13-8-13-13 8 0 13 5 13 13Zm0 0c9-1 13-8 13-13-8 0-13 5-13 13Z"/><path pathLength="1" d="M18 104c8-16 24-24 42-24s34 8 42 24Z"/><path pathLength="1" d="M34 96c6-4 14-6 22-6M70 92c6 0 12 2 16 5"/></svg></div>
-    <div class="tx"><h3>Whole-wheat atta</h3><p>Stone-ground whole wheat, the honest base of every Thekua. Nothing refined, nothing hidden.</p></div>
-   </article>
-   <article class="ig rv" style="--c:#6e4222;--d:1">
-    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M22 56l30-14 30 14-30 14Z"/><path pathLength="1" d="M22 56v24l30 14V70"/><path pathLength="1" d="M82 56v24L52 94"/><path pathLength="1" d="M66 40l22-10 22 10-22 10Z"/><path pathLength="1" d="M66 40v18M110 40v18l-22 10"/><path pathLength="1" d="M34 60l4 2M44 62l5 3M60 64l4-2"/></svg></div>
-    <div class="tx"><h3>Organic jaggery</h3><p>Unrefined, deep-amber sweetness, melted slowly so its caramel warmth runs through each bite.</p></div>
-   </article>
-   <article class="ig rv" style="--c:#c99a3a;--t:#1d3327;--s:#3f2a0c;--d:2">
-    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M40 30h40l-4 8c10 6 16 17 16 30 0 20-14 34-32 34S28 88 28 68c0-13 6-24 16-30Z"/><path pathLength="1" d="M36 66c8 4 16 5 24 4s16-3 24-4"/><path pathLength="1" d="M44 30c0-6 7-10 16-10s16 4 16 10"/><path pathLength="1" d="M60 6c-3 5-4 8-4 10a4 4 0 0 0 8 0c0-2-1-5-4-10Z"/></svg></div>
-    <div class="tx"><h3>Pure cow ghee</h3><p>Cow ghee only. Every piece is fried in it, which gives Thekua its golden crust and aroma.</p></div>
-   </article>
-   <article class="ig rv" style="--c:#1d4d36;--d:3">
-    <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M42 22c14 10 18 24 14 38-3 11-10 17-14 17s-11-6-14-17c-4-14 0-28 14-38Z"/><path pathLength="1" d="M42 30v40"/><path pathLength="1" d="M80 40c13 9 16 21 13 33-3 9-9 14-13 14s-10-5-13-14c-3-12 0-24 13-33Z"/><path pathLength="1" d="M80 48v32"/><path pathLength="1" d="M56 92c4-6 10-8 16-6 2 6-1 12-8 14-5 1-8-3-8-8Z"/><path pathLength="1" d="M24 90c5-3 11-2 14 2-2 5-8 7-12 5-2-1-3-4-2-7Z"/></svg></div>
-    <div class="tx"><h3>Almonds and dry fruits</h3><p>A generous scatter of almonds and dry fruits for a rich, nutty crunch.</p></div>
-   </article>
-  </div>
+  <ol class="cr">
+   <li class="cs s1">
+    <figure><div class="fr mask"><img src="img/mk-ingredients.webp" alt="Bowls of whole-wheat atta, jaggery, cow ghee, almonds and dry fruits" width="1536" height="1024" loading="lazy"></div></figure>
+    <div class="cap"><span class="n rv">01</span><h3 class="rv">The ingredients</h3><p class="rv" style="--d:1">Whole-wheat atta, organic jaggery, pure cow ghee, almonds and dry fruits.</p>
+     <ul class="tg rv" style="--d:2"><li>Atta</li><li>Jaggery</li><li>Cow ghee</li><li>Dry fruits</li></ul></div>
+   </li>
+   <li class="cs s2">
+    <figure><div class="fr mask"><img src="img/mk-syrup.webp" alt="Warm jaggery syrup poured over atta in a glass bowl" width="1086" height="1448" loading="lazy"></div></figure>
+    <div class="cap"><span class="n rv">02</span><h3 class="rv">Jaggery syrup</h3><p class="rv" style="--d:1">Jaggery melts slowly into a warm syrup and is poured over the atta.</p></div>
+   </li>
+   <li class="cs s3">
+    <figure><div class="fr mask"><img src="img/mk-dough.webp" alt="A soft ball of Thekua dough in a glass bowl" width="1536" height="1024" loading="lazy"></div></figure>
+    <div class="cap"><span class="n rv">03</span><h3 class="rv">The dough</h3><p class="rv" style="--d:1">Syrup, ghee and atta are kneaded by hand into a soft, rich dough.</p></div>
+   </li>
+   <li class="cs s4">
+    <figure><div class="fr mask"><img src="img/mk-fry.webp" alt="Thekua frying in a kadhai" width="1536" height="1024" loading="lazy"></div></figure>
+    <div class="cap"><span class="n rv">04</span><h3 class="rv">Fried in pure cow ghee</h3><p class="rv" style="--d:1">Each piece is shaped by hand and fried slowly until deep gold, then packed fresh for your door.</p></div>
+   </li>
+  </ol>
  </div>
 </section>
-
-<!-- MAKING -->
-<section class="sec mk" id="making">
- <div class="wrap">
-  <div class="mk-hd">
-   <div><p class="kick rv">The making</p><h2 class="rv">Made the slow way. <em>Just the way it should be.</em></h2></div>
-   <p class="lead rv" style="--d:1">From preparing the ingredients to shaping and frying every piece, our Thekua is handmade with care in small batches.</p>
-  </div>
- </div>
- <div class="pinw" id="pinw">
-  <div class="wrap">
-   <div class="track" id="track"></div>
-   <div class="bar"><i id="mkbar"></i></div>
-   <div class="nav2"><button type="button" id="mkp" aria-label="Previous step">←</button><button type="button" id="mkn" aria-label="Next step">→</button></div>
-  </div>
- </div>
-</section>
-
 
 <!-- TESTIMONIALS -->
 <section class="sec love" id="love">
@@ -607,17 +626,6 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  <div class="mqctl"><button type="button" id="mqb" aria-pressed="false">Pause</button></div>
 </section>
 
-<!-- STORY -->
-<section class="sec story" id="story">
- <div class="wrap">
-  <div class="c"><p class="kick rv">Our story</p><h2 class="rv">Every tradition has a story.<br><em>Ours begins at home.</em></h2></div>
-  <div class="st-intro">
-   <p class="rv">For generations, Thekua has been how Indian homes kept the goodness of wheat, ghee and jaggery close at hand: made in a big batch, stored in the kitchen tin, and shared with whoever walked in.</p>
-   <p class="big rv" style="--d:1">SAATTVIQ is not simply selling Thekua. It is bringing a familiar part of Indian food culture back into today's homes.</p>
-  </div>
-  <div class="chai mask"><img data-par src="img/chai.webp" alt="Thekua beside a cup of evening chai" width="1026" height="256" loading="lazy"></div>
- </div>
-</section>
 
 <!-- GIFTING -->
 <section class="sec dark gift" id="gifting">
@@ -643,20 +651,10 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  </div>
 </section>
 
-<!-- FOUNDER -->
-<section class="sec" id="about">
- <div class="wrap fd">
-  <div class="archw rv"><div class="arch mask"><img src="img/founder.webp" alt="Manisha, founder of SAATTVIQ" width="1000" height="1101" loading="lazy"></div></div>
-  <div class="tx">
-   <p class="kick rv">From our kitchen to yours</p>
-   <h2 class="rv">A little love. <em>A lot of tradition.</em></h2>
-   <p class="big rv" style="--d:1">SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat.</p>
-   <p class="rv" style="--d:2">Our idea is simple. Bring back the joy of traditional Indian delicacies, thoughtfully made with familiar ingredients, by hand and in small batches.</p>
-   <span class="sign rv" style="--d:3">Manisha<small>Founder, SAATTVIQ</small></span>
-  </div>
- </div>
-</section>
 
+
+<!-- ABOUT SAATTVIQ: meaning, story, founder -->
+<div id="about">
 <!-- VERSE -->
 <section class="sec verse" id="meaning">
  <div class="wm-bg" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
@@ -669,6 +667,33 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
   <cite class="rv" style="--d:6">Shrimad Bhagavad Gita, 17.8</cite>
  </div>
 </section>
+
+<!-- STORY -->
+<section class="sec story" id="story">
+ <div class="wrap">
+  <div class="c"><p class="kick rv">Our story</p><h2 class="rv">Every tradition has a story.<br><em>Ours begins at home.</em></h2></div>
+  <div class="st-intro">
+   <p class="rv">For generations, Thekua has been how Indian homes kept the goodness of wheat, ghee and jaggery close at hand: made in a big batch, stored in the kitchen tin, and shared with whoever walked in.</p>
+   <p class="big rv" style="--d:1">SAATTVIQ is not simply selling Thekua. It is bringing a familiar part of Indian food culture back into today's homes.</p>
+  </div>
+  <div class="chai mask"><img data-par src="img/chai.webp" alt="Thekua beside a cup of evening chai" width="1026" height="256" loading="lazy"></div>
+ </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="sec" id="founder">
+ <div class="wrap fd">
+  <div class="archw rv"><div class="arch mask"><img src="img/founder.webp" alt="Manisha, founder of SAATTVIQ" width="1000" height="1101" loading="lazy"></div></div>
+  <div class="tx">
+   <p class="kick rv">From our kitchen to yours</p>
+   <h2 class="rv">A little love. <em>A lot of tradition.</em></h2>
+   <p class="big rv" style="--d:1">SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat.</p>
+   <p class="rv" style="--d:2">Our idea is simple. Bring back the joy of traditional Indian delicacies, thoughtfully made with familiar ingredients, by hand and in small batches.</p>
+   <span class="sign rv" style="--d:3">Manisha<small>Founder, SAATTVIQ</small></span>
+  </div>
+ </div>
+</section>
+</div>
 
 <!-- CLOSE -->
 <section class="sec close" id="order">
@@ -689,7 +714,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  <div class="wrap">
   <div class="cols">
    <div class="br"><div class="row"><div class="mm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div><div class="wm" role="img" aria-label="SAATTVIQ"></div></div><p>The Taste of Tradition, The Joy of Wholesome Living.</p></div>
-   <div><h4>Explore</h4><ul><li><a href="#thekua">Thekua</a></li><li><a href="#ingredients">Our Ingredients</a></li><li><a href="#story">Our Story</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#about">About Us</a></li></ul></div>
+   <div><h4>Explore</h4><ul><li><a href="#thekua">Thekua</a></li><li><a href="#ingredients">Our Ingredients</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#about">About Saattviq</a></li></ul></div>
    <div><h4>Order</h4><ul><li><a class="wa" data-k="order" href="https://wa.me/919354976473">WhatsApp +91 93549 76473</a></li><li>Classic Thekua 250 g, ₹349</li><li>Classic Thekua 500 g, ₹649</li></ul></div>
    <div><h4>Find us</h4><ul><li>Home kitchen, Bangalore</li><li>Delivery across Bangalore</li><li id="ig"></li></ul></div>
   </div>
@@ -717,15 +742,6 @@ const MSG = {
   's-namkeen': "Hello SAATTVIQ, please let me know when Whole Wheat Namkeen is available.",
   's-laddoo': "Hello SAATTVIQ, please let me know when Alsi Laddoo is available."
 };
-/* Process photographs. Set src for each step when photos are ready. */
-const PROCESS = [
-  { name: 'Prepare', title: 'Ingredients, measured by hand', text: 'Atta, jaggery, ghee and dry fruits, gathered and measured for one small batch.', src: '', icon: 'bowl' },
-  { name: 'Melt', title: 'Jaggery syrup', text: 'Jaggery melts slowly into a warm, amber syrup.', src: '', icon: 'pan' },
-  { name: 'Knead', title: 'A soft, rich dough', text: 'The syrup, ghee and atta are kneaded together by hand.', src: '', icon: 'dough' },
-  { name: 'Shape', title: 'Pressed one by one', text: 'Each piece is shaped by hand and pressed with its pattern.', src: '', icon: 'mould' },
-  { name: 'Fry', title: 'Fried in pure cow ghee', text: 'Slowly, until every piece turns deep gold.', src: '', icon: 'kadhai' },
-  { name: 'Serve', title: 'Golden Classic Thekua', text: 'Rested, packed fresh and on its way to your home.', src: 'img/plate-side.webp', icon: '' }
-];
 const INSTAGRAM = ''; /* e.g. 'https://www.instagram.com/saattviq' once confirmed */
 /* ============================================== */
 
@@ -742,19 +758,6 @@ const waLinks = () => {
   }
 };
 
-/* Process steps */
-const ICONS = {
-  bowl: '<path d="M14 54h92c-2 26-22 42-46 42S16 80 14 54Z"/><path d="M30 54c2-10 10-16 18-16M58 54c0-8 6-14 14-14 6 0 12 4 14 14"/><circle cx="44" cy="30" r="5"/><path d="M76 26l8-8M84 26l-8-8"/>',
-  pan: '<path d="M16 58h72v10c0 14-14 24-36 24S16 82 16 68Z"/><path d="M88 62h26"/><path d="M30 58c6-6 14-6 20 0s14 6 20 0"/><path d="M40 42c-4-6 4-10 0-16M56 42c-4-6 4-10 0-16M72 42c-4-6 4-10 0-16"/>',
-  dough: '<path d="M22 92c-8-22 12-40 38-40s46 18 38 40Z"/><path d="M38 70c8 4 18 4 26 0M50 80c8 3 16 2 22-2"/><path d="M30 46c4-10 12-16 22-18M90 46c-4-10-12-16-22-18"/>',
-  mould: '<circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="22"/><path d="M60 26v68M26 60h68M36 36l48 48M84 36 36 84"/><circle cx="60" cy="60" r="5"/>',
-  kadhai: '<path d="M14 54h92c-4 24-22 38-46 38S18 78 14 54Z"/><path d="M6 54h8M106 54h8"/><ellipse cx="44" cy="62" rx="12" ry="5"/><ellipse cx="74" cy="64" rx="12" ry="5"/><circle cx="34" cy="48" r="2"/><circle cx="60" cy="44" r="2.5"/><circle cx="86" cy="48" r="2"/><path d="M50 30c-3-5 3-8 0-13M70 30c-3-5 3-8 0-13"/>'
-};
-$('#track').innerHTML = PROCESS.map((s, i) => `
-  <figure class="stp" style="margin:0">
-    <div class="art">${s.src ? `<img src="${esc(s.src)}" alt="${esc(s.title)}" loading="lazy">` : `<svg viewBox="0 0 120 120" aria-hidden="true">${ICONS[s.icon] || ''}</svg>`}</div>
-    <figcaption><span class="n">${esc(s.name)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></figcaption>
-  </figure>`).join('');
 
 
 
@@ -771,6 +774,10 @@ $('#mq').innerHTML = TESTIMONIALS.map(t => card(t)).join('') + TESTIMONIALS.map(
 const mqw = $('#mqw'), mqb = $('#mqb');
 mqb.addEventListener('click', () => { const p = mqw.classList.toggle('paused'); mqb.textContent = p ? 'Play' : 'Pause'; mqb.setAttribute('aria-pressed', p); });
 
+/* the making: offset frames slide out once each photo is in view */
+const csIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('on'); csIO.unobserve(e.target); } }, { threshold: 0.35 });
+document.querySelectorAll('.cs figure').forEach(f => csIO.observe(f));
+
 /* Instagram, footer year */
 if (INSTAGRAM) $('#ig').innerHTML = `<a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>`;
 $('#yr').textContent = new Date().getFullYear();
@@ -778,7 +785,7 @@ waLinks();
 
 /* Reveal on scroll */
 const rvIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
-document.querySelectorAll('.rv,.mask,.ig').forEach(el => rvIO.observe(el));
+document.querySelectorAll('.rv,.mask').forEach(el => rvIO.observe(el));
 
 /* Header */
 const hd = $('#hd'), fab = $('#fab');
@@ -789,7 +796,7 @@ const onScroll = () => {
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const secIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { document.querySelectorAll('#hd nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); } }, { rootMargin: '-45% 0px -50% 0px' });
-['thekua', 'ingredients', 'story', 'gifting', 'about'].forEach(id => secIO.observe(document.getElementById(id)));
+['thekua', 'ingredients', 'gifting', 'about'].forEach(id => secIO.observe(document.getElementById(id)));
 
 /* Mobile menu */
 const mn = $('#mn'), mbtn = $('#mbtn');
@@ -807,14 +814,6 @@ addEventListener('keydown', e => {
   if (e.key === 'Tab') { const f = [...mn.querySelectorAll('a,button')]; const a = f[0], z = f[f.length - 1];
     if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
 });
-
-/* Process arrows (when not pinned) */
-const track = $('#track');
-const step = d => { const w = track.querySelector('.stp').offsetWidth + 24; track.scrollBy({ left: d * w, behavior: still ? 'auto' : 'smooth' }); };
-$('#mkp').addEventListener('click', () => step(-1)); $('#mkn').addEventListener('click', () => step(1));
-track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-track.tabIndex = 0; track.setAttribute('aria-label', 'Steps of making Thekua');
-track.addEventListener('scroll', () => { const m = track.scrollWidth - track.clientWidth; $('#mkbar').style.transform = `scaleX(${m > 0 ? track.scrollLeft / m : 1})`; }, { passive: true });
 
 /* ---------- Intro: loader to header, then hero ---------- */
 const E = 'cubic-bezier(.22,.8,.16,1)', E2 = 'cubic-bezier(.65,0,.2,1)';
@@ -872,22 +871,15 @@ const motion = () => {
   /* parallax photographs */
   document.querySelectorAll('[data-par]').forEach(img => G.fromTo(img, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   /* dark sections open like a frame widening */
-  document.querySelectorAll('.mk,.gift,.verse').forEach(s => G.fromTo(s, { clipPath: 'inset(0 4% 0 4% round 28px)' }, { clipPath: 'inset(0 0% 0 0% round 0px)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 30%', scrub: true } }));
-  /* ingredient cards rise at different speeds */
-  document.querySelectorAll('.ig').forEach((el, i) => G.fromTo(el, { y: 30 + i * 22 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.ings', start: 'top bottom', end: 'center center', scrub: true } }));
+  document.querySelectorAll('.craft,.gift,.verse').forEach(s => G.fromTo(s, { clipPath: 'inset(0 4% 0 4% round 28px)' }, { clipPath: 'inset(0 0% 0 0% round 0px)', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 30%', scrub: true } }));
+  /* the making: photos and words drift at different speeds */
+  document.querySelectorAll('.cs').forEach((li, i) => {
+    G.fromTo(li.querySelector('figure'), { y: 60 }, { y: -40, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } });
+    G.fromTo(li.querySelector('.n'), { y: 80 }, { y: -60, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
   /* upcoming collection drifts */
   G.fromTo('.soon', { x: 40 }, { x: -20, ease: 'none', scrollTrigger: { trigger: '.soon', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  const mm = G.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    /* the making: pinned horizontal walk through the process */
-    const sec = $('#making');
-    sec.classList.add('pinned');
-    const dist = () => Math.max(0, track.scrollWidth - track.parentElement.clientWidth);
-    const tw = G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '#pinw', start: 'center center', end: () => '+=' + dist(), pin: true, scrub: .6, invalidateOnRefresh: true,
-      onUpdate: s => { $('#mkbar').style.transform = `scaleX(${s.progress})`; } } });
-    return () => { sec.classList.remove('pinned'); G.set(track, { x: 0 }); };
-  });
   addEventListener('load', () => ST.refresh());
 };
 if (window.gsap) motion(); else addEventListener('DOMContentLoaded', motion);
