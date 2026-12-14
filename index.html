@@ -597,6 +597,16 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 </section>
 
 
+<!-- TESTIMONIALS -->
+<section class="sec love" id="love">
+ <div class="wrap c">
+  <p class="kick rv">Customer love</p>
+  <h2 class="rv">A little love, <em>in every bite.</em></h2>
+ </div>
+ <div class="mqw" id="mqw"><div class="mq" id="mq"></div></div>
+ <div class="mqctl"><button type="button" id="mqb" aria-pressed="false">Pause</button></div>
+</section>
+
 <!-- STORY -->
 <section class="sec story" id="story">
  <div class="wrap">
@@ -747,6 +757,19 @@ $('#track').innerHTML = PROCESS.map((s, i) => `
   </figure>`).join('');
 
 
+
+/* Customer words, as they shared them */
+const TESTIMONIALS = [
+  { quote: 'Super tasty Thekua! Perfect sweetness, amazing crunch and authentic homemade flavour. Totally loved it!', name: 'Abhilipsa' },
+  { quote: 'Crispy, rich in pure ghee, loaded with dry fruits and full of traditional flavours. Highly recommended.', name: 'Priti' },
+  { quote: 'Absolutely loved the authentic homemade Thekua. Delicious, fresh and full of traditional flavour.', name: 'Ananya' },
+  { quote: 'Crispy outside, soft inside and not overly sweet.', name: 'Indira' },
+  { quote: 'Really nice and crispy Thekua. Loved the flavours of pure cow ghee and dry fruits.', name: 'Yogita' }
+];
+const card = (t, hidden) => `<figure class="q" style="margin:0"${hidden ? ' aria-hidden="true"' : ''}><blockquote>${esc(t.quote)}</blockquote><cite>${esc(t.name)}</cite></figure>`;
+$('#mq').innerHTML = TESTIMONIALS.map(t => card(t)).join('') + TESTIMONIALS.map(t => card(t, true)).join('');
+const mqw = $('#mqw'), mqb = $('#mqb');
+mqb.addEventListener('click', () => { const p = mqw.classList.toggle('paused'); mqb.textContent = p ? 'Play' : 'Pause'; mqb.setAttribute('aria-pressed', p); });
 
 /* Instagram, footer year */
 if (INSTAGRAM) $('#ig').innerHTML = `<a href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">Instagram</a>`;
