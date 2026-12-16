@@ -6,19 +6,20 @@
 <title>SAATTVIQ Classic Thekua</title>
 <meta name="claude:search" content="An immersive one-page brand website for a handmade Indian sweets brand whose flagship is Classic Thekua, a traditional whole-wheat and jaggery cookie. Warm ivory, bottle green and antique gold, with a rotating mandala intro, a cinematic product hero, floating pack cutouts with prices, an upcoming range, ingredient and process stories, gift boxes, a founder note and a Bhagavad Gita verse. Every order button opens WhatsApp with a prefilled message. A luxury artisanal food landing page.">
 <meta name="description" content="Classic Thekua, a timeless Indian cookie, handmade in small batches with whole-wheat atta, organic jaggery, pure cow ghee and dry fruits. Order on WhatsApp.">
-<meta name="theme-color" content="#f6f0e2">
+<meta name="theme-color" content="#f8f0e2">
 <link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="img/basket.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;
---ivory:#f6f0e2;--cream:#eee4cf;--paper:#fbf7ee;--ink:#1d3327;--soft:#596459;
---green:#1d4d36;--bottle:#173f2c;--deep:#0f281c;--gold:#b0893a;--gold2:#8f6c22;--goldl:#dcbc6e;
+--ivory:#f8f0e2;--cream:#efe5d3;--paper:#fff8ed;--ink:#0d2a1d;--soft:#55615a;
+--green:#0a3a26;--bottle:#073221;--deep:#04281a;--gold:#c29a45;--gold2:#8a6a1f;--goldl:#e2bb60;
 --line:rgba(176,137,58,.38);
---serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
---sans:Manrope,"Helvetica Neue",Arial,system-ui,sans-serif;
+--serif:"New York",ui-serif,"Source Serif 4",Georgia,"Times New Roman",serif;
+--sans:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;
 --e:cubic-bezier(.22,.8,.16,1);--e2:cubic-bezier(.65,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -26,8 +27,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.65 var(--
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(40px,5.6vw,76px);font-weight:300}
-h2 em,h1 em{font-style:italic;font-weight:300}
+h2{font-size:clamp(34px,4.7vw,64px);font-weight:400;letter-spacing:-.02em}
+h2 em,h1 em{font-style:italic;font-weight:400}
 p{margin:0}
 .wrap{max-width:1280px;margin-inline:auto;padding-inline:max(5vw,18px)}
 .sec{position:relative;padding-block:clamp(88px,12vw,180px)}
@@ -62,14 +63,15 @@ p{margin:0}
 #ld{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--ivory);pointer-events:none}
 #ld .bg{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 45%,#fbf6ea,var(--ivory) 70%)}
 #ld .stack{position:relative;display:grid;justify-items:center;gap:30px}
-.mm{position:relative;width:clamp(130px,18vw,190px);aspect-ratio:141/132}
+.mm{position:relative;width:clamp(130px,18vw,190px);aspect-ratio:1}
 .mm img{position:absolute;inset:0;width:100%;height:100%}
 .mm .r{animation:spin 16s linear infinite}
 .mm .f{animation:spin 9s linear infinite reverse}
 .mm .halo{position:absolute;inset:-34%;border:1px solid var(--line);border-radius:50%;animation:breathe 3.4s ease-in-out infinite}
 .mm .halo+.halo{inset:-58%;opacity:.5;animation-delay:-1.7s}
-#ld .wm{width:clamp(170px,22vw,240px);aspect-ratio:456/82;background:var(--green)}
-#ld .tg{font:italic 400 17px/1 var(--serif);color:var(--soft);opacity:.85}
+#ld .wm{width:clamp(180px,22vw,250px);aspect-ratio:1938/468;background:var(--green)}
+#ld .tg{width:clamp(220px,24vw,300px);color:var(--green);opacity:.9}
+.tgl{display:block;aspect-ratio:2557/230;-webkit-mask:url(img/tagline.svg) no-repeat center/contain;mask:url(img/tagline.svg) no-repeat center/contain;background:currentColor}
 .wm{-webkit-mask:url(img/wordmark.svg) no-repeat center/contain;mask:url(img/wordmark.svg) no-repeat center/contain;background:currentColor}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{transform:scale(1.06);opacity:.35}}
@@ -84,7 +86,7 @@ p{margin:0}
 .brand .mm{width:42px;transition:transform .8s var(--e)}
 .brand .mm img{animation:none}
 .brand:hover .mm .f{animation:spin 6s linear infinite reverse}
-.brand .wm{width:132px;aspect-ratio:456/82}
+.brand .wm{width:116px;aspect-ratio:1938/468}
 #hd nav{display:flex;gap:clamp(18px,2.4vw,40px)}
 #hd nav a{font:500 13px/1 var(--sans);letter-spacing:.08em;text-decoration:none;padding:10px 0;position:relative;color:var(--ink)}
 #hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--e)}
@@ -101,21 +103,21 @@ p{margin:0}
 /* mobile menu */
 #mn{position:fixed;inset:0;z-index:50;background:var(--deep);color:var(--ivory);display:grid;align-content:center;padding:90px max(8vw,24px) 40px;clip-path:circle(0% at calc(100% - 40px) 40px);transition:clip-path .9s var(--e2),visibility 0s .9s;visibility:hidden}
 #mn.on{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible;transition:clip-path .9s var(--e2)}
-#mn a{display:block;font:300 clamp(36px,9vw,54px)/1.25 var(--serif);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s var(--e)}
+#mn a{display:block;font:400 clamp(30px,7.6vw,44px)/1.3 var(--serif);text-decoration:none;opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s var(--e)}
 #mn.on a{opacity:1;transform:none}
 #mn.on a:nth-child(2){transition-delay:.06s}#mn.on a:nth-child(3){transition-delay:.12s}#mn.on a:nth-child(4){transition-delay:.18s}#mn.on a:nth-child(5){transition-delay:.24s}
 #mn .btn{margin-top:36px;justify-self:start;font-size:13px;line-height:1;opacity:1;transform:none}
-#mn .x{position:absolute;right:max(3.4vw,18px);top:16px;width:44px;height:44px;border:0;background:none;color:var(--ivory);font:300 34px/1 var(--serif);cursor:pointer}
+#mn .x{position:absolute;right:max(3.4vw,18px);top:16px;width:44px;height:44px;border:0;background:none;color:var(--ivory);font:400 34px/1 var(--serif);cursor:pointer}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:clamp(110px,14vh,150px) 0 clamp(96px,13vh,140px);overflow:hidden;background:radial-gradient(70% 60% at 72% 52%,#fbf5e6 0,transparent 70%),var(--ivory)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,48px);width:100%}
 .hero .copy{position:relative;z-index:2}
-.hero h1{font-size:clamp(50px,7vw,112px);font-weight:300;line-height:.95;transform-origin:50% 50%}
+.hero h1{font-size:clamp(42px,5.9vw,94px);font-weight:400;line-height:1;letter-spacing:-.025em;transform-origin:50% 50%}
 .hero h1 .ln{display:block;white-space:nowrap;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .ln>span{display:inline-block}
 .hero h1 .ln:first-child{font-weight:400}
-.hero .sub{font:italic 400 clamp(22px,2.1vw,29px)/1.35 var(--serif);color:var(--soft);margin:28px 0 38px;max-width:26ch}
+.hero .sub{color:var(--green);margin:30px 0 38px;width:clamp(250px,24vw,360px)}
 .hero .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font:500 13.5px/1.4 var(--sans);color:var(--soft)}
 .hero .meta b{font-weight:600;color:var(--gold2)}
 .hero .kick{margin-bottom:30px}
@@ -123,7 +125,7 @@ p{margin:0}
 .prod .fl{animation:float 7s ease-in-out infinite}
 .prod img{width:100%;filter:drop-shadow(0 50px 40px rgba(70,42,12,.28))}
 .prod .glow{position:absolute;inset:-14% 6% -6%;background:radial-gradient(closest-side,rgba(220,188,110,.38),transparent);z-index:-1}
-.hmark{position:absolute;right:-8vw;top:50%;width:min(64vw,860px);aspect-ratio:141/132;translate:0 -50%;opacity:.1;pointer-events:none}
+.hmark{position:absolute;right:-8vw;top:50%;width:min(64vw,860px);aspect-ratio:1;translate:0 -50%;opacity:.1;pointer-events:none}
 .hmark img{position:absolute;inset:0;width:100%;height:100%}
 .hmark .r{animation:spin 140s linear infinite}.hmark .f{animation:spin 90s linear infinite reverse}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(-1.2deg)}}
@@ -136,7 +138,7 @@ p{margin:0}
 /* ticker */
 .tick{border-block:1px solid var(--line);overflow:hidden;background:var(--paper);padding:20px 0}
 .tick .t{display:flex;width:max-content;animation:mq 44s linear infinite}
-.tick span{font:italic 300 clamp(24px,2.4vw,32px)/1 var(--serif);color:var(--green);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+.tick span{font:italic 400 clamp(24px,2.4vw,32px)/1 var(--serif);color:var(--green);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
 .tick span::after{content:"";width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 @keyframes mq{to{transform:translateX(-50%)}}
 
@@ -162,18 +164,18 @@ p{margin:0}
 .pk:hover .im,.pk:focus-within .im{transform:translateY(-16px) scale(1.06)}
 .pk:hover .sh{transform:scale(.8);opacity:.6}
 .pk:hover .st::before{transform:scale(1.04)}
-.pk h3{font-size:clamp(30px,3vw,42px);margin-top:10px}
+.pk h3{font-size:clamp(26px,2.5vw,36px);margin-top:10px}
 .pk .wt{font:500 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin-top:12px}
-.pk .pr{font:300 clamp(46px,5vw,68px)/1 var(--serif);color:var(--gold2);margin:16px 0 24px}
+.pk .pr{font:400 clamp(40px,4.2vw,58px)/1 var(--serif);color:var(--gold2);margin:16px 0 24px}
 .pk .pr small{font-size:.6em;margin-right:4px;vertical-align:.12em}
 .note-s{font:500 13.5px/1.5 var(--sans);color:var(--soft);margin-top:clamp(44px,6vw,72px)}
 
 /* band */
 .band{position:relative;height:clamp(440px,92vh,860px);overflow:hidden;background:var(--deep);color:var(--ivory)}
 .band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,40,28,.0) 35%,rgba(15,40,28,.78))}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,40,26,.0) 35%,rgba(4,40,26,.78))}
 .band .cap{position:absolute;inset:auto 0 clamp(40px,8vw,100px);z-index:1;text-align:center;padding-inline:20px}
-.band .cap p{font:300 clamp(48px,8vw,120px)/.95 var(--serif)}
+.band .cap p{font:400 clamp(42px,6.6vw,100px)/1 var(--serif);letter-spacing:-.02em}
 .band .cap span{display:block;margin-top:18px;font:italic 400 clamp(20px,2vw,26px)/1.3 var(--serif);color:#eadfbf}
 
 /* upcoming */
@@ -182,10 +184,11 @@ p{margin:0}
 .soon-hd .lead{margin:0}
 .soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(56px,7vw,96px)}
 .sn{position:relative;display:grid;align-content:start}
-.sn .art{position:relative;aspect-ratio:3/4;background:var(--c,#e9dcc0);overflow:hidden;display:grid;place-items:center}
-.sn .art svg{width:82%;transition:transform 1.4s var(--e)}
-.sn:hover .art svg{transform:scale(1.06) rotate(-3deg)}
-.sn .badge{position:absolute;left:16px;top:16px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:rgba(15,40,28,.86);color:var(--goldl)}
+.sn .art{position:relative;aspect-ratio:1000/1222;background:var(--deep);overflow:hidden;box-shadow:0 30px 50px -34px rgba(4,40,26,.55)}
+.sn .art img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
+.sn:hover .art img{transform:scale(1.05)}
+.sn .badge.on{background:var(--goldl);color:var(--deep)}
+.sn .badge{position:absolute;left:16px;top:16px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:rgba(4,40,26,.86);color:var(--goldl)}
 .sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:22px}
 .sn p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
 .sn .tl{color:var(--green);justify-self:start}
@@ -221,7 +224,7 @@ p{margin:0}
 .stp .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .stp .art svg{width:52%;overflow:visible}
 .stp .art svg *{fill:none;stroke:var(--goldl);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.stp .n{font:italic 300 22px/1 var(--serif);color:var(--goldl)}
+.stp .n{font:italic 400 22px/1 var(--serif);color:var(--goldl)}
 .stp h3{font-size:clamp(28px,2.4vw,34px);margin-top:6px}
 .stp p{font-size:15.5px;color:#cfc8b2;max-width:36ch;margin-top:8px}
 .mk .bar{height:1px;background:rgba(220,188,110,.25);margin-top:28px;position:relative}
@@ -248,12 +251,12 @@ p{margin:0}
 .story{background:var(--ivory)}
 .st-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:end;margin-top:clamp(36px,5vw,60px)}
 .st-intro p{color:var(--soft)}
-.st-intro .big{font:300 clamp(28px,2.8vw,38px)/1.25 var(--serif);color:var(--ink)}
+.st-intro .big{font:400 clamp(28px,2.8vw,38px)/1.25 var(--serif);color:var(--ink)}
 .chai{margin-top:clamp(50px,7vw,90px);aspect-ratio:1026/256;overflow:hidden}
 .chai img{width:100%;height:100%;object-fit:cover}
 .book{margin-top:clamp(70px,9vw,130px)}
 .book .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.book .hd h3{font:italic 300 clamp(28px,3vw,40px)/1.1 var(--serif)}
+.book .hd h3{font:italic 400 clamp(28px,3vw,40px)/1.1 var(--serif)}
 .book .ct{font:500 13px/1 var(--sans);letter-spacing:.2em;color:var(--soft)}
 .stage{display:grid;gap:clamp(22px,3vw,40px)}
 .pnl{position:relative;background:var(--paper);border:1px solid var(--line);padding:clamp(12px,1.6vw,20px);box-shadow:0 30px 60px -40px rgba(40,30,10,.45)}
@@ -285,7 +288,7 @@ p{margin:0}
 .gf .art svg{width:60%;position:relative}
 .gf .art svg *{fill:none;stroke:var(--goldl);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
 .gf .tx{padding:6px 32px 34px;display:grid;align-content:start;gap:10px}
-.gf h3{font-size:clamp(30px,2.8vw,40px);font-weight:300}
+.gf h3{font-size:clamp(26px,2.4vw,34px);font-weight:400}
 .gf p{color:#cfc8b2;font-size:15.5px;margin-bottom:12px}
 .gf .tl{color:var(--goldl);justify-self:start}
 .gf .badge{position:absolute;left:18px;top:18px;z-index:2;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:var(--goldl);color:var(--deep)}
@@ -298,15 +301,15 @@ p{margin:0}
 .archw{position:relative;padding:14px}
 .archw::before{content:"";position:absolute;inset:0;border:1px solid var(--gold);border-radius:999px 999px 0 0}
 .fd .tx p{color:var(--soft);margin-top:20px;max-width:52ch;font-size:17.5px}
-.fd .tx p.big{font:300 clamp(26px,2.5vw,34px)/1.3 var(--serif);color:var(--ink);margin-top:30px}
+.fd .tx p.big{font:400 clamp(26px,2.5vw,34px)/1.3 var(--serif);color:var(--ink);margin-top:30px}
 .fd .todo{border-left:1px dashed var(--gold);padding-left:18px;font-style:italic}
 .sign{font:italic 400 30px/1 var(--serif);color:var(--green);margin-top:34px;display:block}
 .sign small{display:block;font:600 12px/1 var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:12px}
 
 /* verse */
 .verse{background:var(--bottle);color:var(--ivory);text-align:center;overflow:hidden}
-.verse .wm-bg{position:absolute;left:50%;top:50%;width:min(120vw,1100px);aspect-ratio:141/132;translate:-50% -50%;opacity:.07;pointer-events:none}
-.verse .wm-bg img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(1.6)}
+.verse .wm-bg{position:absolute;left:50%;top:50%;width:min(120vw,1100px);aspect-ratio:1;translate:-50% -50%;opacity:.07;pointer-events:none}
+.verse .wm-bg img{position:absolute;inset:0;width:100%;height:100%}
 .verse .wm-bg .r{animation:spin 200s linear infinite}.verse .wm-bg .f{animation:spin 140s linear infinite reverse}
 .verse .wrap{position:relative;max-width:980px}
 .verse .kick{color:var(--goldl)}.verse .kick::before,.verse .kick::after{background:var(--goldl)}
@@ -321,11 +324,11 @@ p{margin:0}
 
 /* close */
 .close{background:radial-gradient(70% 60% at 50% 60%,#fbf5e6,var(--ivory) 70%);overflow:hidden;text-align:center}
-.close .cm{position:absolute;left:50%;top:56%;width:min(110vw,980px);aspect-ratio:141/132;translate:-50% -50%;opacity:.1;pointer-events:none}
+.close .cm{position:absolute;left:50%;top:56%;width:min(110vw,980px);aspect-ratio:1;translate:-50% -50%;opacity:.1;pointer-events:none}
 .close .cm img{position:absolute;inset:0;width:100%;height:100%}
 .close .cm .r{animation:spin 160s linear infinite}.close .cm .f{animation:spin 110s linear infinite reverse}
 .close .wrap{position:relative}
-.close h2{font-size:clamp(46px,7vw,104px)}
+.close h2{font-size:clamp(40px,6vw,88px)}
 .close .lead{margin-inline:auto}
 .close .bk{width:min(92%,760px);margin:clamp(30px,5vw,60px) auto 0}
 .close .bk img{filter:drop-shadow(0 50px 40px rgba(70,42,12,.25));animation:float 8s ease-in-out infinite}
@@ -335,7 +338,7 @@ p{margin:0}
 .close .fresh{font:500 13.5px/1.5 var(--sans);color:var(--soft);margin-top:18px}
 .endmark{display:grid;justify-items:center;gap:18px;margin-top:clamp(70px,9vw,120px);color:var(--green)}
 .endmark .mm{width:70px}.endmark .mm .r{animation-duration:40s}.endmark .mm .f{animation-duration:26s}
-.endmark .wm{width:200px;aspect-ratio:456/82}
+.endmark .wm{width:170px;aspect-ratio:1938/468}
 
 /* footer */
 footer{background:var(--deep);color:#cbc4ad;padding:clamp(64px,8vw,100px) 0 36px;font-size:15px}
@@ -343,7 +346,7 @@ footer .cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(
 footer .br{color:var(--ivory);display:grid;gap:18px;justify-items:start}
 footer .br .row{display:flex;align-items:center;gap:14px;color:var(--goldl)}
 footer .br .mm{width:46px}footer .br .mm img{animation:none}
-footer .br .wm{width:150px;aspect-ratio:456/82;color:var(--ivory)}
+footer .br .wm{width:136px;aspect-ratio:1938/468;color:var(--ivory)}
 footer .br p{font:italic 400 21px/1.4 var(--serif);color:#e6dfcc;max-width:26ch}
 footer h4{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--goldl);margin:6px 0 18px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -352,7 +355,7 @@ footer a:hover{color:var(--goldl)}
 footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:#9f9a86}
 
 /* floating whatsapp */
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:0;height:58px;padding:0 17px;border-radius:30px;background:var(--green);color:var(--ivory);text-decoration:none;box-shadow:0 14px 30px -8px rgba(15,40,28,.5);transform:translateY(120px);transition:transform .8s var(--e),background .4s}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;gap:0;height:58px;padding:0 17px;border-radius:30px;background:var(--green);color:var(--ivory);text-decoration:none;box-shadow:0 14px 30px -8px rgba(4,40,26,.5);transform:translateY(120px);transition:transform .8s var(--e),background .4s}
 .fab svg{width:24px;height:24px;flex:none}
 .fab span{max-width:0;overflow:hidden;white-space:nowrap;font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:max-width .6s var(--e),margin .6s var(--e)}
 .fab:hover span,.fab:focus-visible span{max-width:180px;margin-left:12px}
@@ -424,8 +427,8 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 .cs .fr{position:relative;overflow:hidden;box-shadow:0 40px 90px -40px rgba(0,0,0,.75)}
 .cs .fr img{width:100%;height:auto;display:block}
 .cs .cap{position:relative}
-.cs .n{display:block;font:italic 300 clamp(72px,9vw,136px)/.78 var(--serif);color:transparent;-webkit-text-stroke:1px var(--goldl);letter-spacing:-.02em}
-.cs h3{font-size:clamp(32px,3.2vw,48px);font-weight:300;margin-top:20px}
+.cs .n{display:block;font:italic 400 clamp(60px,7.4vw,112px)/.82 var(--serif);color:transparent;-webkit-text-stroke:1px var(--goldl);letter-spacing:-.02em}
+.cs h3{font-size:clamp(28px,2.7vw,40px);font-weight:400;margin-top:20px}
 .cs p{font-size:16px;line-height:1.7;color:#cfc8b2;max-width:32ch;margin-top:14px}
 .cs .tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
 .cs .tg li{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--goldl);border:1px solid rgba(220,188,110,.4);padding:9px 12px}
@@ -442,7 +445,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  .s2 figure{width:82%;justify-self:end}
  .cs figure::before{transform:translate(12px,12px)}
  .s2 figure::before,.s4 figure::before{transform:translate(-12px,12px)}
- .cs .n{font-size:64px}
+ .cs .n{font-size:56px}
 }
 @media (prefers-reduced-motion:reduce){.js .cs figure:not(.on)::before{transform:translate(var(--ox,22px),var(--oy,22px));opacity:1}}
 </style>
@@ -458,15 +461,15 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 <div id="ld" aria-hidden="true">
  <div class="bg"></div>
  <div class="stack">
-  <div class="mm" id="ldm"><span class="halo"></span><span class="halo"></span><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+  <div class="mm" id="ldm"><span class="halo"></span><span class="halo"></span><img class="r" src="img/emblem-ring.svg" alt=""><img class="f" src="img/emblem-flower.svg" alt=""></div>
   <div class="wm" id="ldw"></div>
-  <p class="tg" id="ldt">The Taste of Tradition, The Joy of Wholesome Living.</p>
+  <span class="tg tgl" id="ldt"></span>
  </div>
 </div>
 
 <header id="hd">
  <div class="bar">
-  <a class="brand" href="#top" aria-label="SAATTVIQ, back to top"><span class="mm" id="hdm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></span><span class="wm"></span></a>
+  <a class="brand" href="#top" aria-label="SAATTVIQ, back to top"><span class="mm" id="hdm"><img class="r" src="img/emblem-ring.svg" alt=""><img class="f" src="img/emblem-flower.svg" alt=""></span><span class="wm"></span></a>
   <nav aria-label="Main">
    <a href="#thekua">Thekua</a><a href="#ingredients">Our Ingredients</a><a href="#gifting">Gifting</a><a href="#about">About Saattviq</a>
   </nav>
@@ -485,12 +488,12 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="top">
- <div class="hmark" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+ <div class="hmark" aria-hidden="true"><img class="r" src="img/emblem-ring.svg" alt=""><img class="f" src="img/emblem-flower.svg" alt=""></div>
  <div class="wrap">
   <div class="copy">
    <p class="kick h-in">Handmade in small batches</p>
    <h1 id="h1"><span class="ln"><span>Thekua,</span></span><span class="ln"><em><span>a timeless</span></em></span><span class="ln"><span>Indian cookie.</span></span></h1>
-   <p class="sub h-in">The Taste of Tradition, The Joy of Wholesome Living.</p>
+   <p class="sub h-in"><span class="tgl" role="img" aria-label="The Taste of Tradition"></span></p>
    <div class="cta h-in"><a class="btn wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
     <p class="meta"><span>From <b>₹349</b> for 250 g</span><span>Freshly made, delivered to your door</span></p></div>
   </div>
@@ -538,49 +541,26 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
    <div><p class="kick rv">The collection</p><h2 class="rv">A tradition that <em>keeps evolving.</em></h2></div>
    <p class="lead rv" style="--d:1">More wholesome favourites, inspired by tradition and made for today's families.</p>
   </div>
-  <!-- Illustrations stand in until product photos exist. Replace each <svg> with an <img> when ready. -->
   <div class="soon">
-   <article class="sn rv" style="--c:#d9c3a5">
-    <div class="art"><span class="badge">Coming soon</span>
-     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg1" cx=".4" cy=".35"><stop offset="0" stop-color="#8a4f3a"/><stop offset="1" stop-color="#4e2a1f"/></radialGradient></defs>
-      <ellipse cx="100" cy="128" rx="88" ry="30" fill="#f3e9d6"/><ellipse cx="100" cy="128" rx="88" ry="30" fill="none" stroke="#b0893a" stroke-width="2"/><ellipse cx="100" cy="128" rx="70" ry="22" fill="none" stroke="#b0893a" stroke-opacity=".4"/>
-      <g><ellipse cx="72" cy="112" rx="40" ry="17" fill="url(#rg1)"/><ellipse cx="128" cy="106" rx="40" ry="17" fill="url(#rg1)"/><ellipse cx="100" cy="94" rx="42" ry="18" fill="url(#rg1)"/>
-      <path d="M72 88q28-10 56 0M70 96q30-9 60 0M76 103q24-6 48 0" stroke="#2f1810" stroke-opacity=".55" fill="none" stroke-width="1.6"/></g>
-     </svg></div>
-    <h3>Ragi Thekua</h3><p>Finger millet, folded into the classic recipe.</p>
-    <a class="tl wa" data-k="s-ragi" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   <article class="sn rv">
+    <div class="art"><span class="badge on">Available now</span><img src="img/lbl-thekua.webp" alt="Saattviq Thekua label: a timeless Indian cookie" width="1000" height="1222" loading="lazy"></div>
+    <h3>Classic Thekua</h3><p>Whole-wheat atta, organic jaggery, cow ghee and dry fruits. From ₹349.</p>
+    <a class="tl wa" data-k="order" href="https://wa.me/919354976473">Order on WhatsApp</a>
    </article>
-   <article class="sn rv" style="--c:#e6d3a8;--d:1">
-    <div class="art"><span class="badge">Coming soon</span>
-     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg2" cx=".4" cy=".35"><stop offset="0" stop-color="#c98d4e"/><stop offset="1" stop-color="#8a5326"/></radialGradient></defs>
-      <ellipse cx="100" cy="128" rx="88" ry="30" fill="#f3e9d6"/><ellipse cx="100" cy="128" rx="88" ry="30" fill="none" stroke="#b0893a" stroke-width="2"/>
-      <ellipse cx="74" cy="112" rx="40" ry="17" fill="url(#rg2)"/><ellipse cx="126" cy="108" rx="40" ry="17" fill="url(#rg2)"/><ellipse cx="100" cy="95" rx="42" ry="18" fill="url(#rg2)"/>
-      <g fill="#f4e3bf"><circle cx="84" cy="92" r="1.8"/><circle cx="96" cy="88" r="1.6"/><circle cx="110" cy="91" r="1.8"/><circle cx="120" cy="96" r="1.5"/><circle cx="90" cy="99" r="1.5"/><circle cx="104" cy="100" r="1.8"/><circle cx="66" cy="112" r="1.6"/><circle cx="80" cy="116" r="1.5"/><circle cx="134" cy="106" r="1.6"/><circle cx="120" cy="112" r="1.5"/></g>
-      <g fill="#3b2412"><circle cx="90" cy="92" r="1.3"/><circle cx="114" cy="98" r="1.3"/><circle cx="74" cy="108" r="1.3"/><circle cx="128" cy="112" r="1.3"/><circle cx="100" cy="104" r="1.2"/></g>
-     </svg></div>
+   <article class="sn rv" style="--d:1">
+    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-multigrain.webp" alt="Saattviq Multigrain Thekua label" width="1000" height="1222" loading="lazy"></div>
     <h3>Multigrain Thekua</h3><p>A blend of grains for a heartier bite.</p>
     <a class="tl wa" data-k="s-multi" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
-   <article class="sn rv" style="--c:#cfd5bd;--d:2">
-    <div class="art"><span class="badge">Coming soon</span>
-     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="bw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a40"/><stop offset="1" stop-color="#143524"/></linearGradient></defs>
-      <path d="M22 104h156c-6 40-38 62-78 62s-72-22-78-62Z" fill="url(#bw)"/><ellipse cx="100" cy="104" rx="78" ry="16" fill="#1d4d36" stroke="#b0893a" stroke-width="2"/>
-      <g fill="#d19a52" stroke="#9a6526" stroke-width=".8"><rect x="50" y="88" width="34" height="6" rx="3" transform="rotate(-14 67 91)"/><rect x="80" y="82" width="38" height="6" rx="3" transform="rotate(8 99 85)"/><rect x="112" y="86" width="34" height="6" rx="3" transform="rotate(-20 129 89)"/><rect x="66" y="96" width="30" height="6" rx="3" transform="rotate(18 81 99)"/><rect x="100" y="96" width="36" height="6" rx="3" transform="rotate(-6 118 99)"/><path d="M90 74l8-6 8 6-8 6Z"/><path d="M124 76l7-5 7 5-7 5Z"/><path d="M58 80l7-5 7 5-7 5Z"/></g>
-      <path d="M40 120q60 22 120 0" stroke="#b0893a" stroke-opacity=".6" fill="none"/>
-     </svg></div>
-    <h3>Whole Wheat Namkeen</h3><p>A savoury, spiced whole-wheat crunch.</p>
-    <a class="tl wa" data-k="s-namkeen" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   <article class="sn rv" style="--d:2">
+    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-ragi.webp" alt="Saattviq Ragi Thekua label" width="1000" height="1222" loading="lazy"></div>
+    <h3>Ragi Thekua</h3><p>Finger millet, folded into the classic recipe.</p>
+    <a class="tl wa" data-k="s-ragi" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
-   <article class="sn rv" style="--c:#e2cfb6;--d:3">
-    <div class="art"><span class="badge">Coming soon</span>
-     <svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rg4" cx=".35" cy=".3"><stop offset="0" stop-color="#b9804c"/><stop offset=".7" stop-color="#7c4a26"/><stop offset="1" stop-color="#5a3319"/></radialGradient></defs>
-      <ellipse cx="100" cy="140" rx="86" ry="26" fill="#f3e9d6" stroke="#b0893a" stroke-width="2"/>
-      <ellipse cx="70" cy="140" rx="24" ry="6" fill="#000" opacity=".12"/><ellipse cx="128" cy="140" rx="24" ry="6" fill="#000" opacity=".12"/>
-      <circle cx="70" cy="116" r="26" fill="url(#rg4)"/><circle cx="128" cy="116" r="26" fill="url(#rg4)"/><circle cx="99" cy="84" r="27" fill="url(#rg4)"/>
-      <g fill="#3a200e"><ellipse cx="92" cy="76" rx="1.6" ry="1"/><ellipse cx="104" cy="82" rx="1.6" ry="1"/><ellipse cx="96" cy="92" rx="1.6" ry="1"/><ellipse cx="64" cy="110" rx="1.6" ry="1"/><ellipse cx="76" cy="120" rx="1.6" ry="1"/><ellipse cx="122" cy="110" rx="1.6" ry="1"/><ellipse cx="134" cy="122" rx="1.6" ry="1"/></g>
-     </svg></div>
-    <h3>Alsi Laddoo</h3><p>Flaxseed laddoo, made with kids in mind.</p>
-    <a class="tl wa" data-k="s-laddoo" href="https://wa.me/919354976473">Tell me when it's ready</a>
+   <article class="sn rv" style="--d:3">
+    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-nimki.webp" alt="Saattviq Nimki label: a spicy Indian snack" width="1000" height="1222" loading="lazy"></div>
+    <h3>Nimki</h3><p>A savoury, spiced whole-wheat crunch.</p>
+    <a class="tl wa" data-k="s-nimki" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
   </div>
  </div>
@@ -657,7 +637,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 <div id="about">
 <!-- VERSE -->
 <section class="sec verse" id="meaning">
- <div class="wm-bg" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+ <div class="wm-bg" aria-hidden="true"><img class="r" src="img/emblem-ring-gold.svg" alt=""><img class="f" src="img/emblem-flower-gold.svg" alt=""></div>
  <div class="wrap">
   <p class="kick rv">The meaning of SAATTVIQ</p>
   <h2 class="rv">Inspired by the idea of <em>Sattvic living.</em></h2>
@@ -697,7 +677,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 
 <!-- CLOSE -->
 <section class="sec close" id="order">
- <div class="cm" aria-hidden="true"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div>
+ <div class="cm" aria-hidden="true"><img class="r" src="img/emblem-ring.svg" alt=""><img class="f" src="img/emblem-flower.svg" alt=""></div>
  <div class="wrap">
   <h2 class="rv">Some flavours <em>feel like home.</em></h2>
   <p class="lead rv" style="--d:1">A familiar bite. A slower chai moment. A little joy, made to share.</p>
@@ -705,7 +685,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
   <p class="campaign rv">Bring home <b>“Sehat ka Swad: Saattviq”</b>.</p>
   <a class="btn rv wa" data-k="order" href="https://wa.me/919354976473"><svg><use href="#wa"/></svg>Order on WhatsApp</a>
   <p class="fresh rv">Freshly made. Delivered to your door.</p>
-  <div class="endmark rv" aria-hidden="true"><div class="mm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div><div class="wm"></div></div>
+  <div class="endmark rv" aria-hidden="true"><div class="mm"><img class="r" src="img/emblem-ring.svg" alt=""><img class="f" src="img/emblem-flower.svg" alt=""></div><div class="wm"></div></div>
  </div>
 </section>
 </main>
@@ -713,7 +693,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
 <footer>
  <div class="wrap">
   <div class="cols">
-   <div class="br"><div class="row"><div class="mm"><img class="r" src="img/mandala-ring.svg" alt=""><img class="f" src="img/mandala-flower.svg" alt=""></div><div class="wm" role="img" aria-label="SAATTVIQ"></div></div><p>The Taste of Tradition, The Joy of Wholesome Living.</p></div>
+   <div class="br"><div class="row"><div class="mm"><img class="r" src="img/emblem-ring-gold.svg" alt=""><img class="f" src="img/emblem-flower-gold.svg" alt=""></div><div class="wm" role="img" aria-label="Saattviq"></div></div><p>The Taste of Tradition.</p></div>
    <div><h4>Explore</h4><ul><li><a href="#thekua">Thekua</a></li><li><a href="#ingredients">Our Ingredients</a></li><li><a href="#gifting">Gifting</a></li><li><a href="#about">About Saattviq</a></li></ul></div>
    <div><h4>Order</h4><ul><li><a class="wa" data-k="order" href="https://wa.me/919354976473">WhatsApp +91 93549 76473</a></li><li>Classic Thekua 250 g, ₹349</li><li>Classic Thekua 500 g, ₹649</li></ul></div>
    <div><h4>Find us</h4><ul><li>Home kitchen, Bangalore</li><li>Delivery across Bangalore</li><li id="ig"></li></ul></div>
@@ -739,7 +719,7 @@ const MSG = {
   'g-sankranti': "Hello SAATTVIQ, please let me know when the Sankranti Box is available.",
   's-ragi': "Hello SAATTVIQ, please let me know when Ragi Thekua is available.",
   's-multi': "Hello SAATTVIQ, please let me know when Multigrain Thekua is available.",
-  's-namkeen': "Hello SAATTVIQ, please let me know when Whole Wheat Namkeen is available.",
+  's-nimki': "Hello SAATTVIQ, please let me know when Nimki is available.",
   's-laddoo': "Hello SAATTVIQ, please let me know when Alsi Laddoo is available."
 };
 const INSTAGRAM = ''; /* e.g. 'https://www.instagram.com/saattviq' once confirmed */
