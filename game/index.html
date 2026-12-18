@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Palace Runner | Saattviq</title>
+<link rel="icon" href="/img/favicon.png">
+<meta name="claude:search" content="Palace Runner is a one-tap endless runner game for a touch screen. A turbaned prince runs across ornate palace rooftops at dusk; tap to jump over gaps, spikes and swinging blades and collect gold coins and magic lamps. Each player gets three runs, then sees a total score and an offer. Styled in bottle green, ivory and antique gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ======================================================================
+   EDIT HERE: the offer shown on the final screen is in the CONFIG block
+   at the top of the script near the bottom of this file.
+   ====================================================================== */
+:root{--green:#123d2c;--deep:#0b2a1e;--gold:#c99a2e;--gold2:#f2cf74;--ivory:#fbf5e6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;overflow:hidden;background:var(--deep);overscroll-behavior:none;touch-action:none;position:fixed;inset:0;width:100%}
+body{font-family:"Cormorant Garamond",Georgia,serif;color:var(--ivory)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:max(14px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));right:max(18px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-weight:700;font-size:28px;text-shadow:0 2px 6px #0008}
+.hud .lives{display:flex;gap:8px;align-items:center}
+.hud .dot{width:22px;height:22px;border-radius:50%;background:var(--gold2);border:2px solid var(--gold);box-shadow:0 0 10px #f2cf7488}
+.hud .dot.used{background:transparent;box-shadow:none;opacity:.5}
+.hud .time{font-variant-numeric:tabular-nums}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at center,#0b2a1ecc 0%,#071c14f2 75%)}
+.ov.on{display:flex}
+.card{max-width:760px;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+.mark{width:min(320px,48vw);filter:drop-shadow(0 2px 8px #0008)}
+.ring{width:84px;opacity:.9}
+h1{font-family:"Cinzel Decorative",Georgia,serif;font-size:clamp(40px,7vw,72px);line-height:1.05;color:var(--gold2);text-shadow:0 3px 0 #6b4a0e,0 8px 24px #000a}
+h2{font-family:"Cinzel Decorative",Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.1;color:var(--gold2)}
+p{font-size:clamp(20px,2.6vw,28px);line-height:1.3}
+.big{font-family:"Cinzel Decorative",Georgia,serif;font-size:clamp(60px,11vw,120px);line-height:1;color:var(--gold2);text-shadow:0 4px 0 #6b4a0e}
+.btn{font:700 clamp(26px,3.4vw,36px)/1 "Cormorant Garamond",Georgia,serif;color:var(--deep);background:linear-gradient(#f6d98a,#c99a2e);border:3px solid #fbf0c8;border-radius:999px;padding:22px 56px;min-height:76px;box-shadow:0 6px 0 #6b4a0e,0 12px 30px #0008;cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #6b4a0e}
+.offer{background:var(--ivory);color:var(--deep);border:3px solid var(--gold);border-radius:18px;padding:18px 26px;font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.25;box-shadow:0 10px 30px #0008}
+.wa{display:inline-block;color:var(--gold2);font-size:clamp(20px,2.4vw,26px);font-weight:700;text-decoration:underline;padding:10px}
+.small{font-size:18px;opacity:.75}
+.runs{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:22px}
+.runs span{border:2px solid #c99a2e88;border-radius:12px;padding:6px 14px}
+.hud .mid{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.hud .mid img{height:30px}
+.hud .coins{display:flex;align-items:center;gap:8px}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#f2cf74 45%,#c99a2e);border:2px solid #8a6416;display:inline-block}
+.ov{overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.bgm{position:absolute;width:min(90vh,90vw);opacity:.12;animation:spin 80s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.bgm{animation:none}}
+.card{position:relative}
+.hero{display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;justify-content:center}
+.hero>div:not(.board){max-width:520px;min-width:min(400px,100%)}
+.hero img{width:clamp(130px,min(20vw,24vh),240px);border-radius:50%;border:4px solid var(--gold);box-shadow:0 10px 30px #0009;aspect-ratio:1;object-fit:cover}
+.earn{display:flex;align-items:center;gap:10px;font-size:clamp(20px,2.6vw,28px);font-weight:700;color:var(--gold2)}
+.tiers{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tiers span{border:2px solid #c99a2e88;border-radius:12px;padding:6px 14px;font-size:clamp(17px,2vw,22px);font-weight:700}
+.tiers span.hit{background:var(--gold);color:var(--deep);border-color:#fbf0c8}
+.packs{display:flex;gap:clamp(12px,2.5vw,28px);justify-content:center;flex-wrap:wrap}
+.pack{background:var(--ivory);color:var(--deep);border:3px solid var(--gold);border-radius:18px;padding:10px 16px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px #0008}
+.pack img{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);object-fit:contain}
+.pack b{display:block;font-size:clamp(18px,2.2vw,24px)}
+.pack s{opacity:.6;font-size:clamp(16px,1.8vw,20px)}
+.pack strong{font-size:clamp(24px,3vw,34px);color:var(--green)}
+.disc{font-family:"Cinzel Decorative",Georgia,serif;font-size:clamp(44px,8vw,84px);line-height:1;color:var(--gold2);text-shadow:0 4px 0 #6b4a0e}
+input,textarea{-webkit-user-select:text;user-select:text}
+.board{background:#0b2a1ecc;border:2px solid var(--gold);border-radius:18px;padding:12px 18px;min-width:240px;text-align:left}
+.board h3{font-family:"Cinzel Decorative",Georgia,serif;color:var(--gold2);font-size:20px;margin-bottom:6px;text-align:center}
+.board ol{list-style:none;font-size:20px;font-weight:700}
+.board li{display:flex;justify-content:space-between;gap:14px;padding:3px 0;border-bottom:1px solid #c99a2e33}
+.board li.me{color:var(--gold2)}
+.board li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.board .empty{opacity:.7;font-size:17px;text-align:center}
+.lbf{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lbf label{width:100%;font-size:20px;font-weight:700;color:var(--gold2)}
+.lbf input{font:700 22px "Cormorant Garamond",Georgia,serif;padding:12px 16px;border-radius:14px;border:3px solid var(--gold);background:var(--ivory);color:var(--deep);width:min(280px,60vw);min-height:56px}
+.lbf input:focus{outline:3px solid var(--gold2);outline-offset:2px}
+.btn.sm{font-size:22px;padding:14px 26px;min-height:56px}
+.link{background:none;border:0;color:var(--ivory);opacity:.6;font:600 16px "Cormorant Garamond",Georgia,serif;text-decoration:underline;padding:10px;min-height:44px;cursor:pointer}
+.ecols{display:flex;gap:24px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.ecol{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+@media (orientation:landscape){#end .card{max-width:1100px}.ecols{flex-wrap:nowrap;align-items:flex-start}#end .packs{flex-wrap:nowrap}}
+@media (orientation:landscape){.hero{flex-wrap:nowrap;text-align:left}.hero .earn{justify-content:flex-start!important}#start .card{gap:10px}#start h1{font-size:clamp(36px,6vw,64px)}}
+@media (max-height:700px) and (orientation:landscape){#end .card{gap:8px}#end .ring{display:none}.offer{padding:10px 18px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="hud" id="hud" style="display:none">
+  <div class="lives" id="lives"></div>
+  <div class="mid"><img src="/img/wordmark-gold.svg" alt="Saattviq"></div>
+  <div class="coins"><span class="coin"></span><span id="coins">0</span><span class="time" id="time" style="margin-left:18px">45s</span></div>
+</div>
+
+<div class="ov on" id="start">
+  <img class="bgm" src="/img/emblem-flower-gold.svg" alt="">
+  <div class="card">
+    <img class="mark" src="/img/wordmark-gold.svg" alt="Saattviq">
+    <h1>Palace Runner</h1>
+    <div class="hero">
+      <img src="/img/hero-thekua.webp" alt="Saattviq Thekua">
+      <div>
+        <p>You are the runner.<br>Race across the palace rooftops,<br>tap to jump, tap again to leap higher.</p>
+        <p class="earn" style="justify-content:center;margin-top:10px"><span class="coin"></span>Every gold coin earns you a discount on Saattviq Thekua</p>
+      </div>
+      <div class="board"><h3>Today's top runners</h3><ol id="sBoard"></ol></div>
+    </div>
+    <div class="tiers" id="sTiers"></div>
+    <button class="btn" id="play">Tap to play</button>
+    <p class="small">3 runs · coins from all 3 add up · mind the spikes and blades</p>
+    <button class="link" id="clearLb">Clear leaderboard</button>
+  </div>
+</div>
+
+<div class="ov" id="between">
+  <img class="bgm" src="/img/emblem-ring-gold.svg" alt="">
+  <div class="card">
+    <img class="mark" src="/img/wordmark-gold.svg" alt="Saattviq" style="width:min(220px,40vw)">
+    <h2 id="bTitle">Ouch!</h2>
+    <p class="earn"><span class="coin"></span><span id="bMsg"></span></p>
+    <div class="big" id="bScore">0</div>
+    <p id="bNext"></p>
+    <button class="btn" id="again">Run again</button>
+  </div>
+</div>
+
+<div class="ov" id="end">
+  <img class="bgm" src="/img/emblem-flower-gold.svg" alt="">
+  <div class="card">
+    <img class="mark" src="/img/wordmark-gold.svg" alt="Saattviq" style="width:min(240px,40vw)">
+    <div class="ecols">
+      <div class="ecol">
+        <p class="earn"><span class="coin"></span><span id="eCoins">0 gold coins</span></p>
+        <div class="disc" id="eDisc">10% off</div>
+        <div class="tiers" id="eTiers"></div>
+        <div class="packs" id="packs"></div>
+        <div class="offer" id="offer"></div>
+      </div>
+      <div class="ecol">
+        <form class="lbf" id="lbForm" autocomplete="off">
+          <label for="lbName">You won a discount! Add your name to the leaderboard</label>
+          <input id="lbName" maxlength="14" placeholder="Your name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+          <button class="btn sm" type="submit">Add my name</button>
+        </form>
+        <p class="small" id="lbNote" style="display:none"></p>
+        <div class="board"><h3>Today's top runners</h3><ol id="eBoard"></ol></div>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <button class="btn" id="next">Next player</button>
+    <p class="small" id="countdown"></p>
+  </div>
+</div>
+
+<script>
+{
+/* ======================================================================
+   CONFIG: change the offer text, the WhatsApp line or the timings here.
+   ====================================================================== */
+const CONFIG = {
+  // Gold coins collected over all runs -> discount. Edit the numbers freely.
+  // A player gets the highest tier whose "coins" they reached.
+  tiers: [
+    {coins: 0,   off: 5},
+    {coins: 40,  off: 10},
+    {coins: 100, off: 15},
+    {coins: 180, off: 20}
+  ],
+  packs: [                                   // shown with the discounted price
+    {name: "Classic Thekua 250g", price: 349, img: "/img/pack-250.webp"},
+    {name: "Classic Thekua 500g", price: 649, img: "/img/pack-500.webp"}
+  ],
+  offer: "Show this screen at the Saattviq stall to claim your discount",
+  whatsappNumber: "919354976473",           // set to "" to hide the WhatsApp line
+  whatsappText: "Order Saattviq Thekua on WhatsApp: +91 93549 76473",
+  runSeconds: 45,                            // length of a full run
+  tries: 3,                                  // runs per player
+  endScreenResetSeconds: 60,                 // idle time before the start screen returns
+  leaderboardMinCoins: 40,                   // coins needed to enter a name on the leaderboard
+  leaderboardShow: 6,                        // how many names the board lists
+  lampCoins: 10,                             // a magic lamp is worth this many coins
+  finishBonusCoins: 10                       // bonus coins for surviving the whole run
+};
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const BASE = 540; let WB = 540, H = 540, W = 960, scale = 1, dpr = 1, yo = 0;
+
+function resize(){
+  dpr = Math.min(window.devicePixelRatio||1, 2);
+  cv.width = innerWidth*dpr; cv.height = innerHeight*dpr;
+  // keep at least ~780 world units across, so portrait still shows enough runway
+  scale = Math.min(cv.height/BASE, cv.width/780);
+  W = cv.width/scale; H = cv.height/scale; yo = (H - BASE)*.55; WB = H - yo;
+}
+addEventListener('resize', resize); resize();
+
+/* ---------- sound (tiny synth, starts on first tap) ---------- */
+let ac = null;
+function beep(f1, f2, dur, type='triangle', vol=.12){
+  if(!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f1,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t+dur);
+}
+function unlockAudio(){ try{ if(!ac) ac = new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
+
+/* ---------- state ---------- */
+let mode = 'attract', runCoins = 0, coinRuns = [];     // attract | play | between | end
+let tryNo = 0, runScores = [], endTimer = 0, betweenLock = 0;
+let segs, coins, blades, spikes, lamps, parts, cam, speed, t, runScore, dist, coinCount, p, lastLampX, flash, floats;
+
+function newWorld(){
+  segs = []; coins = []; blades = []; spikes = []; lamps = []; parts = []; floats = [];
+  cam = 0; speed = 330; runCoins = 0; t = 0; runScore = 0; dist = 0; coinCount = 0; flash = 0;
+  p = {x: 0, y: 400, vy: 0, onGround: true, jumps: 0, dead: false, deadT: 0, run: 0};
+  let x = -200;
+  segs.push({x, w: 1100, y: 420, safe: true}); x += 1100;
+  lastLampX = 600;
+  while(x < 3000) x = addSeg(x);
+}
+
+function rnd(a,b){ return a + Math.random()*(b-a); }
+
+function addSeg(x){
+  const last = segs[segs.length-1];
+  const diff = Math.min(1, t/CONFIG.runSeconds);
+  const gap = rnd(80, 120 + 70*diff);
+  const nx = x + gap;
+  let y = last.y + rnd(-45, 45); y = Math.max(340, Math.min(450, y));
+  const w = rnd(420, 760);
+  const s = {x: nx, w, y};
+  segs.push(s);
+  // coins arc over the gap
+  for(let i=0;i<4;i++){
+    const fx = x - 10 + (gap+20)*(i/3);
+    coins.push({x: fx, y: Math.min(last.y,y) - 70 - Math.sin(i/3*Math.PI)*60, got: false});
+  }
+  // obstacle on this roof
+  const r = Math.random();
+  const ox = nx + rnd(160, w-140);
+  if(r < .42) spikes.push({x: ox, y, w: 44 + (diff>.5 && Math.random()<.5 ? 34 : 0)});
+  else if(r < .8) blades.push({x: ox, y, ph: rnd(0, 6.28), sp: 2.1 + diff*.8});
+  // coins along roof
+  if(Math.random() < .7){
+    const cx = nx + 40; const n = 3 + (Math.random()*3|0);
+    for(let i=0;i<n;i++){ const xx = cx + i*38; if(Math.abs(xx-ox) > 50) coins.push({x: xx, y: y-34, got:false}); }
+  }
+  // magic lamp, high up, needs a double jump
+  if(nx - lastLampX > 2600){
+    lastLampX = nx;
+    lamps.push({x: nx + w*.5 + 60, y: y - 205, got: false});
+  }
+  return nx + w;
+}
+
+/* ---------- input ---------- */
+function jump(){
+  if(mode !== 'play' || p.dead) return;
+  if(p.onGround){ p.vy = -830; p.onGround = false; p.jumps = 1; beep(380, 760, .14); dust(); }
+  else if(p.jumps < 2){ p.vy = -720; p.jumps = 2; beep(520, 1040, .14); sparkle(p.x, p.y-30, '#f2cf74', 8); }
+}
+cv.addEventListener('pointerdown', e => { e.preventDefault(); unlockAudio(); jump(); });
+document.addEventListener('touchmove', e => e.preventDefault(), {passive:false});
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('keydown', e => { if(e.code==='Space'||e.code==='ArrowUp'){ e.preventDefault(); if(mode==='play') jump(); } });
+
+function show(id){ ['start','between','end'].forEach(o => $(o).classList.toggle('on', o===id)); $('hud').style.display = (mode==='play') ? 'flex' : 'none'; }
+
+$('play').addEventListener('click', () => { unlockAudio(); tryNo = 0; runScores = []; coinRuns = []; startRun(); });
+$('again').addEventListener('click', () => { if(performance.now() < betweenLock) return; startRun(); });
+$('next').addEventListener('click', () => toStart());
+
+function startRun(){
+  tryNo++; newWorld(); mode = 'play'; show(null); drawLives(); $('coins').textContent = coinRuns.reduce((a,b)=>a+b,0);
+}
+function drawLives(){
+  let h = ''; for(let i=1;i<=CONFIG.tries;i++) h += `<div class="dot${i<tryNo?' used':''}"></div>`;
+  $('lives').innerHTML = h;
+}
+function toStart(){ if(document.activeElement) document.activeElement.blur(); mode = 'attract'; newWorld(); renderBoards(); show('start'); }
+
+function total(){ return coinRuns.reduce((a,b)=>a+b,0); }
+function tierFor(c){ let t = CONFIG.tiers[0]; for(const x of CONFIG.tiers) if(c >= x.coins) t = x; return t; }
+function nextTier(c){ return CONFIG.tiers.find(x => x.coins > c); }
+function tiersHTML(c){ return CONFIG.tiers.map(x => `<span class="${c!=null && c>=x.coins?'hit':''}">${x.coins}+ coins · ${x.off}% off</span>`).join(''); }
+$('sTiers').innerHTML = tiersHTML(null);
+
+/* ---------- leaderboard (kept on this device) ---------- */
+const LB_KEY = 'saattviq-palace-runner-board';
+let board = [], myEntry = null, lastTc = 0, clearArm = 0;
+try{ board = JSON.parse(localStorage.getItem(LB_KEY) || '[]'); if(!Array.isArray(board)) board = []; }catch(e){ board = []; }
+function saveBoard(){ try{ localStorage.setItem(LB_KEY, JSON.stringify(board)); }catch(e){} }
+function renderBoard(el){
+  el.textContent = '';
+  const top = board.slice().sort((a,b) => b.coins - a.coins || a.ts - b.ts).slice(0, CONFIG.leaderboardShow);
+  if(!top.length){ const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'No names yet. Be the first!'; el.appendChild(li); return; }
+  top.forEach((r, i) => {
+    const li = document.createElement('li'); if(r === myEntry) li.className = 'me';
+    const a = document.createElement('span'); a.textContent = `${i+1}. ${r.name}`;
+    const b = document.createElement('span'); b.textContent = `${r.coins} coins · ${r.off}%`;
+    li.append(a, b); el.appendChild(li);
+  });
+}
+function renderBoards(){ renderBoard($('sBoard')); renderBoard($('eBoard')); }
+$('lbForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('lbName').value.replace(/\s+/g, ' ').trim().slice(0, 14);
+  if(!name){ $('lbName').focus(); return; }
+  myEntry = {name, coins: lastTc, off: tierFor(lastTc).off, ts: Date.now()};
+  board.push(myEntry); board.sort((a,b) => b.coins - a.coins || a.ts - b.ts); board = board.slice(0, 100); saveBoard();
+  $('lbName').blur(); $('lbForm').style.display = 'none';
+  const rank = board.indexOf(myEntry) + 1;
+  $('lbNote').style.display = ''; $('lbNote').textContent = `Saved, ${name}! You are number ${rank} today.`;
+  renderBoards(); endTimer = CONFIG.endScreenResetSeconds;
+});
+$('lbName').addEventListener('input', () => { endTimer = CONFIG.endScreenResetSeconds; });
+$('clearLb').addEventListener('click', () => {
+  const now = performance.now();
+  if(now - clearArm < 3000){ board = []; saveBoard(); renderBoards(); $('clearLb').textContent = 'Leaderboard cleared'; clearArm = 0; setTimeout(() => $('clearLb').textContent = 'Clear leaderboard', 2000); }
+  else { clearArm = now; $('clearLb').textContent = 'Tap again to clear all names'; setTimeout(() => { if(clearArm === now) $('clearLb').textContent = 'Clear leaderboard'; }, 3000); }
+});
+renderBoards();
+
+function endRun(complete){
+  if(complete) runCoins += CONFIG.finishBonusCoins;
+  runScores.push(Math.round(runScore)); coinRuns.push(runCoins);
+  if(tryNo >= CONFIG.tries){ showEnd(); return; }
+  mode = 'between';
+  const left = CONFIG.tries - tryNo, tc = total(), nt = nextTier(tc);
+  $('bTitle').textContent = complete ? `You made it! +${CONFIG.finishBonusCoins} bonus coins` : (p.fell ? 'A long fall!' : 'Ouch, a trap!');
+  $('bMsg').textContent = `${runCoins} coins this run`;
+  $('bScore').textContent = `${tc} coins`;
+  $('bNext').textContent = (nt ? `${nt.coins - tc} more coins for ${nt.off}% off · ` : `Top discount unlocked · `) + `${left} ${left===1?'run':'runs'} left`;
+  betweenLock = performance.now() + 900;
+  show('between');
+}
+function showEnd(){
+  mode = 'end';
+  const tc = total(), tier = tierFor(tc);
+  $('eCoins').textContent = `You collected ${tc} gold coins`;
+  $('eDisc').textContent = `${tier.off}% off`;
+  $('eTiers').innerHTML = tiersHTML(tc);
+  $('packs').innerHTML = CONFIG.packs.map(k => `<div class="pack"><img src="${k.img}" alt=""><div><b>${k.name}</b><s>Rs ${k.price}</s> <strong>Rs ${Math.round(k.price*(100-tier.off)/100)}</strong></div></div>`).join('');
+  $('offer').textContent = CONFIG.offer;
+  const wa = $('wa');
+  if(CONFIG.whatsappNumber){ wa.style.display=''; wa.textContent = CONFIG.whatsappText; wa.href = 'https://wa.me/'+CONFIG.whatsappNumber+'?text='+encodeURIComponent('Hi Saattviq! I collected '+tc+' gold coins in Palace Runner and won '+tier.off+'% off. I would like to order Thekua.'); }
+  else wa.style.display = 'none';
+  lastTc = tc; myEntry = null;
+  const ok = tc >= CONFIG.leaderboardMinCoins;
+  $('lbForm').style.display = ok ? '' : 'none'; $('lbName').value = '';
+  $('lbNote').style.display = ok ? 'none' : '';
+  if(!ok) $('lbNote').textContent = `Collect ${CONFIG.leaderboardMinCoins} coins to put your name on the leaderboard.`;
+  renderBoards();
+  endTimer = CONFIG.endScreenResetSeconds; $('countdown').textContent = '';
+  show('end'); beep(520, 1300, .5, 'sine', .15);
+}
+['pointerdown','touchstart'].forEach(ev => $('end').addEventListener(ev, () => { endTimer = CONFIG.endScreenResetSeconds; }, {passive:true}));
+
+/* ---------- particles ---------- */
+function sparkle(x,y,c,n){ for(let i=0;i<n;i++) parts.push({x,y,vx:rnd(-160,160),vy:rnd(-220,40),life:rnd(.4,.8),c}); }
+function dust(){ for(let i=0;i<6;i++) parts.push({x:p.x-8,y:p.y,vx:rnd(-120,-20),vy:rnd(-80,-10),life:.4,c:'#e8d9b5'}); }
+
+/* ---------- update ---------- */
+function segAt(x){ for(const s of segs) if(x >= s.x && x <= s.x+s.w) return s; return null; }
+function hitBox(){ return {l: p.x-12, r: p.x+12, t: p.y-70, b: p.y-4}; }
+
+function update(dt){
+  t += dt;
+  const diff = Math.min(1, t/CONFIG.runSeconds);
+  speed = 330 + 200*diff;
+  const auto = mode === 'attract';
+
+  if(!p.dead){
+    const dx = speed*dt; cam += dx; p.x = cam + W*.25; dist += dx; p.run += dt*speed/40;
+    if(mode==='play') runScore += dx/12;
+    // autopilot for the attract screen
+    if(auto){
+      const ahead = segAt(p.x+70);
+      const sp = spikes.find(s => s.x - p.x > 40 && s.x - p.x < 75);
+      const bl = blades.find(b => b.x - p.x > 30 && b.x - p.x < 70);
+      if(p.onGround && (!ahead || sp || bl)){ p.vy = -830; p.onGround = false; p.jumps = 1; }
+      if(!p.onGround && p.jumps===1 && p.vy > 0 && !segAt(p.x+60)){ p.vy = -720; p.jumps = 2; }
+    }
+    const prevY = p.y;
+    p.vy += 2300*dt; p.y += p.vy*dt;
+    const s = segAt(p.x);
+    p.onGround = false;
+    if(s){
+      if(prevY <= s.y + 2 && p.y >= s.y){ p.y = s.y; p.vy = 0; p.onGround = true; p.jumps = 0; }
+      else if(prevY > s.y + 16 && p.y > s.y + 16 && !auto){ die(false); }
+    }
+    if(p.y > WB + 60){ if(auto){ p.y = 300; p.vy = 0; } else die(true); }
+
+    const hb = hitBox();
+    for(const c of coins) if(!c.got && Math.abs(c.x-p.x) < 26 && c.y > hb.t-14 && c.y < hb.b+14){
+      c.got = true; if(!auto){ runScore += 10; coinCount++; runCoins++; beep(990, 1480, .12, 'square', .06); floats.push({x:c.x,y:c.y,txt:'+1',life:.8}); } sparkle(c.x,c.y,'#f2cf74',6);
+    }
+    for(const l of lamps) if(!l.got && Math.abs(l.x-p.x) < 34 && l.y > hb.t-26 && l.y < hb.b+26){
+      l.got = true; if(!auto){ runScore += 50; runCoins += CONFIG.lampCoins; flash = .35; beep(660, 1760, .4, 'sine', .15); floats.push({x:l.x,y:l.y,txt:'Magic lamp! +'+CONFIG.lampCoins+' coins',life:1.2}); } sparkle(l.x,l.y,'#fff3c4',22);
+    }
+    if(!auto){
+      for(const sp of spikes) if(hb.r > sp.x+6 && hb.l < sp.x+sp.w-6 && hb.b > sp.y-18) die(false);
+      for(const b of blades){ const e = bladeEnd(b); if(e.x > hb.l-18 && e.x < hb.r+18 && e.y > hb.t-18 && e.y < hb.b+18) die(false); }
+    }
+    if(mode==='play' && t >= CONFIG.runSeconds){ p.dead = true; p.deadT = 0; p.win = true; beep(523,1046,.35,'sine',.14); }
+  } else {
+    p.deadT += dt;
+    if(!p.win){ p.vy += 2300*dt; p.y += p.vy*dt; }
+    if(p.deadT > 1.1 && mode==='play') endRun(!!p.win);
+  }
+
+  // extend world, drop old bits
+  const lastS = segs[segs.length-1];
+  if(lastS.x + lastS.w < cam + W + 1400) addSeg(lastS.x + lastS.w);
+  const cut = cam - 400;
+  segs = segs.filter(s => s.x + s.w > cut); coins = coins.filter(c => c.x > cut);
+  spikes = spikes.filter(s => s.x > cut); blades = blades.filter(b => b.x > cut); lamps = lamps.filter(l => l.x > cut);
+  parts.forEach(q => { q.x += q.vx*dt; q.y += q.vy*dt; q.vy += 500*dt; q.life -= dt; }); parts = parts.filter(q => q.life > 0);
+  floats.forEach(f => { f.y -= 50*dt; f.life -= dt; }); floats = floats.filter(f => f.life > 0);
+  if(flash > 0) flash -= dt;
+
+  if(mode==='play'){
+    $('coins').textContent = coinRuns.reduce((a,b)=>a+b,0) + runCoins;
+    $('time').textContent = Math.max(0, Math.ceil(CONFIG.runSeconds - t)) + 's';
+  }
+}
+function die(fell){
+  if(p.dead) return;
+  p.dead = true; p.deadT = 0; p.fell = fell; p.vy = fell ? 0 : -500;
+  beep(300, 60, .45, 'sawtooth', .12); sparkle(p.x, p.y-30, '#fbf5e6', 14);
+}
+function bladeEnd(b){ const a = Math.sin(t*b.sp + b.ph)*1.05; const L = 150, ax = b.x, ay = b.y - 205; return {x: ax + Math.sin(a)*L, y: ay + Math.cos(a)*L, a, ax, ay}; }
+
+/* ---------- drawing ---------- */
+const stars = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random()*.5, r: Math.random()*1.6+.3}));
+function shikhara(sx, base, h, w){
+  // curved North-Indian temple spire: tapering beehive tower, amalaka disc, kalash and flag
+  const top = base - h;
+  ctx.beginPath(); ctx.moveTo(sx - w/2, base);
+  ctx.bezierCurveTo(sx - w/2, base - h*.55, sx - w*.18, top + h*.12, sx - w*.12, top + 6);
+  ctx.lineTo(sx + w*.12, top + 6);
+  ctx.bezierCurveTo(sx + w*.18, top + h*.12, sx + w/2, base - h*.55, sx + w/2, base);
+  ctx.fill();
+  ctx.beginPath(); ctx.ellipse(sx, top + 2, w*.2, 6, 0, 0, 7); ctx.fill();         // amalaka
+  ctx.beginPath(); ctx.ellipse(sx, top - 8, 5, 6, 0, 0, 7); ctx.fill();            // kalash
+  ctx.fillRect(sx - 1, top - 34, 2, 26);                                          // pole
+  ctx.beginPath(); ctx.moveTo(sx + 1, top - 34); ctx.lineTo(sx + 18, top - 29 + Math.sin(t*4 + sx)*2); ctx.lineTo(sx + 1, top - 24); ctx.fill(); // flag
+}
+function gopuram(sx, base, h, w){
+  // stepped South-Indian gateway tower
+  const tiers = 5, th = h / (tiers + .6);
+  for(let i = 0; i < tiers; i++){
+    const w0 = w * (1 - i*.15), w1 = w * (1 - (i+1)*.15), y0 = base - i*th, y1 = y0 - th;
+    ctx.beginPath(); ctx.moveTo(sx - w0/2, y0); ctx.lineTo(sx - w1/2 - 3, y1 + 4); ctx.lineTo(sx - w1/2 - 3, y1); ctx.lineTo(sx + w1/2 + 3, y1); ctx.lineTo(sx + w1/2 + 3, y1 + 4); ctx.lineTo(sx + w0/2, y0); ctx.fill();
+  }
+  const top = base - tiers*th;
+  ctx.beginPath(); ctx.moveTo(sx - w*.2, top); ctx.quadraticCurveTo(sx, top - th*1.2, sx + w*.2, top); ctx.fill();
+  for(const k of [-.12, 0, .12]){ ctx.beginPath(); ctx.ellipse(sx + k*w, top - th*.5 - (k?0:6), 3, 5, 0, 0, 7); ctx.fill(); }
+}
+function farCity(off, base, h, col, seed){
+  ctx.fillStyle = col;
+  const step = 170, start = Math.floor(off/step) - 1;
+  ctx.fillRect(-10, base - 30, W + 20, H);
+  for(let i = start; i < start + W/step + 3; i++){
+    const sx = i*step - off + 85; const k = Math.abs(Math.sin(i*12.9898 + seed)*43758.5453) % 1;
+    const hh = h*(.55 + k*.45);
+    if(k > .5){ shikhara(sx, base - 28, hh, 70 + k*30); shikhara(sx - 52, base - 28, hh*.55, 44); shikhara(sx + 52, base - 28, hh*.55, 44); }
+    else if(k > .2) gopuram(sx, base - 28, hh*.9, 90);
+    else { ctx.beginPath(); ctx.moveTo(sx - 40, base - 28); ctx.lineTo(sx - 40, base - 60); ctx.quadraticCurveTo(sx, base - 100, sx + 40, base - 60); ctx.lineTo(sx + 40, base - 28); ctx.fill(); ctx.fillRect(sx - 1, base - 112, 2, 16); } // small mandapa
+  }
+}
+function drawSky(){
+  const g = ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0b2a1e'); g.addColorStop(.45,'#1f5a3f'); g.addColorStop(.75,'#c99a2e'); g.addColorStop(1,'#f2cf74');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = '#fbf5e6';
+  for(const s of stars){ ctx.globalAlpha = .4 + .4*Math.sin(t*2 + s.x*30); ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // setting sun
+  const sx = W*.72, sy = yo + BASE*.62;
+  const sg = ctx.createRadialGradient(sx,sy,10,sx,sy,170); sg.addColorStop(0,'#fff3c4'); sg.addColorStop(.25,'#f6d98aaa'); sg.addColorStop(1,'#f2cf7400');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx,sy,170,0,7); ctx.fill();
+  ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(sx,sy,46,0,7); ctx.fill();
+  farCity(cam*.12, yo+430, 150, '#2b6a4c99', 1);
+  farCity(cam*.3, yo+470, 140, '#164532', 7);
+}
+function drawBanner(s, x){
+  // hanging Saattviq banners on the palace walls
+  ctx.font = '700 15px "Cinzel Decorative", Georgia, serif'; ctx.textAlign = 'center';
+  for(let bx = x + 120; bx < x + s.w - 80; bx += 240){
+    const by = s.y + 16, sw = Math.sin(t*2 + bx*.01)*2;
+    ctx.fillStyle = '#123d2c'; ctx.beginPath(); ctx.moveTo(bx-16, by); ctx.lineTo(bx+16, by); ctx.lineTo(bx+16+sw, by+118); ctx.lineTo(bx+sw, by+104); ctx.lineTo(bx-16+sw, by+118); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#f2cf74'; ctx.save(); ctx.translate(bx + sw/2, by + 56); ctx.rotate(Math.PI/2); ctx.fillText('SAATTVIQ', 0, 5); ctx.restore();
+    ctx.beginPath(); ctx.arc(bx + sw/2, by + 12, 4, 0, 7); ctx.fill();
+  }
+}
+function drawSeg(s){
+  const x = s.x - cam, y = s.y, w = s.w;
+  // wall
+  ctx.fillStyle = '#e9dcbc'; ctx.fillRect(x, y, w, WB - y + 10);
+  ctx.fillStyle = '#d6c49a';
+  for(let yy = y + 34; yy < WB; yy += 30){ for(let xx = x + ((yy/30|0)%2)*30; xx < x+w; xx += 60) ctx.fillRect(xx, yy, 2, 30); ctx.fillRect(x, yy, w, 2); }
+  // arched windows
+  for(let ax = x + 40; ax < x + w - 60; ax += 120){ if(((ax - x - 40)/120) % 2 === 1) continue;
+    ctx.fillStyle = '#123d2c'; ctx.beginPath(); ctx.moveTo(ax, y+130); ctx.lineTo(ax, y+70); ctx.arc(ax+22, y+70, 22, Math.PI, 0); ctx.lineTo(ax+44, y+130); ctx.fill();
+    ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#c99a2e'; ctx.beginPath(); ctx.ellipse(ax+22, y+42, 5, 6, 0, 0, 7); ctx.fill();          // kalash on the niche
+    const sw = Math.sin(t*3 + ax*.05)*.25; ctx.save(); ctx.translate(ax+22, y+52); ctx.rotate(sw);              // swinging temple bell
+    ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(0,22); ctx.stroke();
+    ctx.fillStyle = '#f2cf74'; ctx.beginPath(); ctx.moveTo(-7, 34); ctx.quadraticCurveTo(-7, 22, 0, 21); ctx.quadraticCurveTo(7, 22, 7, 34); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.fillStyle = '#f2cf7455'; ctx.beginPath(); ctx.arc(ax+22, y+112, 5, 0, 7); ctx.fill();                  // diya glow
+  }
+  // gold trim + crenellations
+  ctx.fillStyle = '#c99a2e'; ctx.fillRect(x-4, y, w+8, 10);
+  ctx.fillStyle = '#8a6416'; ctx.fillRect(x-4, y+10, w+8, 3);
+  ctx.fillStyle = '#fbf5e6';
+  for(let cx = x + 6; cx < x + w - 10; cx += 46){ ctx.beginPath(); ctx.moveTo(cx, y+13); ctx.lineTo(cx+14, y+24); ctx.lineTo(cx+28, y+13); ctx.fill(); }
+  drawBanner(s, x);
+  ctx.strokeStyle = '#123d2c'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, WB-y+10);
+}
+function drawSpike(sp){
+  const x = sp.x - cam, n = Math.round(sp.w/22);
+  ctx.fillStyle = '#5b5f63'; ctx.strokeStyle = '#2a2d30'; ctx.lineWidth = 2;
+  for(let i=0;i<n;i++){ const bx = x + i*(sp.w/n); ctx.beginPath(); ctx.moveTo(bx, sp.y); ctx.lineTo(bx + sp.w/n/2, sp.y-26); ctx.lineTo(bx + sp.w/n, sp.y); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = '#d8dde0'; for(let i=0;i<n;i++){ const bx = x + i*(sp.w/n) + sp.w/n/2; ctx.fillRect(bx-1, sp.y-24, 2, 8); }
+}
+function drawBlade(b){
+  const e = bladeEnd(b), ax = e.ax - cam, ex = e.x - cam;
+  // arch that holds it
+  ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(ax-70, b.y); ctx.lineTo(ax-70, e.ay); ctx.stroke(); ctx.beginPath(); ctx.moveTo(ax+70, b.y); ctx.lineTo(ax+70, e.ay); ctx.stroke();
+  ctx.fillStyle = '#c99a2e'; ctx.fillRect(ax-84, e.ay-10, 168, 12); ctx.fillRect(ax-74, e.ay-20, 148, 6);
+  for(const k of [-70, 0, 70]){ ctx.beginPath(); ctx.ellipse(ax+k, e.ay-28, 6, 8, 0, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = '#2a2d30'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, e.ay); ctx.lineTo(ex, e.y); ctx.stroke();
+  ctx.save(); ctx.translate(ex, e.y); ctx.rotate(-e.a);
+  ctx.fillStyle = '#cfd6da'; ctx.strokeStyle = '#2a2d30'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-30, -6); ctx.quadraticCurveTo(0, 34, 30, -6); ctx.lineTo(0, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#c99a2e'; ctx.beginPath(); ctx.arc(0, -8, 6, 0, 7); ctx.fill();
+  ctx.restore();
+}
+function drawCoin(c){
+  if(c.got) return;
+  const x = c.x - cam, w = Math.abs(Math.cos(t*4 + c.x*.01))*11 + 2;
+  ctx.fillStyle = '#f2cf74'; ctx.strokeStyle = '#8a6416'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(x, c.y, w, 12, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff3c4'; ctx.fillRect(x - w*.3, c.y-6, Math.max(1,w*.25), 12);
+}
+function drawLamp(l){
+  if(l.got) return;
+  const x = l.x - cam, y = l.y + Math.sin(t*3)*6;
+  const g = ctx.createRadialGradient(x,y,4,x,y,48); g.addColorStop(0,'#fff3c4cc'); g.addColorStop(1,'#fff3c400');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x,y,48,0,7); ctx.fill();
+  ctx.fillStyle = '#e0ae3a'; ctx.strokeStyle = '#6b4a0e'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(x-22, y); ctx.quadraticCurveTo(x-20, y+14, x, y+14); ctx.quadraticCurveTo(x+16, y+14, x+20, y+2); ctx.lineTo(x+34, y-8); ctx.lineTo(x+22, y-2); ctx.quadraticCurveTo(x+8, y-6, x-22, y); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(x-2, y-4, 10, 5, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x-26, y+5, 6, -1.2, 1.8); ctx.stroke();
+  ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.ellipse(x+36, y-14 + Math.sin(t*14)*1.5, 3, 6, 0, 0, 7); ctx.fill();
+}
+function drawPrince(){
+  const x = p.x - cam, y = p.y;
+  ctx.save(); ctx.translate(x, y);
+  if(p.dead && !p.win) ctx.rotate(Math.min(p.deadT*6, 1.6));
+  const run = p.onGround ? Math.sin(p.run) : 0, air = !p.onGround;
+  const bob = p.onGround ? Math.abs(Math.cos(p.run))*-2 : 0;
+  ctx.translate(0, bob);
+  if(p.onGround){ ctx.fillStyle = '#0003'; ctx.beginPath(); ctx.ellipse(0, 1 - bob, 18, 4, 0, 0, 7); ctx.fill(); }
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const SKIN = '#c68a5c', SKIN2 = '#a8714a';
+  // cape flowing behind
+  ctx.fillStyle = '#0d3022'; ctx.beginPath(); ctx.moveTo(-6, -58); ctx.quadraticCurveTo(-30, -40 + Math.sin(t*10)*4, -34 + Math.sin(t*9)*3, -18); ctx.lineTo(-10, -26); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 1.5; ctx.stroke();
+  // legs: ivory dhoti trousers, gold mojari
+  const legs = [[air ? .55 : -run*.95, '#ddd0b0'], [air ? -1.0 : run*.95, '#fbf5e6']];
+  for(const [a, c] of legs){
+    ctx.save(); ctx.translate(0, -26); ctx.rotate(a);
+    ctx.strokeStyle = c; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 12); ctx.stroke();
+    ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(air ? -3 : Math.max(0, -a)*6, 22); ctx.stroke();
+    ctx.fillStyle = '#c99a2e'; ctx.beginPath(); ctx.moveTo(-4, 21); ctx.lineTo(9, 22); ctx.quadraticCurveTo(15, 20, 13, 16); ctx.lineTo(-4, 17); ctx.fill();
+    ctx.restore();
+  }
+  // back arm
+  const armF = air ? -1.5 : -run*.85, armB = air ? .9 : run*.85;
+  const arm = (a, near) => {
+    ctx.save(); ctx.translate(near ? 4 : -4, -57); ctx.rotate(a);
+    ctx.fillStyle = near ? SKIN : SKIN2; ctx.beginPath(); ctx.arc(0, 1, 5, 0, 7); ctx.fill();   // shoulder
+    ctx.strokeStyle = near ? SKIN : SKIN2; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 11); ctx.lineTo(4, 20); ctx.stroke();
+    ctx.strokeStyle = '#f2cf74'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-4, 6); ctx.lineTo(4, 6); ctx.stroke();  // armlet
+    ctx.beginPath(); ctx.moveTo(-3, 18); ctx.lineTo(5, 18); ctx.stroke();                                          // kada
+    ctx.restore();
+  };
+  arm(armB, false);
+  // V-shaped athletic torso: open bottle-green angarkha vest over bare chest
+  ctx.fillStyle = SKIN; ctx.beginPath(); ctx.moveTo(-9, -62); ctx.quadraticCurveTo(2, -64, 13, -62); ctx.quadraticCurveTo(15, -50, 7, -30); ctx.lineTo(-5, -30); ctx.quadraticCurveTo(-12, -48, -9, -62); ctx.fill();
+  ctx.strokeStyle = SKIN2; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(1, -54); ctx.quadraticCurveTo(7, -50, 12, -54); ctx.moveTo(4, -46); ctx.lineTo(4, -34); ctx.moveTo(1, -42); ctx.lineTo(8, -42); ctx.moveTo(1.5, -37); ctx.lineTo(7.5, -37); ctx.stroke(); // chest + abs
+  ctx.fillStyle = '#123d2c';
+  ctx.beginPath(); ctx.moveTo(-11, -63); ctx.lineTo(-1, -62); ctx.lineTo(-2, -30); ctx.lineTo(-6, -30); ctx.quadraticCurveTo(-13, -48, -11, -63); ctx.fill();
+  ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-1, -62); ctx.lineTo(-2, -30); ctx.stroke();
+  ctx.fillStyle = '#c99a2e'; ctx.fillRect(-9, -32, 20, 6);  // gold kamarbandh
+  ctx.fillStyle = '#f2cf74'; ctx.beginPath(); ctx.arc(1, -29, 2.5, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#f2cf74'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(2, -60, 6, .3, 2.8); ctx.stroke(); // necklace
+  // neck + head
+  ctx.fillStyle = SKIN; ctx.fillRect(-1, -66, 6, 7);
+  ctx.beginPath(); ctx.ellipse(3, -73, 8.5, 9, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-4, -72); ctx.quadraticCurveTo(-3, -64, 4, -63.5); ctx.quadraticCurveTo(10.5, -64, 11.2, -70); ctx.lineTo(11, -75); ctx.fill(); // strong jaw
+  ctx.beginPath(); ctx.ellipse(12, -71, 1.6, 2.4, 0, 0, 7); ctx.fill();   // nose
+  ctx.fillStyle = '#1d140d';
+  ctx.beginPath(); ctx.moveTo(-6, -79); ctx.quadraticCurveTo(-9, -70, -4, -65); ctx.lineTo(-2, -72); ctx.lineTo(1, -76); ctx.fill(); // hair + sideburn
+  ctx.fillStyle = '#fbf5e6'; ctx.beginPath(); ctx.ellipse(7.2, -73.5, 2.2, 1.6, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#1d140d';
+  ctx.fillRect(4, -76, 5, 1.4);                                  // brow
+  ctx.beginPath(); ctx.ellipse(7, -73.5, 1.3, 1.5, 0, 0, 7); ctx.fill(); // eye
+  ctx.beginPath(); ctx.moveTo(4, -68.5); ctx.quadraticCurveTo(8, -70, 11.5, -68); ctx.quadraticCurveTo(8, -68.8, 4, -68.5); ctx.fill(); // moustache
+  ctx.strokeStyle = '#8a4a3a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(6.5, -66.3); ctx.quadraticCurveTo(8.5, -65.2, 10, -66.5); ctx.stroke(); // smile
+  ctx.fillStyle = '#f2cf74'; ctx.beginPath(); ctx.arc(-2, -70, 1.5, 0, 7); ctx.fill(); // earring
+  // safa turban with jewel and plume
+  ctx.fillStyle = '#fbf5e6'; ctx.strokeStyle = '#c99a2e'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-8, -76); ctx.quadraticCurveTo(-9, -90, 3, -91); ctx.quadraticCurveTo(14, -90, 13, -77); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-7, -81); ctx.quadraticCurveTo(3, -76, 13, -82); ctx.moveTo(-6, -86); ctx.quadraticCurveTo(3, -81, 12, -87); ctx.stroke();
+  ctx.fillStyle = '#123d2c'; ctx.beginPath(); ctx.arc(8, -84, 3, 0, 7); ctx.fill(); ctx.strokeStyle = '#f2cf74'; ctx.stroke();
+  ctx.strokeStyle = '#f2cf74'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(8, -87); ctx.quadraticCurveTo(4, -100, -4, -99); ctx.stroke();
+  ctx.strokeStyle = '#fbf5e6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-8, -82); ctx.quadraticCurveTo(-20, -80 + Math.sin(t*12)*3, -28, -72 + Math.sin(t*12+1)*4); ctx.stroke();
+  arm(armF, true);
+  ctx.restore();
+}
+function draw(){
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  drawSky();
+  ctx.translate(0, yo);
+  for(const s of segs) if(s.x - cam < W + 50 && s.x + s.w - cam > -50) drawSeg(s);
+  for(const b of blades) drawBlade(b);
+  for(const sp of spikes) drawSpike(sp);
+  for(const c of coins) drawCoin(c);
+  for(const l of lamps) drawLamp(l);
+  drawPrince();
+  for(const q of parts){ ctx.globalAlpha = Math.max(0, q.life*1.5); ctx.fillStyle = q.c; ctx.fillRect(q.x - cam - 2, q.y - 2, 4, 4); }
+  ctx.globalAlpha = 1;
+  ctx.font = '700 26px "Cormorant Garamond", Georgia, serif'; ctx.textAlign = 'center';
+  for(const f of floats){ ctx.globalAlpha = Math.min(1, f.life*2); ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#0b2a1e'; ctx.lineWidth = 4; ctx.strokeText(f.txt, f.x - cam, f.y); ctx.fillText(f.txt, f.x - cam, f.y); }
+  ctx.globalAlpha = 1;
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  if(flash > 0){ ctx.fillStyle = `rgba(255,243,196,${flash})`; ctx.fillRect(0,0,W,H); }
+  if(mode==='play' && t < 1.6){
+    ctx.globalAlpha = Math.min(1, (1.6-t)*2); ctx.font = '700 44px "Cinzel Decorative", Georgia, serif';
+    ctx.fillStyle = '#fff3c4'; ctx.strokeStyle = '#0b2a1e'; ctx.lineWidth = 6;
+    const msg = `Run ${tryNo} of ${CONFIG.tries}`; ctx.strokeText(msg, W/2, yo + BASE*.3); ctx.fillText(msg, W/2, yo + BASE*.3); ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- loop ---------- */
+let last = performance.now(), secAcc = 0;
+function frame(now){
+  const dt = Math.min(.033, (now - last)/1000); last = now;
+  if(mode === 'play' || mode === 'attract') update(dt);
+  else { t += dt; parts.forEach(q => q.life -= dt); }
+  if(mode === 'end'){
+    secAcc += dt;
+    if(secAcc >= 1){ secAcc = 0; endTimer--; $('countdown').textContent = `Back to the start screen in ${Math.max(0,endTimer)}s`; if(endTimer <= 0) toStart(); }
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+newWorld();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
