@@ -125,7 +125,7 @@ p{margin:0}
 .prod .fl{animation:float 7s ease-in-out infinite}
 .prod img{width:100%;filter:drop-shadow(0 50px 40px rgba(70,42,12,.28))}
 .prod .glow{position:absolute;inset:-14% 6% -6%;background:radial-gradient(closest-side,rgba(220,188,110,.38),transparent);z-index:-1}
-.hmark{position:absolute;right:-8vw;top:50%;width:min(64vw,860px);aspect-ratio:1;translate:0 -50%;opacity:.1;pointer-events:none}
+.hmark{position:absolute;right:-8vw;top:50%;width:min(64vw,860px);aspect-ratio:1;translate:0 -50%;opacity:.055;pointer-events:none}
 .hmark img{position:absolute;inset:0;width:100%;height:100%}
 .hmark .r{animation:spin 140s linear infinite}.hmark .f{animation:spin 90s linear infinite reverse}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(-1.2deg)}}
@@ -188,8 +188,8 @@ p{margin:0}
 .sn .art img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
 .sn:hover .art img{transform:scale(1.05)}
 .sn .badge.on{background:var(--goldl);color:var(--deep)}
-.sn .badge{position:absolute;left:16px;top:16px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 12px;background:rgba(4,40,26,.86);color:var(--goldl)}
-.sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:22px}
+.sn .badge{justify-self:start;margin-top:20px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 11px;background:var(--deep);color:var(--goldl)}
+.sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:12px}
 .sn p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
 .sn .tl{color:var(--green);justify-self:start}
 .sn:nth-child(even){margin-top:clamp(0px,5vw,72px)}
@@ -324,7 +324,7 @@ p{margin:0}
 
 /* close */
 .close{background:radial-gradient(70% 60% at 50% 60%,#fbf5e6,var(--ivory) 70%);overflow:hidden;text-align:center}
-.close .cm{position:absolute;left:50%;top:56%;width:min(110vw,980px);aspect-ratio:1;translate:-50% -50%;opacity:.1;pointer-events:none}
+.close .cm{position:absolute;left:50%;top:56%;width:min(110vw,980px);aspect-ratio:1;translate:-50% -50%;opacity:.055;pointer-events:none}
 .close .cm img{position:absolute;inset:0;width:100%;height:100%}
 .close .cm .r{animation:spin 160s linear infinite}.close .cm .f{animation:spin 110s linear infinite reverse}
 .close .wrap{position:relative}
@@ -388,7 +388,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  .packs,.soon-hd,.ing-intro,.mk-hd,.st-intro,.gifts,.fd{grid-template-columns:minmax(0,1fr)}
  .packs{gap:70px}
  .soon{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
- .sn .badge{left:10px;top:10px;font-size:10px;padding:7px 9px}
+ .sn .badge{margin-top:14px;font-size:10px;padding:7px 9px}
  .sn h3{font-size:23px}
  .ings{grid-template-columns:minmax(0,1fr)}
  .ig{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto}
@@ -543,22 +543,22 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
   </div>
   <div class="soon">
    <article class="sn rv">
-    <div class="art"><span class="badge on">Available now</span><img src="img/lbl-thekua.webp" alt="Saattviq Thekua label: a timeless Indian cookie" width="1000" height="1222" loading="lazy"></div>
+    <div class="art"><img src="img/lbl-thekua.webp" alt="Saattviq Thekua label: a timeless Indian cookie" width="1000" height="1222" loading="lazy"></div><span class="badge on">Available now</span>
     <h3>Classic Thekua</h3><p>Whole-wheat atta, organic jaggery, cow ghee and dry fruits. From ₹349.</p>
     <a class="tl wa" data-k="order" href="https://wa.me/919354976473">Order on WhatsApp</a>
    </article>
    <article class="sn rv" style="--d:1">
-    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-multigrain.webp" alt="Saattviq Multigrain Thekua label" width="1000" height="1222" loading="lazy"></div>
+    <div class="art"><img src="img/lbl-multigrain.webp" alt="Saattviq Multigrain Thekua label" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
     <h3>Multigrain Thekua</h3><p>A blend of grains for a heartier bite.</p>
     <a class="tl wa" data-k="s-multi" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
    <article class="sn rv" style="--d:2">
-    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-ragi.webp" alt="Saattviq Ragi Thekua label" width="1000" height="1222" loading="lazy"></div>
+    <div class="art"><img src="img/lbl-ragi.webp" alt="Saattviq Ragi Thekua label" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
     <h3>Ragi Thekua</h3><p>Finger millet, folded into the classic recipe.</p>
     <a class="tl wa" data-k="s-ragi" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
    <article class="sn rv" style="--d:3">
-    <div class="art"><span class="badge">Coming soon</span><img src="img/lbl-nimki.webp" alt="Saattviq Nimki label: a spicy Indian snack" width="1000" height="1222" loading="lazy"></div>
+    <div class="art"><img src="img/lbl-nimki.webp" alt="Saattviq Nimki label: a spicy Indian snack" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
     <h3>Nimki</h3><p>A savoury, spiced whole-wheat crunch.</p>
     <a class="tl wa" data-k="s-nimki" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
