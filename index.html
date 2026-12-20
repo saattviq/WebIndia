@@ -211,7 +211,7 @@ p{margin:0}
 .soon-sec{background:var(--paper)}
 .soon-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
 .soon-hd .lead{margin:0}
-.soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(56px,7vw,96px)}
+.soon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(56px,7vw,96px)}
 .sn{position:relative;display:grid;align-content:start}
 .sn .art{position:relative;aspect-ratio:1000/1222;background:var(--deep);overflow:hidden;box-shadow:0 30px 50px -34px rgba(4,40,26,.55)}
 .sn .art img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--e)}
@@ -222,6 +222,11 @@ p{margin:0}
 .sn p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
 .sn .tl{color:var(--green);justify-self:start}
 .sn:nth-child(even){margin-top:clamp(0px,5vw,72px)}
+.art-mark{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#0d4a30,var(--deep) 70%)}
+.sn .art-mark img{position:absolute;width:62%;height:auto;object-fit:contain;opacity:.95}
+.sn .art-mark .mk-f{animation:spin 40s linear infinite reverse}.art-mark .mk-r{animation:spin 60s linear infinite}
+.art-mark .nm{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:400 clamp(20px,1.8vw,26px)/1.1 var(--serif);color:var(--goldl)}
+@media (max-width:1180px) and (min-width:781px){.soon{grid-template-columns:repeat(3,minmax(0,1fr))}.sn:nth-child(even){margin-top:0}}
 
 /* ingredients */
 .ing-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:center}
@@ -583,7 +588,7 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
  <div class="wrap">
   <div class="soon-hd">
    <div><p class="kick rv">The collection</p><h2 class="rv">A tradition that <em>keeps evolving.</em></h2></div>
-   <p class="lead rv" style="--d:1">More wholesome favourites, inspired by tradition and made for today's families.</p>
+   <p class="lead rv" style="--d:1">Traditional favourites, made by hand for today's families. More are on the way.</p>
   </div>
   <div class="soon">
    <article class="sn rv">
@@ -592,19 +597,24 @@ footer .bt{border-top:1px solid rgba(220,188,110,.2);margin-top:56px;padding-top
     <a class="tl wa" data-k="order" href="https://wa.me/919354976473">Order on WhatsApp</a>
    </article>
    <article class="sn rv" style="--d:1">
+    <div class="art"><img src="img/lbl-nimki.webp" alt="Saattviq Atta Nimki label" width="1000" height="1222" loading="lazy"></div><span class="badge on">Available now</span>
+    <h3>Atta Nimki</h3><p>A savoury, spiced whole-wheat crunch.</p>
+    <a class="tl wa" data-k="o-nimki" href="https://wa.me/919354976473">Order on WhatsApp</a>
+   </article>
+   <article class="sn rv" style="--d:2">
+    <div class="art art-mark"><img src="img/emblem-flower-gold.svg" alt="" class="mk-f"><img src="img/emblem-ring-gold.svg" alt="" class="mk-r"><span class="nm">Gulzar Gujiya</span></div><span class="badge on">Available now</span>
+    <h3>Gulzar Gujiya</h3><p>A festive Indian sweet, handmade in small batches.</p>
+    <a class="tl wa" data-k="o-gujiya" href="https://wa.me/919354976473">Order on WhatsApp</a>
+   </article>
+   <article class="sn rv" style="--d:3">
     <div class="art"><img src="img/lbl-multigrain.webp" alt="Saattviq Multigrain Thekua label" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
     <h3>Multigrain Thekua</h3><p>A blend of grains for a heartier bite.</p>
     <a class="tl wa" data-k="s-multi" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
-   <article class="sn rv" style="--d:2">
+   <article class="sn rv" style="--d:4">
     <div class="art"><img src="img/lbl-ragi.webp" alt="Saattviq Ragi Thekua label" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
     <h3>Ragi Thekua</h3><p>Finger millet, folded into the classic recipe.</p>
     <a class="tl wa" data-k="s-ragi" href="https://wa.me/919354976473">Tell me when it's ready</a>
-   </article>
-   <article class="sn rv" style="--d:3">
-    <div class="art"><img src="img/lbl-nimki.webp" alt="Saattviq Nimki label: a spicy Indian snack" width="1000" height="1222" loading="lazy"></div><span class="badge">Coming soon</span>
-    <h3>Nimki</h3><p>A savoury, spiced whole-wheat crunch.</p>
-    <a class="tl wa" data-k="s-nimki" href="https://wa.me/919354976473">Tell me when it's ready</a>
    </article>
   </div>
  </div>
@@ -763,7 +773,8 @@ const MSG = {
   'g-sankranti': "Hello SAATTVIQ, please let me know when the Sankranti Box is available.",
   's-ragi': "Hello SAATTVIQ, please let me know when Ragi Thekua is available.",
   's-multi': "Hello SAATTVIQ, please let me know when Multigrain Thekua is available.",
-  's-nimki': "Hello SAATTVIQ, please let me know when Nimki is available.",
+  'o-nimki': "Hello SAATTVIQ, I'd like to order Atta Nimki.",
+  'o-gujiya': "Hello SAATTVIQ, I'd like to order Gulzar Gujiya.",
   's-laddoo': "Hello SAATTVIQ, please let me know when Alsi Laddoo is available."
 };
 const INSTAGRAM = ''; /* e.g. 'https://www.instagram.com/saattviq' once confirmed */
