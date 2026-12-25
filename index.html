@@ -218,7 +218,8 @@ p{margin:0}
 .sn:hover .art img{transform:scale(1.05)}
 .sn .badge.on{background:var(--goldl);color:var(--deep)}
 .sn .badge{justify-self:start;margin-top:20px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:8px 11px;background:var(--deep);color:var(--goldl)}
-.sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:12px;min-height:2.1em}
+.sn h3{font-size:clamp(26px,2.3vw,32px);margin-top:12px}
+@media (min-width:1181px){.sn h3{min-height:2.1em}}
 .sn p{font-size:15.5px;color:var(--soft);margin:8px 0 12px}
 .sn .tl{color:var(--green);justify-self:start}
 .sn:nth-child(even){margin-top:clamp(0px,5vw,72px)}
@@ -913,7 +914,6 @@ const motion = () => {
     G.fromTo(li.querySelector('.n'), { y: 80 }, { y: -60, ease: 'none', scrollTrigger: { trigger: li, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
   /* upcoming collection drifts */
-  G.fromTo('.soon', { x: 40 }, { x: -20, ease: 'none', scrollTrigger: { trigger: '.soon', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   addEventListener('load', () => ST.refresh());
 };
