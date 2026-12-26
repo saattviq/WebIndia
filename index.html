@@ -210,6 +210,7 @@ p{margin:0}
 /* upcoming */
 .soon-sec{background:var(--paper)}
 .way + .soon-sec{padding-top:clamp(16px,2vw,32px)}
+.way:has(+ .soon-sec){padding-bottom:clamp(64px,7vw,104px)}
 .soon-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
 .soon-hd .lead{margin:0}
 .soon{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);margin-top:clamp(56px,7vw,96px)}
