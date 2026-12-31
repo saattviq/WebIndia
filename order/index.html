@@ -175,6 +175,32 @@ dialog::backdrop{background:rgba(4,40,26,.45)}
  .pc{width:228px}
  form.ask{min-height:72px}form.ask input{font-size:18px}
 }
+
+/* love from customers */
+.love{padding:6px 0 18px}
+.love .lh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px 12px}
+.love h2{margin:0;font:400 24px/1.2 var(--serif);color:var(--green)}
+.love .lh button{flex:none;border:1px solid var(--hair);background:var(--paper);color:var(--green);border-radius:99px;min-height:36px;padding:0 14px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.mqw{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{display:flex;gap:12px;width:max-content;padding:2px 16px 6px;animation:mq 60s linear infinite}
+.mqw:hover .mq,.mqw:focus-within .mq,.mqw.paused .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tq{flex:none;width:min(78vw,300px);margin:0;background:var(--paper);border:1px solid var(--hair);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:12px}
+.tq blockquote{margin:0;font:italic 400 17px/1.45 var(--serif);color:var(--ink)}
+.tq blockquote::before{content:"\201C";color:var(--gold)}.tq blockquote::after{content:"\201D";color:var(--gold)}
+.tq figcaption{display:flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.av{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--green);color:var(--goldl);border:1px solid var(--gold);font:500 18px/1 var(--serif);letter-spacing:0;text-transform:none}
+.av img{width:100%;height:100%;object-fit:cover}
+body.chatting .love{display:none}
+@media(prefers-reduced-motion:reduce){.mq{animation:none}.mqw{overflow-x:auto;-webkit-mask:none;mask:none}.love .lh button{display:none}}
+@media(min-width:900px){.love .lh,.mq{padding-inline:24px}.tq{width:340px}}
+/* chat look: earlier steps lock once the conversation moves on */
+.log .past{opacity:.62;filter:saturate(.75);transition:opacity .4s,filter .4s}
+.log .past button,.log .past input{pointer-events:none;cursor:default}
+.log .past .var[aria-pressed="true"]{opacity:1}
+.log .who:not(:first-child){margin-top:14px}
+.m.me{box-shadow:0 6px 14px -10px rgba(4,40,26,.6)}
+.m.bot{box-shadow:0 6px 16px -14px rgba(4,40,26,.35)}
 </style>
 </head>
 <body>
@@ -189,6 +215,7 @@ dialog::backdrop{background:rgba(4,40,26,.45)}
 <main>
  <div class="rowhd"><p>Handmade in small batches</p><div class="arrows"><button type="button" id="prev" aria-label="Previous products">‹</button><button type="button" id="next" aria-label="More products">›</button></div></div>
  <div class="swipe" id="swipe" aria-label="Products" tabindex="0"></div>
+ <section class="love" id="love" aria-labelledby="loveh"><div class="lh"><h2 id="loveh">Love from customers</h2><button type="button" id="mqb" aria-pressed="false">Pause</button></div><div class="mqw" id="mqw"><div class="mq" id="mq"></div></div></section>
  <section class="log" id="log" aria-live="polite"></section>
 </main>
 <div class="dock">
@@ -364,7 +391,7 @@ const log=$('log');
 let lastWho='';
 function scrollTo_(d){requestAnimationFrame(()=>d.scrollIntoView({block:'end',behavior:reduced?'auto':'smooth'}))}
 function add(html,cls,who){if(who==='bot'&&lastWho!=='bot'){const w=document.createElement('div');w.className='who';w.innerHTML='<img src="/img/emblem-flower.svg" alt="">SAATTVIQ';log.appendChild(w)}if(who)lastWho=who;const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);document.body.classList.add('chatting');scrollTo_(d);return d}
-const me=t=>{lastWho='me';const d=document.createElement('div');d.className='m me';d.textContent=t;log.appendChild(d);document.body.classList.add('chatting');scrollTo_(d)};
+const me=t=>{lockPast();lastWho='me';const d=document.createElement('div');d.className='m me';d.textContent=t;log.appendChild(d);document.body.classList.add('chatting');scrollTo_(d)};
 const bot=(t,need,extra='')=>add(esc(t)+extra+(need?`<small>${esc(NEED)}: ${esc(need)}</small>`:''),'m bot'+(need?' need':''),'bot');
 const box=h=>add(h,'box','bot');
 const cards=(ids,pre=1)=>{S.last=ids.filter(i=>P[i]&&P[i].vars&&!P[i].soon);return add(ids.map(id=>cardHTML(id,pre)).join(''),'cards','bot')};
@@ -627,6 +654,20 @@ function refresh(){if($('dlg').open&&!document.activeElement?.matches('select'))
 function play(r){clearInterval(player);$('dlg').close();player=setInterval(()=>{const o=mem.orders[r];if(!o){clearInterval(player);return}const i=SK.indexOf(o.status);if(i>=SK.length-1){clearInterval(player);return}setStatus(r,SK[i+1])},3500)}
 
 /* events */
+
+/* Love from customers: real feedback as customers shared it (same quotes as the home page). photo: add an image path to show a real photo, else the initial shows. */
+const LOVE=[
+ {quote:'Super tasty Thekua! Perfect sweetness, amazing crunch and authentic homemade flavour. Totally loved it!',name:'Abhilipsa',photo:''},
+ {quote:'Crispy, rich in pure ghee, loaded with dry fruits and full of traditional flavours. Highly recommended.',name:'Priti',photo:''},
+ {quote:'Absolutely loved the authentic homemade Thekua. Delicious, fresh and full of traditional flavour.',name:'Ananya',photo:''},
+ {quote:'Crispy outside, soft inside and not overly sweet.',name:'Indira',photo:''},
+ {quote:'Really nice and crispy Thekua. Loved the flavours of pure cow ghee and dry fruits.',name:'Yogita',photo:''}
+];
+{const tq=(t,h)=>`<figure class="tq"${h?' aria-hidden="true"':''}><blockquote>${esc(t.quote)}</blockquote><figcaption><span class="av">${t.photo?`<img src="${esc(t.photo)}" alt="" loading="lazy">`:esc(t.name.charAt(0))}</span>${esc(t.name)}</figcaption></figure>`;
+ $('mq').innerHTML=LOVE.map(t=>tq(t)).join('')+(reduced?'':LOVE.map(t=>tq(t,1)).join(''));
+ $('mqb').addEventListener('click',()=>{const p=$('mqw').classList.toggle('paused');$('mqb').textContent=p?'Play':'Pause';$('mqb').setAttribute('aria-pressed',p)});}
+/* Chat look: once the customer answers, earlier steps lock and read as history */
+function lockPast(){log.querySelectorAll(':scope>*:not(.past)').forEach(el=>{if(el.classList.contains('spin'))return;el.classList.add('past');el.querySelectorAll('button,input,select').forEach(x=>{x.disabled=true;x.tabIndex=-1})})}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const card=b.closest('.card');
