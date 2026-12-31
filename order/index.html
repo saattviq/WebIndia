@@ -663,7 +663,7 @@ const LOVE=[
  {quote:'Crispy outside, soft inside and not overly sweet.',name:'Indira',photo:''},
  {quote:'Really nice and crispy Thekua. Loved the flavours of pure cow ghee and dry fruits.',name:'Yogita',photo:''}
 ];
-{const tq=(t,h)=>`<figure class="tq"${h?' aria-hidden="true"':''}><blockquote>${esc(t.quote)}</blockquote><figcaption><span class="av">${t.photo?`<img src="${esc(t.photo)}" alt="" loading="lazy">`:esc(t.name.charAt(0))}</span>${esc(t.name)}</figcaption></figure>`;
+{const tq=(t,h)=>`<figure class="tq"${h?' aria-hidden="true"':''}><blockquote>${esc(t.quote)}</blockquote><figcaption><span class="av" aria-hidden="true">${t.photo?`<img src="${esc(t.photo)}" alt="" loading="lazy">`:esc(t.name.charAt(0))}</span>${esc(t.name)}</figcaption></figure>`;
  $('mq').innerHTML=LOVE.map(t=>tq(t)).join('')+(reduced?'':LOVE.map(t=>tq(t,1)).join(''));
  $('mqb').addEventListener('click',()=>{const p=$('mqw').classList.toggle('paused');$('mqb').textContent=p?'Play':'Pause';$('mqb').setAttribute('aria-pressed',p)});}
 /* Chat look: once the customer answers, earlier steps lock and read as history */
