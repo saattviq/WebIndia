@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order | SAATTVIQ</title>
+<meta name="description" content="Order SAATTVIQ traditional Indian food, handmade in small batches in Bangalore. Classic Thekua, Atta Nimki, Gulzar Gujiya and gifts, delivered to your door. Pay after delivery.">
+<link rel="canonical" href="https://saattviq.shop/order">
+<meta name="theme-color" content="#f8f0e2">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f8f0e2;--cream:#efe5d3;--paper:#fff8ed;--ink:#0d2a1d;--soft:#55615a;--green:#0a3a26;--bottle:#073221;--deep:#04281a;--gold:#c29a45;--gold2:#8a6a1f;--goldl:#e2bb60;--line:rgba(176,137,58,.34);--hair:rgba(176,137,58,.22);--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans","Helvetica Neue",Arial,system-ui,sans-serif;--e:cubic-bezier(.22,.8,.16,1);--dock:150px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:var(--ivory);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;color:var(--green);letter-spacing:-.01em}
+em{font-style:italic}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.strip{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;background:var(--deep);color:var(--goldl);font-size:13px;font-weight:500;padding:6px 16px;text-align:center}
+.strip button{border:1px solid rgba(226,187,96,.4);background:transparent;color:var(--ivory);border-radius:99px;min-height:30px;padding:0 12px;font-size:13px}
+header{position:sticky;top:0;z-index:20;background:rgba(248,240,226,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s}
+body.chatting header{border-color:var(--hair)}
+.hd{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:16px 16px 10px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none}
+.mm{position:relative;width:62px;aspect-ratio:1;transition:width .6s var(--e)}
+.mm img{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;border:0;margin:0}
+.mm .r{animation:spin 16s linear infinite}.mm .f{animation:spin 9s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo .wm{display:block;-webkit-mask:url(/img/wordmark.svg) no-repeat center/contain;mask:url(/img/wordmark.svg) no-repeat center/contain;background:var(--green);width:150px;aspect-ratio:1938/468;transition:width .6s var(--e)}
+.logo small{font:500 11px/1 var(--sans);letter-spacing:.24em;color:var(--gold2);text-transform:uppercase;padding-top:6px;border-top:1px solid var(--hair)}
+body.chatting .logo{flex-direction:row;gap:10px}body.chatting .mm{width:32px}body.chatting .mm img{animation-duration:40s}body.chatting .logo .wm{width:104px}body.chatting .logo small{display:none}
+.ibtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--hair);background:var(--paper);display:grid;place-items:center;position:relative;color:var(--green)}
+.ibtn b{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1d1607;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.ibtn b:empty{display:none}
+main{max-width:1120px;margin:0 auto}
+.rowhd{display:flex;justify-content:space-between;align-items:end;padding:10px 16px 12px}
+.rowhd p{margin:0;font:500 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.arrows{display:none;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--paper);color:var(--green);font-size:18px}
+.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 20px;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.swipe::-webkit-scrollbar{display:none}
+.pc{flex:none;width:min(64vw,250px);scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden;background:var(--cream);border:1px solid var(--hair);padding:0;text-align:left;box-shadow:0 14px 30px -14px rgba(4,40,26,.35);transition:transform .5s var(--e)}
+.pc:hover{transform:translateY(-3px)}.pc:active{transform:scale(.985)}
+.pc img{width:100%;aspect-ratio:1000/1222;object-fit:cover;transition:transform 1.2s var(--e)}
+.pc:hover img{transform:scale(1.03)}
+.pc .ov{position:absolute;inset:auto 0 0 0;padding:48px 14px 14px;background:linear-gradient(transparent,rgba(4,40,26,.9) 58%);color:var(--ivory)}
+.pc .ov h3{color:var(--ivory);font-size:22px}
+.pc .ov span{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14px;color:var(--goldl)}
+.pc .ov i{flex:none;font-style:normal;border:1px solid rgba(226,187,96,.7);color:var(--ivory);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+.pc .soon{position:absolute;top:12px;left:12px;background:rgba(255,248,237,.92);color:var(--green);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.log{max-width:760px;margin:0 auto;padding:6px 16px 24px;display:flex;flex-direction:column;gap:10px}
+.log:empty{display:none}
+.log>*{scroll-margin-bottom:calc(var(--dock) + 12px);scroll-margin-top:90px}
+.m{max-width:86%;padding:11px 15px;border-radius:18px;font-size:16px;animation:in .45s var(--e) both}
+.me{align-self:flex-end;background:var(--green);color:var(--ivory);border-bottom-right-radius:6px}
+.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--hair);border-bottom-left-radius:6px}
+.bot.need{border-style:dashed;border-color:var(--line)}
+.need small,.pill{display:block;margin-top:6px;font-size:13px;font-weight:500;color:var(--gold2)}
+.code{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:10px;border:1px solid var(--hair);background:var(--ivory);font:600 18px/1.2 var(--sans);letter-spacing:.32em;color:var(--green)}
+.who{font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:8px 0 -4px 4px;display:flex;align-items:center;gap:6px}
+.who img{width:16px;height:16px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.25}}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-self:stretch;animation:in .45s var(--e) both}
+.card{background:var(--paper);border:1px solid var(--hair);border-radius:20px;padding:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start}
+.card>img{width:92px;height:112px;object-fit:cover;border-radius:14px;background:var(--cream)}
+.card>img.pk{object-fit:contain}
+.card h3{font-size:22px}
+.card p{margin:3px 0 8px;color:var(--soft);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:500;color:var(--gold2);border:1px solid var(--hair);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.vars{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.var{min-height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--hair);background:var(--ivory);font-size:14px;font-weight:500}
+.var[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px}
+.price{font:400 23px/1 var(--serif);color:var(--green);margin-right:auto}
+.price s{font:400 15px/1 var(--sans);color:var(--soft);margin-left:4px}
+.incart{display:flex;align-items:center;gap:10px}
+.incart small{font-size:13px;color:var(--gold2);font-weight:500}
+.step{display:flex;align-items:center;border:1px solid var(--hair);border-radius:12px;background:var(--ivory)}
+.step button{width:42px;height:42px;border:0;background:transparent;font-size:19px;color:var(--green)}
+.step span{min-width:22px;text-align:center;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--green);color:var(--ivory);font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;transition:background .3s}
+.btn:hover{background:var(--bottle)}
+.btn.gold{background:var(--gold);color:#1d1607}.btn.gold:hover{background:var(--goldl)}
+.btn.line{background:transparent;color:var(--green);border:1px solid var(--line)}
+.btn.wide{width:100%;min-height:52px;margin-top:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.box{align-self:stretch;background:var(--paper);border:1px solid var(--hair);border-radius:20px;padding:18px;animation:in .45s var(--e) both}
+.box h3{font-size:26px;margin-bottom:8px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:15px}
+.r small{display:block;color:var(--soft);font-size:13px}
+.r.t{border:0;font:400 24px/1.2 var(--serif);color:var(--green)}
+.mini{display:flex;align-items:center;gap:6px;flex:none}
+.mini button{width:34px;height:34px;border-radius:10px;border:1px solid var(--hair);background:var(--ivory);color:var(--green)}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+/* order journey */
+.jr{align-self:stretch;background:var(--paper);border:1px solid var(--hair);border-radius:22px;overflow:hidden;animation:in .5s var(--e) both}
+.jimg{position:relative;aspect-ratio:16/10;background:var(--cream);overflow:hidden}
+.jimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s var(--e),transform 6s linear}
+.jimg img.pk{object-fit:contain;padding:14px}
+.jimg img.out{opacity:0}
+.jr.live .jimg img:not(.pk){animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.06)}}
+.jimg .lbl{position:absolute;left:12px;top:12px;background:rgba(255,248,237,.92);border:1px solid var(--hair);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--green)}
+.jtx{padding:16px 18px 18px}
+.jtx .kick{margin:0 0 6px;font:500 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.jtx h3{font-size:30px}
+.jtx p.d{margin:6px 0 0;color:var(--soft)}
+.dots{position:relative;display:flex;justify-content:space-between;margin:18px 4px 6px}
+.dots::before{content:"";position:absolute;left:5px;right:5px;top:50%;height:1px;background:var(--line)}
+.dots .fill{position:absolute;left:5px;top:50%;height:1px;background:var(--gold);transition:width 1.2s var(--e)}
+.dots i{position:relative;width:11px;height:11px;border-radius:50%;border:1px solid var(--line);background:var(--paper);transition:background .6s,border-color .6s}
+.dots i.on{background:var(--gold);border-color:var(--gold)}
+.dots i.now{box-shadow:0 0 0 4px rgba(194,154,69,.18);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(194,154,69,.08)}}
+.spin{align-self:stretch;background:var(--paper);border:1px solid var(--hair);border-radius:22px;padding:18px;text-align:center;animation:in .5s var(--e) both}
+.spin h3{font-size:26px}.spin p{margin:6px auto 0;color:var(--soft);max-width:34ch}
+.wheel{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:18px auto 6px}
+.wheel svg.w{width:100%;height:100%;transition:transform 4.6s cubic-bezier(.12,.75,.12,1);filter:drop-shadow(0 14px 22px rgba(4,40,26,.18))}
+.wheel .ptr{position:absolute;left:50%;top:-6px;width:22px;height:26px;translate:-50% 0;z-index:2}
+.wheel button{position:absolute;left:50%;top:50%;translate:-50% -50%;width:31%;aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);background:var(--paper);color:var(--green);font:600 12px/1.1 var(--sans);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 0 0 6px rgba(255,248,237,.7)}
+.wheel button[disabled]{opacity:1;color:var(--gold2)}
+.won{margin-top:10px;font:400 24px/1.2 var(--serif);color:var(--green)}
+.jfoot{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft)}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(rgba(248,240,226,0),var(--ivory) 26%);padding:20px 0 calc(12px + env(safe-area-inset-bottom))}
+.dock .in{max-width:760px;margin:0 auto;padding:0 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--green);font-weight:500;font-size:14px;white-space:nowrap;transition:border-color .3s,background .3s}
+.chip.hot{background:var(--green);border-color:var(--green);color:var(--ivory)}
+.chip:hover{border-color:var(--gold)}
+form.ask{display:flex;align-items:center;gap:6px;background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:6px 6px 6px 18px;min-height:66px;box-shadow:0 10px 30px -16px rgba(4,40,26,.3);transition:border-color .3s,box-shadow .3s}
+form.ask:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,154,69,.14),0 10px 30px -16px rgba(4,40,26,.3)}
+form.ask input{flex:1;border:0;background:transparent;color:var(--ink);font:400 17px/1.3 var(--sans);min-height:52px;outline:none;caret-color:var(--gold)}
+form.ask input::placeholder{color:#7d8780}
+.mic,.send{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;flex:none}
+.mic{background:transparent;color:var(--green);border:1px solid var(--hair)}
+.mic[hidden]{display:none}
+.mic.on{background:#b9382c;color:#fff;border-color:#b9382c;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(185,56,44,.18)}}
+.send{background:var(--green);color:var(--ivory)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,94vw);max-height:86vh;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(4,40,26,.45)}
+.dlg{padding:18px}
+.dlg h2{font-size:28px}
+.dlg h4{margin:18px 0 6px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.dlg .it{padding:10px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.dlg .it b{font-weight:600}
+.dlg select{min-height:40px;border-radius:10px;border:1px solid var(--hair);background:#fff;padding:0 8px;font-size:16px;margin:6px 6px 0 0}
+.dlg .it .btn{min-height:38px;margin-top:6px}
+.x{float:right}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media(min-width:720px){
+ .pc{width:236px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .m{max-width:72%}
+ .hd{padding:22px 24px 14px}.mm{width:72px}.logo .wm{width:176px}
+ .rowhd,.swipe{padding-inline:24px}.swipe{scroll-padding-inline:24px}
+ .jr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.jimg{aspect-ratio:auto;min-height:280px}.jtx{align-self:center;padding:24px}
+}
+@media(min-width:1000px){
+ .arrows{display:flex}
+ .swipe{gap:16px}
+ .pc{width:228px}
+ form.ask{min-height:72px}form.ask input{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="strip">Staging mode: CONFIG.endpoint is empty, so orders stay in this browser. <button type="button" id="tools">Staging tools</button></div>
+<header>
+ <div class="hd">
+  <span></span>
+  <a class="logo" href="#top" id="top" aria-label="SAATTVIQ, back to top"><span class="mm" aria-hidden="true"><img class="r" src="/img/emblem-ring.svg" alt=""><img class="f" src="/img/emblem-flower.svg" alt=""></span><span class="wm" role="img" aria-label="SAATTVIQ"></span><small>The taste of tradition</small></a>
+  <button class="ibtn" type="button" id="bag" aria-label="Your order"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><b id="count"></b></button>
+ </div>
+</header>
+<main>
+ <div class="rowhd"><p>Handmade in small batches</p><div class="arrows"><button type="button" id="prev" aria-label="Previous products">‹</button><button type="button" id="next" aria-label="More products">›</button></div></div>
+ <div class="swipe" id="swipe" aria-label="Products" tabindex="0"></div>
+ <section class="log" id="log" aria-live="polite"></section>
+</main>
+<div class="dock">
+ <div class="in">
+  <div class="chips" id="chips"></div>
+  <form class="ask" id="ask">
+   <label class="sr" for="q">What do you want to order today?</label>
+   <input id="q" autocomplete="off" enterkeyhint="send" placeholder="What do you want to order today?">
+   <button class="mic" type="button" id="mic" aria-label="Speak your order" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+   <button class="send" type="submit" aria-label="Send"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+ </div>
+</div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+{
+const CONFIG={
+ endpoint:'https://script.google.com/macros/s/AKfycbwr5ZXF1TcfsWRRyLds1WPKq0MhHpde4ztkMKz917aUPIfezUVnxLQOVQwfittn-d5v/exec', // LIVE SWITCH: the Google Apps Script web app URL (ends in /exec). Empty = staging mode, test orders kept in this browser only
+ otp:false,         // Amit, Dec 29: phone and name only at launch; true adds the code step
+ autoConfirmMs:10000, // staging only: Placed moves to Confirmed after 10 s; live, the kitchen confirms
+ freeOver:499, fee:30,
+ spin:true,          // thank-you wheel after each order (one spin per order)
+ preorder:{open:[2027,0,1],close:[2027,0,8],deliver:'Jan 11 to 13'}, // Neighbour pack window, local dates
+ site:'/'
+};
+const LIVE=!!CONFIG.endpoint;
+function api(action,params){
+ if(action==='customer'||action==='orders')return fetch(CONFIG.endpoint+'?'+new URLSearchParams({action,...params})).then(r=>r.json());
+ return fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,...params})}).then(r=>r.json());
+}
+const STAGES=[
+ {k:'Placed',t:'Order placed',d:'Thank you. Your order is with our kitchen.',img:'basket',pk:1},
+ {k:'Confirmed',t:'Confirmed',d:'Our kitchen is gathering whole-wheat atta, organic jaggery, pure cow ghee and dry fruits for you.',img:'mk-ingredients'},
+ {k:'Being made',t:'Being handmade',d:'Each piece is shaped by hand and fried slowly in pure cow ghee until deep gold.',img:'mk-fry'},
+ {k:'Packed',t:'Packed with care',d:'Cooled, packed fresh and sealed, ready for your door.',img:'drawer'},
+ {k:'Out for delivery',t:'On its way',d:'Your order has left our kitchen and is coming to you.',img:'pack-250',pk:1},
+ {k:'Delivered',t:'Delivered. Enjoy.',d:'A little tradition, a lot of joy. You pay after delivery.',img:'plate-side'}
+];
+const SK=STAGES.map(s=>s.k);
+/* thank-you wheel: one random spin per order; odds depend on how many orders the customer has placed (Amit, Dec 30).
+   Slice size = that customer's chance. Gift values are rough, to confirm with Product and Finance. Must match PRIZES and ODDS in the order script. */
+const PRIZES=[
+ {id:'none',label:'No gift this time',long:'',c:'#e9dcc0'},
+ {id:'thekua1',label:'1 Classic Thekua',long:'one Classic Thekua',c:'#fff8ed'},
+ {id:'nimki',label:'Nimki tasting pack',long:'an Atta Nimki tasting pack',c:'#0a3a26'},
+ {id:'thekua2',label:'2 Classic Thekua',long:'two Classic Thekua',c:'#efe5d3'},
+ {id:'ellu',label:'Ellu Bella tasting',long:'an Ellu Bella tasting pouch',c:'#073221'},
+ {id:'gujiya1',label:'1 Gulzar Gujiya',long:'one Gulzar Gujiya',c:'#c29a45'}
+];
+const ODDS={ // % chance per prize id, by the customer's order count including this one
+ first:{none:40,thekua1:30,nimki:15,thekua2:10,ellu:3,gujiya1:2},
+ repeat:{none:20,thekua1:30,nimki:20,thekua2:17,ellu:6,gujiya1:7},   // 2nd and 3rd order
+ regular:{none:0,thekua1:25,nimki:25,thekua2:25,ellu:10,gujiya1:15} // 4th order onwards
+};
+const TIER_NOTE={first:'Your chances grow with every order you place.',repeat:'Thanks for coming back. Your chances are better this time.',regular:'As a regular, every spin wins.'};
+const tierOf=n=>n>=4?'regular':n>=2?'repeat':'first';
+const slices=t=>PRIZES.map(p=>({...p,w:ODDS[t][p.id]||0})).filter(p=>p.w>0);
+
+const P={
+ classic:{name:'Classic Thekua',img:'lbl-thekua',desc:'Whole-wheat atta, organic jaggery, cow ghee and dry fruits. Freshly made to order.',vars:[['250 g',349],['500 g',649],['100 g trial',150]],keys:['thekua','classic','thekuwa','tekwa','khajuria','cookie'],thekua:1},
+ nimki:{name:'Atta Nimki',img:'lbl-nimki',desc:'A savoury, spiced whole-wheat crunch.',vars:[['Pack',89]],keys:['nimki','namkeen','savoury','savory','salty','spicy']},
+ gujiya:{name:'Gulzar Gujiya',img:'lbl-gujiya',desc:'A festive Indian sweet, handmade in small batches.',vars:[['5 pieces',199],['Gift box with 250 g Thekua',499]],keys:['gujiya','gujia','gulzar']},
+ neighbour:{name:'Sankranti Neighbour Pack',img:'neighbour',svg:1,desc:'A set of 5 Ellu Bella pouches of 50 g each, to share with your neighbours this Sankranti.',tag:'Pre-order Jan 1 to 8 · Free delivery Jan 11 to 13',vars:[['Set of 5 × 50 g pouches',249],['Single 50 g pouch',49]],keys:['neighbour','neighbor','ellu','bella','sankranti','pongal','pouch','til','sesame'],pre:1},
+ tube:{name:'Thekua Tube',img:'gift-tubes',pk:1,desc:'A beautifully packaged Thekua tube for a thoughtful everyday gift.',enquire:1,keys:['tube']},
+ heritage:{name:'Heritage Box',img:'gift-heritage',pk:1,desc:'A premium keepsake box celebrating traditional flavours.',enquire:1,keys:['heritage','keepsake']},
+ ragi:{name:'Ragi Thekua',img:'lbl-ragi',desc:'Finger millet, folded into the classic recipe.',vars:[['250 g',359]],keys:['ragi','raagi','millet'],thekua:1},
+ multi:{name:'Multigrain Thekua',img:'lbl-multigrain',desc:'A blend of grains for a heartier bite.',vars:[['250 g',359]],keys:['multigrain','multi grain','multi-grain','grains'],thekua:1}
+};
+const ROW=[['classic','From ₹349'],['ragi','₹359'],['multi','₹359'],['neighbour','Sankranti pre-order'],['nimki','₹89'],['gujiya','From ₹199'],['gifts','']];
+const THEKUAS=['classic','ragi','multi'];
+const GIFTS=['neighbour','gujiya','tube','heritage'];
+const RANGE=['classic','ragi','multi','neighbour','nimki','gujiya'];
+
+const NEED='Needs your input before launch';
+const FAQ=[
+ {k:['price','cost','rate','how much','kitna'],a:'Classic Thekua is ₹349 for 250 g, ₹649 for 500 g, or ₹150 for a 100 g trial. Atta Nimki is ₹89, or ₹49 with any Thekua pack or box. Gulzar Gujiya is ₹199, or ₹499 in a gift box with 250 g Thekua. The Sankranti Neighbour Pack is ₹249 for a set of 5 pouches of 50 g, or ₹49 for one, with free delivery, on pre-order from Jan 1 to 8.'},
+ {k:['neighbour','neighbor','ellu','sankranti','pre-order','preorder'],a:'Our Sankranti Neighbour Pack has Ellu Bella in 50 g pouches: ₹249 for a set of 5, or ₹49 for one, with free delivery. Pre-orders run Jan 1 to 8, and we deliver Jan 11 to 13.',need:'Ellu Bella ingredients and shelf life'},
+ {k:['deliver','delivery','area','location','where do','km','shipping','whitefield'],a:'We deliver across Bangalore from our home kitchen. Delivery is free within 5 km of Whitefield on orders of ₹499 or more, and ₹30 below that.',need:'Delivery charge beyond 5 km'},
+ {k:['pay','payment','upi','cash','cod','card'],a:'Nothing to pay now. You pay after your order is delivered.',need:'Which payment methods you accept'},
+ {k:['ingredient','made of','made with','contain','sugar','jaggery','ghee','atta','organic'],a:'Classic Thekua is made with whole-wheat atta, organic jaggery, pure cow ghee and dry fruits, nothing else.',need:'Ingredients for Nimki and Gujiya'},
+ {k:['allerg','nut','gluten','egg','vegan','dairy'],a:'Our Thekua has wheat, ghee and dry fruits. Our kitchen can confirm anything else when it confirms your order.',need:'Allergen list per product'},
+ {k:['preservative','chemical','fresh'],a:'Everything is handmade fresh in small batches, with no added preservatives.'},
+ {k:['shelf','last','expire','expiry','store','storage','keep'],a:'Our kitchen will tell you how long it keeps when it confirms your order.',need:'Shelf life and storage per product'},
+ {k:['when will','how long','today','tomorrow','same day'],a:'Our kitchen confirms your delivery time after you place the order, and you can follow it here.',need:'Usual delivery days and times'},
+ {k:['what is thekua','thekua kya',"what's thekua"],a:'Thekua is a traditional Indian cookie, made in a big batch, kept in the kitchen tin and shared with whoever walks in.'}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const fmtPhone=p=>'+91 '+String(p).slice(0,5)+' '+String(p).slice(5);
+const when=t=>{const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* store: the Google Apps Script endpoint when CONFIG.endpoint is set, otherwise this browser only (staging) */
+const mem={customers:{},orders:{},alerts:{}};
+let db=null;
+try{const o=JSON.parse(localStorage.getItem('sq-stage-v2')||'{}');['customers','orders','alerts'].forEach(c=>{if(o[c])mem[c]=o[c]})}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('sq-stage-v2',JSON.stringify(mem))}catch(e){}};
+function put(col,id,data){mem[col][id]=data;saveLocal();if(db)db.doc(col+'/'+id).set(data).catch(()=>{});refresh()}
+function del(col,id){delete mem[col][id];saveLocal();if(db)db.doc(col+'/'+id).delete().catch(()=>{})}
+Promise.resolve(null).then(d=>{
+ db=d;if(!d)return;
+ ['customers','orders','alerts'].forEach(col=>d.collection(col).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;mem[col]=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));saveLocal();refresh()},()=>{}));
+}).catch(()=>{});
+function setStatus(ref,status){const o=mem.orders[ref];if(!o||o.status===status)return;put('orders',ref,{...o,status,times:{...o.times,[status]:Date.now()}})}
+
+/* state */
+const SRC=(()=>{try{return(new URLSearchParams(location.search).get('src')||'direct').replace(/[^\w-]/g,'').slice(0,40)||'direct'}catch(e){return'direct'}})();
+const S={src:SRC,fakeDate:null,cart:{},user:null,mode:'chat',after:null,otp:null,otpTries:0,phone:'',pick:{},upsell:false,skipNimki:false,hint:'',past:0};
+try{const u=JSON.parse(localStorage.getItem('sq-user')||'null');if(u&&u.phone)S.user=u}catch(e){}
+const setUser=u=>{S.user=u;try{localStorage.setItem('sq-user',JSON.stringify(u))}catch(e){}};
+let myRefs=[];try{myRefs=JSON.parse(localStorage.getItem('sq-refs')||'[]')}catch(e){}
+const remember=(ref,phone)=>{myRefs=[{ref,phone},...myRefs.filter(x=>x.ref!==ref)].slice(0,10);try{localStorage.setItem('sq-refs',JSON.stringify(myRefs))}catch(e){}};
+
+/* prices */
+const hasThekua=()=>Object.entries(S.cart).some(([k,q])=>q>0&&P[k.split('|')[0]].thekua);
+const unit=(id,v)=>id==='nimki'&&hasThekua()?49:P[id].vars[v][1];
+function lines(){return Object.entries(S.cart).filter(([,q])=>q>0).map(([k,q])=>{const[id,vi]=k.split('|'),p=P[id],v=p.vars[+vi],u=unit(id,+vi);return{k,id,name:p.name,size:v[0],q,u,amt:u*q}})}
+function totals(){const L=lines(),sub=L.reduce((a,b)=>a+b.amt,0),pouch=L.some(l=>P[l.id].pre),fee=!sub||pouch||sub>=CONFIG.freeOver?0:CONFIG.fee;return{L,sub,fee,pouch,tot:sub+fee,count:L.reduce((a,b)=>a+b.q,0)}}
+
+/* rendering */
+const img=p=>`<img src="/img/${p.img}.${p.svg?'svg':'webp'}" alt="${esc(p.name)}" class="${p.pk?'pk':''}" loading="lazy">`;
+const today=()=>S.fakeDate?new Date(S.fakeDate):new Date();
+function preState(){const[a,b,c]=CONFIG.preorder.open,[d,e,f]=CONFIG.preorder.close,t=today();if(t<new Date(a,b,c))return'before';if(t>=new Date(d,e,f+1))return'after';return'open'}
+function rowHTML(){return ROW.map(([id,price])=>{
+ if(id==='gifts')return `<button type="button" class="pc" data-open="gifts"><img src="/img/gift-tubes.webp" alt="SAATTVIQ gift tubes and boxes"><div class="ov"><h3>Gift boxes</h3><span>Tubes and keepsakes <i>Explore</i></span></div></button>`;
+ const p=P[id];return `<button type="button" class="pc" data-open="${id}">${p.soon?'<span class="soon">Coming soon</span>':''}${img(p)}<div class="ov"><h3>${esc(p.name)}</h3><span>${esc(price)} <i>${p.soon?'Notify me':p.pre?'Pre-order':'Order'}</i></span></div></button>`}).join('')}
+function buyHTML(id,pre){
+ const p=P[id];
+ if(p.soon)return `<button type="button" class="btn line" data-notify="${id}">Tell me when it’s ready</button>`;
+ if(p.enquire)return `<button type="button" class="btn line" data-enquire="${id}">Ask about this gift</button>`;
+ if(p.pre&&preState()==='before')return `<button type="button" class="btn line" data-notify="${id}">Tell me when pre-orders open</button>`;
+ if(p.pre&&preState()==='after')return `<span class="note" style="margin:0">Pre-orders for this Sankranti have closed.</span>`;
+ const v=S.pick[id]??0,k=id+'|'+v,q=S.cart[k]||0,u=unit(id,v),base=p.vars[v][1];
+ const price=`<span class="price">${inr(u)}${u<base?`<s>${inr(base)}</s>`:''}</span>`;
+ if(q)return price+`<div class="incart"><small>In your order</small><div class="step"><button type="button" data-k="${k}" data-d="-1" aria-label="One fewer ${esc(p.name)}">−</button><span>${q}</span><button type="button" data-k="${k}" data-d="1" aria-label="One more ${esc(p.name)}">+</button></div></div>`;
+ return price+`<button type="button" class="btn gold" data-add>${pre>1?'Add '+pre:'Add'}</button>`;
+}
+function cardHTML(id,pre=1){
+ const p=P[id],v=S.pick[id]??0;
+ return `<div class="card" data-p="${id}" data-pre="${pre}">${img(p)}<div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
+ ${p.vars&&p.vars.length>1?`<div class="vars" role="group" aria-label="Size">${p.vars.map((x,i)=>`<button type="button" class="var" data-v="${i}" aria-pressed="${i===v}">${esc(x[0])}</button>`).join('')}</div>`:''}
+ <div class="buy">${buyHTML(id,pre)}</div></div></div>`;
+}
+function syncCards(){document.querySelectorAll('.card[data-p]').forEach(c=>{c.querySelector('.buy').innerHTML=buyHTML(c.dataset.p,+c.dataset.pre||1)});document.querySelectorAll('[data-cart]').forEach(b=>b.innerHTML=cartHTML());chips()}
+function cartHTML(){
+ const T=totals();
+ if(!T.L.length)return `<h3>Your order</h3><p class="note" style="margin:0">Nothing here yet. Tap a product above or tell me what you’d like.</p>`;
+ return `<h3>Your order</h3>${T.L.map(l=>`<div class="r"><span>${esc(l.name)}<small>${esc(l.size)} · ${inr(l.u)} each</small></span><span class="mini"><button type="button" data-k="${esc(l.k)}" data-d="-1" aria-label="One fewer ${esc(l.name)}">−</button><b>${l.q}</b><button type="button" data-k="${esc(l.k)}" data-d="1" aria-label="One more ${esc(l.name)}">+</button></span></div>`).join('')}
+ <div class="r"><span>Delivery</span><span>${T.fee?inr(T.fee):'Free'}</span></div><div class="r t"><span>Total</span><span>${inr(T.tot)}</span></div>
+ <p class="note">${T.pouch?'Free delivery with the Neighbour pack.':T.fee?`Add ${inr(CONFIG.freeOver-T.sub)} more for free delivery within 5 km.`:'Free delivery within 5 km of our Whitefield kitchen.'} You pay after delivery.</p>
+ <button type="button" class="btn wide" data-go="place">Place order</button>`;
+}
+function journeyHTML(o){
+ const i=Math.max(0,SK.indexOf(o.status)),st=STAGES[i],pct=i/(SK.length-1)*100;
+ return `<div class="jimg"><img src="/img/${st.img}.webp" alt="" class="${st.pk?'pk':''}"><span class="lbl">${i+1} of ${SK.length}</span></div>
+ <div class="jtx"><p class="kick">Order ${esc(o.ref)} · ${inr(o.total)}${o.deliver?' · Delivery '+esc(o.deliver):''}${o.prize&&o.prize!=='No gift this time'?' · Gift: '+esc(o.prize):''}</p><h3><em>${esc(st.t)}</em></h3><p class="d">${esc(st.d)}</p>
+ <div class="dots" role="img" aria-label="Step ${i+1} of ${SK.length}: ${esc(st.t)}"><span class="fill" style="width:calc((100% - 10px) * ${pct/100})"></span>${SK.map((s,j)=>`<i class="${j<=i?'on':''}${j===i&&i<SK.length-1?' now':''}"></i>`).join('')}</div>
+ <div class="jfoot"><span>${esc(when(o.times?.[o.status]||o.createdAt))}</span><span>${i<SK.length-1?'Next: '+esc(STAGES[i+1].t.toLowerCase()):'Thank you'}</span></div></div>`;
+}
+function updateJourney(el,o){
+ const i=Math.max(0,SK.indexOf(o.status));if(el.dataset.stage==i)return;
+ const old=el.querySelector('.jimg img'),st=STAGES[i];
+ if(old&&el.dataset.stage!=null&&!reduced){const n=new Image();n.alt='';n.className=(st.pk?'pk ':'')+'out';n.src=`/img/${st.img}.webp`;old.after(n);requestAnimationFrame(()=>requestAnimationFrame(()=>{n.classList.remove('out');old.classList.add('out')}));setTimeout(()=>{const tmp=document.createElement('div');tmp.innerHTML=journeyHTML(o);el.querySelector('.jtx').replaceWith(tmp.querySelector('.jtx'));el.querySelector('.lbl').textContent=`${i+1} of ${SK.length}`;old.remove()},450)}
+ else el.innerHTML=journeyHTML(o);
+ el.dataset.stage=i;
+}
+
+/* chat */
+const log=$('log');
+let lastWho='';
+function scrollTo_(d){requestAnimationFrame(()=>d.scrollIntoView({block:'end',behavior:reduced?'auto':'smooth'}))}
+function add(html,cls,who){if(who==='bot'&&lastWho!=='bot'){const w=document.createElement('div');w.className='who';w.innerHTML='<img src="/img/emblem-flower.svg" alt="">SAATTVIQ';log.appendChild(w)}if(who)lastWho=who;const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);document.body.classList.add('chatting');scrollTo_(d);return d}
+const me=t=>{lastWho='me';const d=document.createElement('div');d.className='m me';d.textContent=t;log.appendChild(d);document.body.classList.add('chatting');scrollTo_(d)};
+const bot=(t,need,extra='')=>add(esc(t)+extra+(need?`<small>${esc(NEED)}: ${esc(need)}</small>`:''),'m bot'+(need?' need':''),'bot');
+const box=h=>add(h,'box','bot');
+const cards=(ids,pre=1)=>{S.last=ids.filter(i=>P[i]&&P[i].vars&&!P[i].soon);return add(ids.map(id=>cardHTML(id,pre)).join(''),'cards','bot')};
+function think(fn){const t=add('<span class="typing" aria-label="Typing"><i></i><i></i><i></i></span>','m bot','bot');setTimeout(()=>{t.remove();fn()},reduced?0:560)}
+
+/* composer modes, contextual hint and capsules */
+const MODES={
+ chat:{ph:'What do you want to order today?',type:'text',im:'text',ac:'off'},
+ phone:{ph:'10-digit mobile number',type:'tel',im:'numeric',ac:'tel-national'},
+ otp:{ph:'6-digit code',type:'text',im:'numeric',ac:'one-time-code'},
+ name:{ph:'Your name (optional)',type:'text',im:'text',ac:'given-name'},
+ ref:{ph:'Order number, like SQ-261229-ABC',type:'text',im:'text',ac:'off'}
+};
+function hint(t){S.hint=t;if(S.mode==='chat')$('q').placeholder=t}
+function setMode(m){S.mode=m;const c=MODES[m],q=$('q');q.placeholder=m==='chat'?(S.hint||c.ph):c.ph;q.type=c.type;q.inputMode=c.im;q.autocomplete=c.ac;q.maxLength=m==='otp'?6:m==='phone'?14:160;chips()}
+function chips(){
+ const T=totals();let c;
+ if(S.mode==='phone')c=[['Why do we need this?','?whyphone']];
+ else if(S.mode==='otp')c=[['Resend code','?resend'],['Change number','?changephone']];
+ else if(S.mode==='name')c=[['Skip','?skipname']];
+ else if(S.mode==='ref')c=[['Order something instead','?range']];
+ else if(T.count&&S.upsell)c=[['Add Atta Nimki for ₹49','?addnimki',1],['Skip','?skipnimki']];
+ else if(T.count)c=[['Review my order','?cart',1],['Order something else','?range'],['Gift boxes','?gifts'],['Delivery charges','delivery?']];
+ else if(S.ordered)c=[['Track my order','?track',1],['Order something else','?range'],['SAATTVIQ Story','?story'],['Gift boxes','?gifts']];
+ else c=[['Order Thekua','?classic',1],['SAATTVIQ Story','?story'],['Order Giftboxes','?gifts'],['Try the ₹150 trial','?trial'],['Track my order','?track'],['Ingredients','?ingredients'],['The Saattviq way','?way']];
+ $('chips').innerHTML=c.map(([t,v,h])=>`<button type="button" class="chip${h?' hot':''}" data-say="${esc(v)}">${esc(t)}</button>`).join('');
+ $('count').textContent=T.count||'';
+}
+
+/* understanding typed or spoken text */
+const SPELL=[[/\b(raa?gg?ee|raa?gg?i|raagi|nachn?i|nachani|nachni|finger\s*millet|ragi\s*millet)\b/g,'ragi'],[/\bmulti[\s-]*grains?\b|\bmixed\s*grains?\b|\bmultigrains\b/g,'multigrain'],[/\b(th?e?ku?w?a+s?|thekwa|tekwa|tekua|thekuaa|thekuas|thekwas|thekuwas)\b/g,'thekua'],[/\b(nimk[ie]y?|nimkee|namkeen|namkin)\b/g,'nimki'],[/\b(guj+h?iy?a|gujhia|gujiyas)\b/g,'gujiya'],[/\bneighbou?rs?\b/g,'neighbour'],[/\bsesame\b/g,'til']];
+const hasKey=(s,k)=>new RegExp('(^|\\s)'+k.replace(/[-]/g,'\\-')+'(e?s)?($|[\\s?])').test(s);
+const normText=t=>{let s=' '+t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9₹\s?-]/g,' ').replace(/\s+/g,' ')+' ';SPELL.forEach(([r,v])=>s=s.replace(r,v));return s.trim()};
+function dist(a,b){if(Math.abs(a.length-b.length)>2)return 9;const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let prev=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return m[b.length]}
+function fuzzyIds(s,loose){const words=s.split(' ').filter(w=>w.length>=4),out=[];
+ Object.keys(P).forEach(id=>{if(P[id].keys.some(k=>k.length>=4&&!k.includes(' ')&&words.some(w=>{const d=dist(w,k);return d<=(loose?2:(k.length>=7?2:1))})))out.push(id)});return out}
+function understand(raw){
+ const s=normText(raw);
+ if(/^(hi|hello|hey|namaste|namaskar)\b/.test(s)&&s.length<18){bot(S.user?.name?`Namaste, ${S.user.name}. What would you like today?`:'Namaste. What would you like today? Tap a product above or tell me in your own words.');return}
+ if(/\b(track|status|where is my order)\b/.test(s)){needSignIn({type:'track'});return}
+ if(/\b(review|my order|cart|checkout|place order)\b/.test(s)){reviewBox();return}
+ if(/\b(gift|gifting|hamper)\b/.test(s)){bot('Some traditions are even better when shared. Here are our gifts.');cards(GIFTS);hint('Which gift would you like?');return}
+ if(/\b(story|founder|manisha)\b/.test(s)){storyBox();return}
+ if(/\b(range|everything|all products|catalog|catalogue|menu)\b/.test(s)&&!/price|cost/.test(s)){bot('Here’s everything we make right now.');cards(RANGE);return}
+ if(/^(thanks|thank you|thankyou|thx|ty|shukriya|dhanyavad)\b/.test(s)){bot(`It’s a pleasure${S.user?.name?', '+S.user.name:''}. ${Object.keys(S.cart).length?'Your order is waiting whenever you’re ready.':'Tell me whenever you’d like something.'}`);chips();return}
+ if(/^(no|nope|nothing( else)?|thats all|that is all|done|all good|bas)\b/.test(s)&&totals().count){bot('Lovely. Here’s your order to check before you confirm.');reviewBox();return}
+ const yesNo=/^(yes|yeah|yep|ok|okay|sure|haan|ha|please|go ahead|why not)\b/.test(s);
+ if(S.upsell&&yesNo){go('addnimki');return}
+ if(S.upsell&&/^(no|nope|skip|not now|nahi)\b/.test(s)){go('skipnimki');return}
+ const last=S.last&&S.last.length===1?S.last[0]:null;
+ if(last&&s.length<30&&!Object.keys(P).some(id=>P[id].keys.some(k=>hasKey(s,k)))){
+  const p=P[last],w={one:1,two:2,three:3,four:4,five:5},nm=s.match(/\b(\d{1,2}|one|two|three|four|five)\b/),sz=p.vars.findIndex(v=>{const g=v[0].match(/\d+\s*g/);return g&&new RegExp('\\b'+g[0].replace(/\s/,'\\s*')+'\\b').test(s)}),yes=/^(yes|yeah|yep|ok|okay|sure|haan|ha|add|add it|add this|this one|that one|please|go ahead)\b/.test(s);
+  if(sz>-1||yes||(nm&&!/\d{3}/.test(s))){if(sz>-1)S.pick[last]=sz;const card=[...document.querySelectorAll(`.card[data-p="${last}"]`)].pop();if(card){const n=nm?Math.max(1,Math.min(20,w[nm[1]]||+nm[1])):1,k=last+'|'+(S.pick[last]??0);
+   if(nm&&S.cart[k]){S.cart[k]=n;syncCards();const T=totals();bot(`Done, ${n} × ${p.name}, ${p.vars[S.pick[last]??0][0]}. Your order is ${inr(T.sub)}${T.fee?`, ${inr(CONFIG.freeOver-T.sub)} away from free delivery`:' with free delivery'}.`);chips();return}
+   card.dataset.pre=n;addFrom(card);return}}
+ }
+ let ids=Object.keys(P).filter(id=>P[id].keys.some(k=>hasKey(s,k)));
+ if(!ids.length)ids=fuzzyIds(s);
+ if(ids.some(i=>i==='ragi'||i==='multi'))ids=ids.filter(i=>i!=='classic');
+ if(ids.length===1&&ids[0]==='classic'&&!/classic|trial|try|100\s*g|500\s*g/.test(s))ids=THEKUAS.slice();
+ if(/trial|try/.test(s)&&!ids.includes('classic'))ids.unshift('classic');
+ const words={one:1,two:2,three:3,four:4,five:5};
+ const qm=s.match(/(?:^|\s)(\d{1,2}|one|two|three|four|five)\s*(?:x\s*)?(?:packs?\s+(?:of\s+)?)?[a-z]/);
+ const qty=qm?Math.max(1,Math.min(20,words[qm[1]]||+qm[1])):1;
+ if(ids.includes('classic')){if(/500\s*g/.test(s))S.pick.classic=1;else if(/trial|100\s*g/.test(s))S.pick.classic=2;else if(/250\s*g/.test(s))S.pick.classic=0}
+ if(ids.includes('gujiya')&&/box|with thekua/.test(s))S.pick.gujiya=1;
+ const faq=FAQ.filter(f=>f.k.some(k=>s.includes(k)));
+ const isQ=/\?|\b(what|how|is|are|do|does|can|which|kya|kab|kitna)\b/.test(s);
+ if(faq.length&&(isQ||!ids.length)){faq.slice(0,2).forEach(f=>bot(f.a,f.need));if(ids.length)cards(ids);return}
+if(ids.length){S.miss=0;
+  if(ids.length===1&&last&&last!==ids[0]){const q=P[ids[0]];bot(`Sure, here’s ${q.name} instead. ${q.vars&&q.vars.length>1?'Pick a size and tap Add.':'Tap Add, or tell me how many.'}`);cards(ids,qty);hint(`Ask anything about ${q.name}`);return}
+  bot(ids.length>1?(ids.every(i=>THEKUAS.includes(i))?`We make three Thekuas${S.user?.name?', '+S.user.name:''}. Which one would you like?`:'Here are the ones that match.'):`Lovely choice${S.user?.name?', '+S.user.name:''}. ${P[ids[0]].vars&&P[ids[0]].vars.length>1?'Pick a size and tap Add.':P[ids[0]].enquire?'Ask us and we’ll get back to you.':`Tap Add${qty>1?'':' when you’re ready'}.`}`);
+  cards(ids,qty);hint(ids.length===1?`Ask anything about ${P[ids[0]].name}`:'Which one would you like?');return;
+ }
+ const guess=fuzzyIds(s,true);
+ if(guess.length){bot(`Did you mean ${guess.map(i=>P[i].name).join(' or ')}? Here ${guess.length>1?'they are':'it is'}.`);cards(guess);return}
+ S.ask=raw;
+ if(isQ){bot('That’s a good question, and I’d rather not guess. Our kitchen team can answer it on your number.',null,'<span class="row"><button type="button" class="btn line" data-say="?ask">Ask the kitchen</button></span>');return}
+ S.miss=(S.miss||0)+1;
+ if(S.miss>1){bot('Sorry, I still didn’t get that. You can tap a product above, or I can pass your message to our kitchen team.',null,'<span class="row"><button type="button" class="btn line" data-say="?ask">Ask the kitchen</button></span>');return}
+ bot('I didn’t quite catch that, but I can help you order Classic, Ragi or Multigrain Thekua, Atta Nimki, Gulzar Gujiya or the Sankranti Neighbour pack. Here’s everything we make.',null,'<span class="row"><button type="button" class="btn line" data-say="?ask">Ask the kitchen instead</button></span>');cards(RANGE);hint('Try “Ragi Thekua 250 g” or “gift box”');
+}
+
+const storyBox=()=>box(`<h3>Every tradition has a story. <em>Ours begins at home.</em></h3><p style="margin:0 0 14px">SAATTVIQ began in a home kitchen in Bangalore with one simple belief: we are what we eat. Manisha brings back traditional Indian delicacies, made with familiar ingredients, by hand and in small batches.</p><a class="btn line" href="${CONFIG.site}#about" target="_blank" rel="noopener">Read our story</a>`);
+function reviewBox(){const d=box(cartHTML());d.dataset.cart='1';hint('Anything else? Try “add a gift box”')}
+function showProduct(id){const p=P[id];
+ if(p.soon){bot(`${p.name} is coming soon. I can let you know when it’s ready.`);cards([id]);return}
+ bot(`Lovely choice${S.user?.name?', '+S.user.name:''}. ${p.vars&&p.vars.length>1?'Pick a size and tap Add.':p.enquire?'Ask us and we’ll get back to you.':'Tap Add when you’re ready.'}`);cards([id]);hint(`Ask anything about ${p.name}`);
+}
+
+/* capsule actions */
+function go(a){
+ if(a==='trial'){S.pick.classic=2;me('I’d like to try the ₹150 trial pack');think(()=>showProduct('classic'));return}
+ if(a==='classic'){me('I’d like to order Thekua');think(()=>{bot(`We make three Thekuas${S.user?.name?', '+S.user.name:''}. Pick the one you like and tap Add.`);cards(THEKUAS);hint('Which Thekua would you like?')});return}
+ if(a==='gifts'){me('Show me the gift boxes');think(()=>{bot('Some traditions are even better when shared. Here are our gifts.');cards(GIFTS);hint('Which gift would you like?')});return}
+ if(a==='range'){setMode('chat');me('I’d like something else');think(()=>{bot('Here’s everything we make right now.');cards(RANGE)});return}
+ if(a==='story'){me('Tell me the SAATTVIQ story');think(storyBox);return}
+ if(a==='way'){me('What is the Saattviq way?');think(()=>box(`<h3>A return to how <em>India has always eaten.</em></h3><p style="margin:0 0 14px">Recipes passed down through generations, made for our seasons, with real, familiar ingredients. Swap, don’t give up: trade the packaged snack for one your grandmother would recognise.</p><a class="btn line" href="${CONFIG.site}#way" target="_blank" rel="noopener">See the Saattviq way</a>`));return}
+ if(a==='ingredients'){me('What goes into it?');think(()=>box(`<h3>Honest ingredients. <em>A slow, handmade craft.</em></h3><p style="margin:0 0 14px">Whole-wheat atta, organic jaggery, pure cow ghee, almonds and dry fruits. Jaggery melts into a warm syrup and is kneaded into the atta with ghee. Each piece is shaped by hand and fried slowly until deep gold.</p><a class="btn line" href="${CONFIG.site}#ingredients" target="_blank" rel="noopener">See how it’s made</a>`));return}
+ if(a==='cart'){me('Review my order');think(reviewBox);return}
+ if(a==='ask'){me('Ask the kitchen');think(()=>logEnquiry('Question: '+(S.ask||'')));return}
+ if(a==='track'){me('Track my order');think(()=>needSignIn({type:'track'}));return}
+ if(a==='addnimki'){S.upsell=false;me('Add Atta Nimki');S.cart['nimki|0']=(S.cart['nimki|0']||0)+1;syncCards();think(()=>{bot('Added Atta Nimki at ₹49. Good choice for tea time.');chips();hint('Anything else, or review your order')});return}
+ if(a==='skipnimki'){S.upsell=false;S.skipNimki=true;me('Skip');think(()=>{bot('No problem. Review your order when you’re ready.');chips()});return}
+}
+
+/* sign-in: phone number, then a code (simulated in staging) */
+function needSignIn(after){if(S.user){resume(after);return}S.after=after;bot(after.type==='track'?'What is your mobile number? I’ll find your orders.':'What is your mobile number to confirm the order?');setMode('phone');$('q').focus()}
+function resume(a){S.after=null;setMode('chat');if(!a)return;
+ if(a.type==='place')placeOrder();
+ else if(a.type==='track')track();
+ else if(a.type==='enquiry')logEnquiry(a.text,true);
+}
+function sendOtp(){S.otp=String(Math.floor(100000+Math.random()*900000));S.otpTries=0;
+ bot(`I’ve sent a 6-digit code to ${fmtPhone(S.phone)}.`,'',`<span class="pill">Staging: no SMS goes out. Your test code is</span><span class="code">${S.otp}</span>`);setMode('otp');$('q').focus()}
+function onPhone(v){const p=v.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');me(v);
+ if(!/^[6-9]\d{9}$/.test(p)){think(()=>bot('That doesn’t look like a 10-digit Indian mobile number. Could you check it?'));return}
+ S.phone=p;think(CONFIG.otp?sendOtp:signedIn)}
+function onOtp(v){me('••••••');
+ think(()=>{if(v.replace(/\D/g,'')!==S.otp){S.otpTries++;if(S.otpTries>=3){bot('That code didn’t match three times, so I’ve sent a fresh one.');sendOtp()}else bot('That code doesn’t match. Please try again.');return}signedIn()})}
+function signedIn(){
+ const done=c=>{
+  setUser({phone:S.phone,name:c?.name||''});
+  if(!LIVE)put('customers',S.phone,{phone:S.phone,name:c?.name||'',orders:c?.orders||0,firstSeen:c?.firstSeen||Date.now(),lastSeen:Date.now()});
+  if(c?.name){bot(`Welcome back, ${c.name}.`);resume(S.after);return}
+  bot('Thank you. And your name? You can skip this.');setMode('name');$('q').focus();
+ };
+ const known=S.user&&S.user.phone===S.phone&&S.user.name?{name:S.user.name}:null; // a number alone never reveals a name
+ done(known);
+}
+function onName(v){me(v||'Skip');const n=v.trim().slice(0,40);
+ if(n){S.user.name=n;setUser(S.user);const c=mem.customers[S.user.phone]||{};if(!LIVE)put('customers',S.user.phone,{...c,phone:S.user.phone,name:n,lastSeen:Date.now()})}
+ think(()=>resume(S.after));
+}
+
+/* ordering */
+const ref=()=>'SQ-T'+Math.random().toString(36).slice(2,6).toUpperCase();
+function placeOrder(){
+ const T=totals();if(!T.count){bot('Your order is empty now. Add something first.');return}
+ const u=S.user,r=ref(),now=Date.now();
+ const items=T.L.map(l=>`${l.q} × ${l.name} (${l.size})`).join(', ');
+ const pre=T.L.some(l=>P[l.id].pre);
+ const o={ref:r,phone:u.phone,name:u.name||'',items,src:S.src,deliver:pre?CONFIG.preorder.deliver:'',lines:T.L.map(({k,name,size,q,u})=>({id:k.split('|')[0],v:+k.split('|')[1],name,size,q,u})),subtotal:T.sub,delivery:T.fee,total:T.tot,status:'Placed',kind:'order',createdAt:now,times:{Placed:now},source:LIVE?'website':'website-chat-staging'};
+ if(LIVE){
+  const t=add('<span class="typing" aria-label="Placing your order"><i></i><i></i><i></i></span>','m bot','bot');
+  api('order',{order:o,website:''}).then(res=>{t.remove();if(!res||!res.ok){bot(res&&res.message?res.message:'I couldn’t place your order just now. Please try again in a moment.');return}o.ref=res.ref;o.total=res.total??o.total;if(res.tier)o.tier=res.tier;mem.orders[o.ref]=o;finishOrder(o,u)}).catch(()=>{t.remove();bot('I couldn’t reach our kitchen just now. Please try again in a moment.')});
+  return;
+ }
+ put('orders',r,o);
+ const c=mem.customers[u.phone]||{};put('customers',u.phone,{...c,phone:u.phone,lastOrder:r,orders:(c.orders||0)+1,lastSeen:now});
+ put('alerts',r,{ref:r,at:now,text:`New order ${r} from ${u.name||'a customer'} (${fmtPhone(u.phone)}): ${items}. Total ${inr(T.tot)}.${pre?' Sankranti pre-order, deliver '+CONFIG.preorder.deliver+'.':''} Source: ${S.src}.`});
+ finishOrder(o,u);
+}
+function finishOrder(o,u){
+ const r=o.ref;
+ S.cart={};S.upsell=false;S.skipNimki=false;S.ordered=true;document.querySelectorAll('[data-cart]').forEach(b=>{b.removeAttribute('data-cart');b.querySelectorAll('button').forEach(x=>x.disabled=true)});syncCards();
+ think(()=>{
+  remember(r,u.phone);
+  bot(`Your order is confirmed${u.name?', '+u.name:''}. Thank you for choosing SAATTVIQ. Your order number is ${r}: keep it to track your order from any phone.`);
+  const j=add(journeyHTML(o),'jr live','bot');j.dataset.track=r;j.dataset.stage=0;
+  hint('Anything else today?');chips();
+  if(!LIVE)setTimeout(()=>setStatus(r,'Confirmed'),CONFIG.autoConfirmMs);
+  if(CONFIG.spin)setTimeout(()=>offerSpin(o),reduced?0:900);
+ });
+}
+/* thank-you wheel */
+let spins={};try{spins=JSON.parse(localStorage.getItem('sq-spins')||'{}')}catch(e){}
+function wheelSVG(list){
+ const tot=list.reduce((a,p)=>a+p.w,0);let a0=-90;const R=150,C=160;
+ const pt=(a,r)=>[C+r*Math.cos(a*Math.PI/180),C+r*Math.sin(a*Math.PI/180)];
+ const parts=list.map(p=>{const a1=a0+p.w/tot*360,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),mid=(a0+a1)/2,dark=p.c==='#0a3a26'||p.c==='#073221';
+  const [tx,ty]=pt(mid,R*.64);p.mid=mid;
+  const seg=`<path d="M${C} ${C}L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${p.c}" stroke="#c29a45" stroke-width="1"/>`;
+  const words=p.label.split(' '),half=Math.ceil(words.length/2);
+  const txt=`<text transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(mid+90).toFixed(1)})" text-anchor="middle" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="12" font-weight="600" fill="${dark?'#f8f0e2':'#0a3a26'}"><tspan x="0" dy="-4">${esc(words.slice(0,half).join(' '))}</tspan><tspan x="0" dy="15">${esc(words.slice(half).join(' '))}</tspan></text>`;
+  a0=a1;return seg+(p.w/tot>=.08?txt:'')}).join('');
+ return `<svg class="w" viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="156" fill="#fff8ed" stroke="#c29a45" stroke-width="1"/>${parts}<circle cx="160" cy="160" r="150" fill="none" stroke="#c29a45" stroke-width="1"/>${Array.from({length:24},(_,i)=>{const[x,y]=pt(i*15,153);return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.6" fill="#c29a45"/>`}).join('')}</svg>`;
+}
+function offerSpin(o){
+ if(spins[o.ref])return;
+ const n=o.orderCount||(Object.values(mem.orders).filter(x=>x.phone===o.phone&&x.kind==='order').length||1)+S.past,t=o.tier||tierOf(n),list=slices(t);
+ const d=add(`<h3>A little thank-you, <em>from our kitchen.</em></h3><p>Spin once for a chance at a small gift, packed with order ${esc(o.ref)}. ${esc(TIER_NOTE[t])}</p>
+ <div class="wheel"><svg class="ptr" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 26L1 4Q0 0 4 0H18Q22 0 21 4Z" fill="#0a3a26" stroke="#c29a45" stroke-width="1"/></svg>${wheelSVG(list)}<button type="button" data-spin="${esc(o.ref)}">Spin</button></div>
+ <div aria-live="polite" class="won"></div><p class="note">Your chances: ${list.map(p=>esc(p.label)+' '+p.w+'%').join(', ')}. Gifts are small, about ₹10 to ₹40, packed with this order. One spin per order.</p>`,'spin','bot');
+ d.dataset.ref=o.ref;d.dataset.tier=t;d._list=list;
+}
+function pickPrize(list){const tot=list.reduce((a,p)=>a+p.w,0);let x=Math.random()*tot;for(const p of list){if((x-=p.w)<0)return p}return list[0]}
+function spin(btn){
+ const ref=btn.dataset.spin,card=btn.closest('.spin'),list=card._list||slices(card.dataset.tier||'first');if(spins[ref])return;btn.disabled=true;btn.textContent='…';
+ const land=p=>{
+  spins[ref]=p.id;try{localStorage.setItem('sq-spins',JSON.stringify(spins))}catch(e){}
+  const w=card.querySelector('svg.w'),turn=360*6+(-90-p.mid)+(Math.random()*.5-.25)*(p.w/100*360);
+  w.style.transform=`rotate(${turn}deg)`;
+  setTimeout(()=>{
+   if(p.id==='none'){btn.textContent='Done';card.querySelector('.won').textContent='No gift this time.';bot(`Not this time, but your chances grow with every order. Thank you for order ${ref}.`)}
+   else{btn.textContent='Won';card.querySelector('.won').textContent=`You’ve won ${p.long}!`;bot(`Lovely. We’ll pack ${p.long} with order ${ref}.`)}
+   const o=mem.orders[ref];if(o&&!LIVE)put('orders',ref,{...o,prize:p.label});else if(o){mem.orders[ref]={...o,prize:p.label};refresh()}
+   if(!LIVE&&p.id!=='none')put('alerts',ref+'-gift',{ref,at:Date.now(),text:`Gift for ${ref}: ${p.label} (wheel). Please pack it with the order.`});
+  },reduced?0:4700);
+ };
+ if(LIVE){api('spin',{ref,phone:S.user?.phone||''}).then(res=>{const q=res&&list.find(x=>x.id===res.prize)||res&&PRIZES.find(x=>x.id===res.prize);if(q)land(list.find(x=>x.id===q.id)||{...q,mid:-90});else{btn.disabled=false;btn.textContent='Spin';bot('The wheel didn’t turn just now. Please try again.')}}).catch(()=>{btn.disabled=false;btn.textContent='Spin';bot('The wheel didn’t turn just now. Please try again.')});return}
+ land(pickPrize(list));
+}
+/* tracking needs the phone number and the order number; orders placed on this device are remembered */
+function track(){
+ const refs=myRefs.filter(x=>x.phone===S.user.phone).map(x=>x.ref);
+ if(!refs.length){bot('What’s your order number? It’s on your order confirmation, like SQ-261229-ABC.');setMode('ref');$('q').focus();return}
+ fetchTracks(refs,false);
+}
+function onRef(v){me(v);const r=v.toUpperCase().replace(/\s+/g,'');setMode('chat');
+ if(!/^SQ-[A-Z0-9-]{3,20}$/.test(r)){think(()=>{bot('That doesn’t look like an order number. It starts with SQ-, like SQ-261229-ABC.');setMode('ref')});return}
+ think(()=>fetchTracks([r],true));
+}
+function fetchTracks(refs,typed){
+ if(LIVE){const t=add('<span class="typing" aria-label="Finding your order"><i></i><i></i><i></i></span>','m bot','bot');
+  api('orders',{phone:S.user.phone,refs:refs.join(',')}).then(list=>{t.remove();(list&&list.orders||[]).forEach(o=>{mem.orders[o.ref]={...o,kind:'order',phone:S.user.phone}});showTracks(refs,typed)}).catch(()=>{t.remove();bot('I couldn’t reach our kitchen just now. Please try again in a moment.')});return}
+ showTracks(refs,typed);
+}
+function showTracks(refs,typed){
+ const mine=Object.values(mem.orders).filter(o=>o.phone===S.user.phone&&o.kind==='order'&&refs.includes(o.ref)).sort((a,b)=>b.createdAt-a.createdAt);
+ if(typed&&mine.length)remember(mine[0].ref,S.user.phone);
+ if(!mine.length){bot(typed?'I can’t find that order number for this mobile number. Please check both and try again.':`${S.user.name?S.user.name+', I':'I'} can’t see any orders yet. Tap a product above to start one.`);if(typed)setMode('ref');return}
+ bot(mine.length>1?`Here are your ${Math.min(3,mine.length)} most recent orders.`:'Here’s where your order is.');
+ mine.slice(0,3).forEach(o=>{const j=add(journeyHTML(o),'jr live','bot');j.dataset.track=o.ref;j.dataset.stage=SK.indexOf(o.status)});
+}
+function logEnquiry(text,announce){
+ if(!S.user){S.after={type:'enquiry',text};bot('What is your mobile number, so our kitchen team can get back to you?');setMode('phone');$('q').focus();return}
+ if(LIVE){api('enquiry',{phone:S.user.phone,name:S.user.name||'',src:S.src,text,website:''}).then(res=>{if(announce!==false)bot(res&&res.ok?'Done. Our kitchen team will get back to you on your number.':'I couldn’t send that just now. Please try again in a moment.')}).catch(()=>bot('I couldn’t send that just now. Please try again in a moment.'));return}
+ const r=ref(),now=Date.now();
+ put('orders',r,{ref:r,phone:S.user.phone,name:S.user.name||'',src:S.src,items:text,total:0,status:'Enquiry',kind:'enquiry',createdAt:now,times:{},source:'website-chat-staging'});
+ put('alerts',r,{ref:r,at:now,text:`New enquiry ${r} from ${S.user.name||'a customer'} (${fmtPhone(S.user.phone)}): ${text}`});
+ if(announce!==false)bot(`Done. I’ve noted it as ${r}, and our kitchen team will get back to you.`);
+}
+function addFrom(card){
+ const id=card.dataset.p,p=P[id],v=S.pick[id]??0,n=+card.dataset.pre||1,k=id+'|'+v;
+ S.cart[k]=(S.cart[k]||0)+n;card.dataset.pre=1;
+ const offer=p.thekua&&!S.skipNimki&&!S.offered&&!Object.keys(S.cart).some(x=>x.startsWith('nimki|'));if(offer)S.offered=true;
+ if(offer)S.upsell=true;
+ syncCards();
+ think(()=>{const T=totals();
+  bot(`Added ${n} × ${p.name}, ${p.vars[v][0]}. Your order is ${inr(T.sub)}${T.fee?`, ${inr(CONFIG.freeOver-T.sub)} away from free delivery`:' with free delivery'}.`);
+  if(offer)bot('Atta Nimki is just ₹49 with any Thekua pack or box, if you’d like something savoury too.');
+  hint(offer?'Add Atta Nimki, or ask anything':'Anything else, or review your order');chips();
+ });
+}
+
+/* staging tools: what the team would see */
+let player=null;
+function tools(){
+ const al=Object.values(mem.alerts).sort((a,b)=>b.at-a.at),or=Object.values(mem.orders).sort((a,b)=>b.createdAt-a.createdAt),cu=Object.values(mem.customers);
+ $('dlgBody').innerHTML=`<button type="button" class="btn line x" data-go="closetools" style="min-height:36px;padding:0 12px">Close</button><h2>Staging tools</h2><p class="note">Test data, ${db?'kept in this page’s private database':'kept in this browser only'}. Nothing reaches the order sheet, email or SMS. Code step is ${CONFIG.otp?'on':'off'}.</p>
+ <h4>New-order alerts you would get</h4>${al.length?al.slice(0,8).map(a=>`<div class="it"><b>${esc(when(a.at))}</b> · ${esc(a.text)}</div>`).join(''):'<div class="it">No alerts yet.</div>'}
+ <h4>Orders and enquiries</h4>${or.length?or.slice(0,12).map(o=>`<div class="it"><b>${esc(o.ref)}</b> · ${esc(o.status)}${o.total?' · '+inr(o.total):''}<br>${esc(o.name||'No name')} · ${esc(o.items)} · from ${esc(o.src||'direct')}${o.prize?' · gift: '+esc(o.prize):''}${o.deliver?' · deliver '+esc(o.deliver):''}${o.kind==='order'?`<br><label class="sr" for="st-${esc(o.ref)}">Status of ${esc(o.ref)}</label><select id="st-${esc(o.ref)}" data-status="${esc(o.ref)}">${SK.map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select><button type="button" class="btn line" data-play="${esc(o.ref)}">Play the journey</button>`:''}</div>`).join(''):'<div class="it">No orders yet.</div>'}
+ <h4>Customers</h4>${cu.length?cu.map(c=>`<div class="it"><b>${esc(c.name||'No name')}</b> · ${esc(fmtPhone(c.phone))} · ${c.orders||0} orders</div>`).join(''):'<div class="it">No customers yet.</div>'}
+ <h4>Try it as</h4><label class="sr" for="srcSel">Arrived from</label><select id="srcSel" data-src>${['direct','pouch-card','instagram','whatsapp-status'].map(x=>`<option${x===S.src?' selected':''}>${x}</option>`).join('')}</select><label class="sr" for="dateSel">Date</label><select id="dateSel" data-date><option value=""${!S.fakeDate?' selected':''}>Today</option><option value="2027-01-03"${S.fakeDate==='2027-01-03'?' selected':''}>Jan 3, pre-orders open</option><option value="2027-01-10"${S.fakeDate==='2027-01-10'?' selected':''}>Jan 10, pre-orders closed</option></select><p class="note">On the live site the source comes from the link, like saattviq.shop/?src=pouch-card.</p><label class="sr" for="pastSel">Earlier orders on the order sheet</label><select id="pastSel" data-past>${[[0,"No earlier orders"],[1,"1 earlier WhatsApp order"],[3,"3 earlier WhatsApp orders"]].map(([v,t])=>`<option value="${v}"${S.past===v?" selected":""}>${t}</option>`).join("")}</select><p class="note">On the live site the script counts this number\u2019s earlier orders on the order sheet, so past WhatsApp customers start with better odds.</p>
+ <h4>Reset</h4><button type="button" class="btn line" data-go="signout">Sign out of this test</button> <button type="button" class="btn line" data-go="wipe" style="margin-top:8px">Clear all test data</button>`;
+ if(!$('dlg').open)$('dlg').showModal();
+}
+function refresh(){if($('dlg').open&&!document.activeElement?.matches('select'))tools();document.querySelectorAll('[data-track]').forEach(d=>{const o=mem.orders[d.dataset.track];if(o)updateJourney(d,o)})}
+function play(r){clearInterval(player);$('dlg').close();player=setInterval(()=>{const o=mem.orders[r];if(!o){clearInterval(player);return}const i=SK.indexOf(o.status);if(i>=SK.length-1){clearInterval(player);return}setStatus(r,SK[i+1])},3500)}
+
+/* events */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const card=b.closest('.card');
+ if(b.dataset.open){const id=b.dataset.open;if(id==='gifts'){go('gifts');return}me(P[id].soon?`Tell me about ${P[id].name}`:`I’d like to order ${P[id].name}`);think(()=>showProduct(id));return}
+ if(b.dataset.say){const v=b.dataset.say;
+  if(v.startsWith('?')){const a=v.slice(1);
+   if(a==='whyphone'){me('Why do you need my number?');think(()=>bot('It confirms your order and lets you track it here any time. We never share it.'));return}
+   if(a==='resend'){me('Resend code');think(sendOtp);return}
+   if(a==='skipname'){onName('');return}
+   if(a==='changephone'){me('Change number');think(()=>{bot('Sure. What’s the right number?');setMode('phone')});return}
+   go(a);return}
+  me(b.textContent);think(()=>understand(v));return}
+ if(card&&b.dataset.v!=null){const id=card.dataset.p;S.pick[id]=+b.dataset.v;document.querySelectorAll(`.card[data-p="${id}"]`).forEach(c=>c.querySelectorAll('.var').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==S.pick[id])));syncCards();return}
+ if(card&&b.hasAttribute('data-add')){addFrom(card);return}
+ if(b.dataset.notify){b.disabled=true;me('Yes, let me know');think(()=>logEnquiry('Notify when ready: '+P[b.dataset.notify].name));return}
+ if(b.dataset.enquire){b.disabled=true;me(`I’d like to know more about the ${P[b.dataset.enquire].name}`);think(()=>logEnquiry('Gift enquiry: '+P[b.dataset.enquire].name));return}
+ if(b.dataset.k){const k=b.dataset.k;S.cart[k]=Math.max(0,(S.cart[k]||0)+ +b.dataset.d);if(!S.cart[k])delete S.cart[k];if(!totals().count)S.upsell=false;syncCards();return}
+ if(b.dataset.play){play(b.dataset.play);return}
+ if(b.dataset.spin){spin(b);return}
+ const g=b.dataset.go;
+ if(g==='place'){if(!totals().count)return;me('Place my order');think(()=>needSignIn({type:'place'}));return}
+ if(g==='closetools'){$('dlg').close();return}
+ if(g==='signout'){S.user=null;try{localStorage.removeItem('sq-user')}catch(e){}$('dlg').close();bot('Signed out of this test.');setMode('chat');return}
+ if(g==='wipe'){clearInterval(player);['customers','orders','alerts'].forEach(c=>Object.keys(mem[c]).forEach(id=>del(c,id)));S.user=null;try{localStorage.removeItem('sq-user')}catch(e){}setMode('chat');tools();return}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-src]')){S.src=e.target.value;return}if(e.target.matches('[data-past]')){S.past=+e.target.value;return}if(e.target.matches('[data-date]')){S.fakeDate=e.target.value?e.target.value+'T10:00':null;syncCards();return}const s=e.target.closest('[data-status]');if(!s)return;s.blur();setStatus(s.dataset.status,s.value)});
+$('ask').addEventListener('submit',e=>{e.preventDefault();if(dict&&$('mic').classList.contains('on'))dict.stop().catch(()=>{});const v=$('q').value.trim();$('q').value='';base='';
+ if(S.mode==='phone'){if(v)onPhone(v);return}
+ if(S.mode==='otp'){if(v)onOtp(v);return}
+ if(S.mode==='name'){onName(v);return}
+ if(S.mode==='ref'){if(v)onRef(v);return}
+ if(!v)return;me(v);think(()=>understand(v));
+});
+$('bag').addEventListener('click',()=>go('cart'));
+$('tools').addEventListener('click',tools);
+$('top').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+const sw=$('swipe');
+$('prev').addEventListener('click',()=>sw.scrollBy({left:-sw.clientWidth*.8,behavior:reduced?'auto':'smooth'}));
+$('next').addEventListener('click',()=>sw.scrollBy({left:sw.clientWidth*.8,behavior:reduced?'auto':'smooth'}));
+sw.addEventListener('keydown',e=>{if(e.key==='ArrowRight')sw.scrollBy({left:240});if(e.key==='ArrowLeft')sw.scrollBy({left:-240})});
+
+/* keep the last message above the order box */
+const dock=document.querySelector('.dock');
+const dockObs=new ResizeObserver(()=>document.documentElement.style.setProperty('--dock',dock.offsetHeight+'px'));dockObs.observe(dock);
+
+/* voice: the browser's own speech API where available (Chrome, Android, Safari); the mic stays hidden elsewhere */
+let dict=null,base='';
+function webSpeech(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ const pol=document.permissionsPolicy||document.featurePolicy;try{if(pol&&pol.allowsFeature&&!pol.allowsFeature('microphone'))return null}catch(e){} // the site's Permissions-Policy can block the mic
+let rec=null;const cb={};
+ return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+  start(){rec=new SR();rec.lang='en-IN';rec.interimResults=true;rec.continuous=false;
+   rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(part&&cb.p)cb.p({text:part});if(fin&&cb.f)cb.f({text:fin})};
+   rec.onstart=()=>cb.s&&cb.s({state:'listening'});rec.onend=()=>cb.s&&cb.s({state:'idle'});rec.onerror=()=>cb.s&&cb.s({state:'idle'});
+   try{rec.start();return Promise.resolve()}catch(err){return Promise.reject(err)}},
+  stop(){try{rec&&rec.stop()}catch(e){}return Promise.resolve()}}}
+Promise.resolve(webSpeech()).then(d=>{if(!d)return;dict=d;$('mic').hidden=false;
+ d.onPartial(({text})=>{$('q').value=(base+' '+text).trim()});
+ d.onFinal(({text})=>{base=(base+' '+text).trim();$('q').value=base});
+ d.onState(({state})=>{$('mic').classList.toggle('on',state==='listening');$('mic').setAttribute('aria-label',state==='listening'?'Stop listening':'Speak your order')});
+}).catch(()=>{});
+$('mic').addEventListener('click',()=>{if(!dict)return;if($('mic').classList.contains('on')){dict.stop().catch(()=>{});return}base=$('q').value;dict.start().catch(err=>{if(String(err?.message||err).includes('not_granted'))$('mic').hidden=true})});
+
+sw.innerHTML=rowHTML();
+setMode('chat');
+if(LIVE){document.querySelector('.strip')?.remove();
+ setInterval(()=>{if(!S.user||!document.querySelector('[data-track]'))return;const refs=[...document.querySelectorAll('[data-track]')].map(d=>d.dataset.track);api('orders',{phone:S.user.phone,refs:refs.join(',')}).then(list=>{(list&&list.orders||[]).forEach(o=>{mem.orders[o.ref]={...o,kind:'order',phone:S.user.phone}});refresh()}).catch(()=>{})},60000);
+}
+/* deep links: /order?p=classic&v=1&src=home (p = product id, v = size index; see handover README) */
+{const qs=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new Map()}})();
+ const q=String(qs.get('p')||qs.get('product')||'').toLowerCase(),vq=qs.get('v');
+ const alias={thekua:'classic',trial:'classic',pouch:'neighbour',sankranti:'neighbour'};
+ const id=P[q]?q:alias[q];
+ if(q==='gifts')setTimeout(()=>go('gifts'),250);
+ else if(id){if(q==='trial')S.pick.classic=2;if(vq!=null&&P[id].vars&&P[id].vars[+vq])S.pick[id]=+vq;setTimeout(()=>{me(P[id].soon?`Tell me about ${P[id].name}`:`I’d like to order ${P[id].name}`);think(()=>showProduct(id))},250)}}
+}
+</script>
+</body>
+</html>
